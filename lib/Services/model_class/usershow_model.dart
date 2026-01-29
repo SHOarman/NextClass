@@ -12,11 +12,14 @@ class ClassFeatureResponse {
   });
 
   factory ClassFeatureResponse.fromJson(Map<String, dynamic> json) {
+    // results অবজেক্ট থেকে features লিস্টটি বের করে আনা হচ্ছে
+    var featuresList = json['results']['features'] as List? ?? [];
+
     return ClassFeatureResponse(
       count: json['count'] ?? 0,
       next: json['next'],
       previous: json['previous'],
-      results: (json['results']['features'] as List)
+      results: featuresList
           .map((i) => ClassFeature.fromJson(i))
           .toList(),
     );
@@ -196,4 +199,6 @@ class Schedule {
       endTime: json['end_time'],
     );
   }
+
+
 }

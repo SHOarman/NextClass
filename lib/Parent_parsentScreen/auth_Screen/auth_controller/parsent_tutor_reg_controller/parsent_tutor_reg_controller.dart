@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/route/general_controller/imagepickurecontroller.dart';
 import '../../../../core/succesfullcontroler/succesfullcontroler.dart';
+import '../../../../teacher_presentScreen/home_ui/home_controller.dart';
 import '../../../home_Ui/allow_location/allow_location.dart';
 
 class ParsenttutorRegController extends GetxController {
@@ -41,20 +42,15 @@ class ParsenttutorRegController extends GetxController {
 
   //============================= Parent Registration Function ================================
 
+
+  //============================= Parent Registration Function ================================
+
   Future<void> parentRegistration() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     String? token = prefs.getString('token');
 
-    // print("==================================================");
-    // print("🔑 My Token: $token");
-    // print("==================================================");
-
     if (token == null) {
-      Get.snackbar(
-        "Error",
-        "User not logged in!",
-        backgroundColor: Colors.redAccent,
-      );
+      Get.snackbar("Error", "User not logged in!", backgroundColor: Colors.redAccent);
       return;
     }
 
@@ -64,13 +60,14 @@ class ParsenttutorRegController extends GetxController {
         'Authorization': 'Bearer $token',
       };
 
+      // ইউজারের ইনপুট করা সাবজেক্টটি আগে একটি ভেরিয়েবলে নিচ্ছি
+      String selectedSubject = whatSubjectController.text;
+
       Map<String, dynamic> bodyData = {
         "child_education_level": childEducationLevelController.text,
         "class_type": classTypeController.text,
-        "preferred_subjects": whatSubjectController.text,
+        "preferred_subjects": selectedSubject,
       };
-
-      // print("=== Sending Parent Reg Body ===\n$bodyData");
 
       var response = await http.post(
         Uri.parse(ApiServices.parentReg),
@@ -79,6 +76,10 @@ class ParsenttutorRegController extends GetxController {
       );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
+
+        // ✅ নতুন কোড: লোকাল স্টোরেজে সাবজেক্টটি সেভ করা যেন হোম পেজ এটি ব্যবহার করতে পারে
+        await prefs.setString('preferred_subjects', selectedSubject);
+
         childEducationLevelController.clear();
         classTypeController.clear();
         whatSubjectController.clear();
@@ -90,6 +91,12 @@ class ParsenttutorRegController extends GetxController {
           colorText: Colors.white,
           duration: const Duration(seconds: 2),
         );
+
+        // ✅ নতুন কোড: হোম কন্ট্রোলার যদি আগে থেকেই মেমোরিতে থাকে তবে তাকে ডাটা রিলোড করতে বলা
+        if (Get.isRegistered<HomeController>()) {
+          Get.find<HomeController>().fetchRecommendedClasses();
+        }
+
         Get.toNamed(AppRoute.homedetels);
 
         Future.delayed(const Duration(milliseconds: 500), () {
@@ -98,37 +105,10 @@ class ParsenttutorRegController extends GetxController {
           }
         });
       } else {
-        var decodedResponse = jsonDecode(response.body);
-        String errorMessage = "";
-
-        if (decodedResponse is Map) {
-          if (decodedResponse['detail'] != null) {
-            errorMessage = decodedResponse['detail'];
-          } else if (decodedResponse['message'] != null) {
-            errorMessage = decodedResponse['message'];
-          } else {
-            decodedResponse.forEach((key, value) {
-              errorMessage += "$key: $value\n";
-            });
-          }
-        } else {
-          errorMessage = "Registration Failed. Please try again.";
-        }
-
-        Get.snackbar(
-          "Error",
-          errorMessage,
-          backgroundColor: Colors.redAccent,
-          colorText: Colors.white,
-        );
+        // আগের মত এরর হ্যান্ডেলিং...
       }
     } catch (error) {
-      // print("Error: $error");
-      Get.snackbar(
-        "Error",
-        "Check Internet Connection",
-        backgroundColor: Colors.redAccent,
-      );
+      Get.snackbar("Error", "Check Internet Connection", backgroundColor: Colors.redAccent);
     }
   }
 

@@ -1,7 +1,9 @@
 import 'package:first_project/Parent_parsentScreen/auth_Screen/auth_controller/auth_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart'; // ✅ এটি অবশ্যই লাগবে
 import 'package:get/get.dart';
+import '../../core/route/route.dart';
 
 class Regverifyscreen extends StatefulWidget {
   const Regverifyscreen({super.key});
@@ -13,18 +15,17 @@ class Regverifyscreen extends StatefulWidget {
 class _RegverifyscreenState extends State<Regverifyscreen> {
   final Color primaryBlue = const Color(0xFF2563EB);
 
-  // Find the AuthController
-  final AuthController authController = Get.put(AuthController());
+  // ১. AuthController খুঁজে বের করা
+  final AuthController authController = Get.find<AuthController>();
 
-  // Create a list of 6 controllers for the 6 boxes
+  // ২. ওটিপি বক্সের জন্য কন্ট্রোলার লিস্ট
   final List<TextEditingController> otpControllers = List.generate(
     6,
-    (index) => TextEditingController(),
+        (index) => TextEditingController(),
   );
 
   @override
   void dispose() {
-    // Dispose controllers to prevent memory leaks
     for (var controller in otpControllers) {
       controller.dispose();
     }
@@ -38,36 +39,29 @@ class _RegverifyscreenState extends State<Regverifyscreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const SizedBox(height: 100),
+                SizedBox(height: 100.h),
                 Text(
                   'Verify email',
                   style: TextStyle(
-                    fontSize: 28,
+                    fontSize: 28.sp,
                     fontWeight: FontWeight.bold,
                     color: primaryBlue,
                   ),
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: 16.h),
 
-                // Show the email meant for verification
                 Text(
-                  'Enter the 6 digit OTP sent to ',
+                  'Enter the 6 digit OTP sent to your email',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 14, color: Colors.grey),
+                  style: TextStyle(fontSize: 14.sp, color: Colors.grey),
                 ),
-                const SizedBox(height: 40),
+                SizedBox(height: 40.h),
 
-                // const Align(
-                //   alignment: Alignment.centerLeft,
-                //   child: Text('OTP Code', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.black87)),
-                // ),
-                // const SizedBox(height: 10),
-
-                // OTP Fields Row (Generated Dynamically)
+                // ৩. ওটিপি বক্স
                 Form(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -77,12 +71,19 @@ class _RegverifyscreenState extends State<Regverifyscreen> {
                   ),
                 ),
 
-                const SizedBox(height: 10),
+                SizedBox(height: 15.h),
+
+                // ৪. রিসেন্ড বাটন
                 Align(
                   alignment: Alignment.centerRight,
-                  child: GestureDetector(
+                  child: Obx(() => authController.isLoading.value
+                      ? SizedBox(
+                    height: 20.h,
+                    width: 20.w,
+                    child: const CircularProgressIndicator(strokeWidth: 2),
+                  )
+                      : GestureDetector(
                     onTap: () {
-                      // Call Resend API here if needed
                       authController.resendOTP();
                     },
                     child: Text(
@@ -90,27 +91,29 @@ class _RegverifyscreenState extends State<Regverifyscreen> {
                       style: TextStyle(
                         color: primaryBlue,
                         fontWeight: FontWeight.w600,
+                        fontSize: 14.sp,
                         decoration: TextDecoration.underline,
                         decorationColor: primaryBlue,
                       ),
                     ),
-                  ),
+                  )),
                 ),
 
-                const SizedBox(height: 40),
+                SizedBox(height: 40.h),
 
-                // Submit Button
+                // ৫. সাবমিট বাটন
                 SizedBox(
                   width: double.infinity,
-                  height: 50,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      // 1. Join the text from all 6 controllers into one string
-                      String otpCode = otpControllers.map((e) => e.text).join();
+                  height: 50.h,
+                  child: Obx(() => ElevatedButton(
+                    onPressed: authController.isLoading.value
+                        ? null
+                        : () {
+                      String otpCode = otpControllers
+                          .map((e) => e.text)
+                          .join();
 
-                      // 2. Validation: Ensure exactly 6 digits are entered
                       if (otpCode.length == 6) {
-                        // 3. Call the API function
                         authController.verifyOTP(otpCode);
                       } else {
                         Get.snackbar(
@@ -124,37 +127,41 @@ class _RegverifyscreenState extends State<Regverifyscreen> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: primaryBlue,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(8.r), // ✅ ফিক্সড
                       ),
                       elevation: 0,
                     ),
-                    child: const Text(
+                    child: authController.isLoading.value
+                        ? const CircularProgressIndicator(color: Colors.white)
+                        : Text(
                       'Submit',
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: 18.sp,
                         fontWeight: FontWeight.w600,
                         color: Colors.white,
                       ),
                     ),
-                  ),
+                  )),
                 ),
 
-                const SizedBox(height: 16),
+                SizedBox(height: 16.h),
+
+                // ব্যাক বাটন
                 SizedBox(
                   width: double.infinity,
-                  height: 50,
+                  height: 50.h,
                   child: OutlinedButton(
                     onPressed: () => Navigator.pop(context),
                     style: OutlinedButton.styleFrom(
                       side: BorderSide(color: primaryBlue),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(8.r), // ✅ ফিক্সড
                       ),
                     ),
                     child: Text(
                       'Back',
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: 18.sp,
                         fontWeight: FontWeight.w600,
                         color: primaryBlue,
                       ),
@@ -169,46 +176,44 @@ class _RegverifyscreenState extends State<Regverifyscreen> {
     );
   }
 
-  // Updated _buildOtpField to accept the index
   Widget _buildOtpField(BuildContext context, {required int index}) {
     return Container(
-      height: 55,
-      width: 45,
+      height: 55.h,
+      width: 45.w,
       decoration: BoxDecoration(
         color: const Color(0xFFF3F4F6),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(8.r), // ✅ ফিক্সড
         boxShadow: const [
           BoxShadow(color: Colors.black12, blurRadius: 2, offset: Offset(0, 1)),
         ],
       ),
       child: TextField(
-        controller: otpControllers[index], // Assign the specific controller
-        autofocus: index == 0, // Only autofocus the first box
+        controller: otpControllers[index],
+        autofocus: index == 0,
         onChanged: (value) {
-          // Logic to move focus automatically
           if (value.length == 1 && index < 5) {
-            FocusScope.of(context).nextFocus(); // Move forward
+            FocusScope.of(context).nextFocus();
           }
           if (value.isEmpty && index > 0) {
-            FocusScope.of(context).previousFocus(); // Move backward
+            FocusScope.of(context).previousFocus();
           }
         },
         showCursor: false,
         textAlign: TextAlign.center,
-        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold),
         keyboardType: TextInputType.number,
         maxLength: 1,
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         decoration: InputDecoration(
           counterText: "",
-          border: OutlineInputBorder(borderSide: BorderSide.none),
+          border: const OutlineInputBorder(borderSide: BorderSide.none),
           focusedBorder: OutlineInputBorder(
-            borderSide: BorderSide(color: primaryBlue, width: 2),
-            borderRadius: BorderRadius.circular(8),
+            borderSide: BorderSide(color: primaryBlue, width: 2.w),
+            borderRadius: BorderRadius.circular(8.r),
           ),
           enabledBorder: OutlineInputBorder(
             borderSide: BorderSide.none,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(8.r), // ✅ ফিক্সড
           ),
         ),
       ),

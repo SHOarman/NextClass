@@ -15,11 +15,12 @@ class RegScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // কন্ট্রোলার ইনজেক্ট করা
     final AuthController authController = Get.put(AuthController());
-
     final GenaralControler genController = Get.put(GenaralControler());
 
     return Scaffold(
+      backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -35,7 +36,7 @@ class RegScreen extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                     foreground: Paint()
                       ..shader = Appgradient.primaryGradient.createShader(
-                        Rect.fromLTWH(0, 0, 200, 0),
+                        const Rect.fromLTWH(0, 0, 200, 0),
                       ),
                   ),
                 ),
@@ -53,7 +54,7 @@ class RegScreen extends StatelessWidget {
               ),
 
               SizedBox(height: 40.h),
-              // Name
+              // Name Field
               Text(
                 Staticstring.fullname,
                 style: TextStyle(
@@ -70,7 +71,7 @@ class RegScreen extends StatelessWidget {
               ),
 
               SizedBox(height: 24.h),
-              // email
+              // Email Field
               Text(
                 Staticstring.email,
                 style: TextStyle(
@@ -89,7 +90,7 @@ class RegScreen extends StatelessWidget {
               ),
 
               SizedBox(height: 24.h),
-              // Password
+              // Password Field
               Text(
                 Staticstring.password,
                 style: TextStyle(
@@ -105,7 +106,7 @@ class RegScreen extends StatelessWidget {
               ),
 
               SizedBox(height: 24.h),
-              // Confirm Password
+              // Confirm Password Field
               Text(
                 Staticstring.confirmPassword,
                 style: TextStyle(
@@ -120,9 +121,8 @@ class RegScreen extends StatelessWidget {
                 iconPath: 'assets/icon/Frame (1).svg',
               ),
 
-              // ============================================
-              // CONTENT TYPE SELECTION (Solved Logic)
-              // ============================================
+              SizedBox(height: 24.h),
+              // Role Selection
               Text(
                 'select your role',
                 style: TextStyle(
@@ -134,14 +134,12 @@ class RegScreen extends StatelessWidget {
 
               GestureDetector(
                 onTap: () {
-                  // Opens the bottom sheet menu
                   _showRoleselectionBottomSheet(
                     context,
                     authController.contenTypeController,
                   );
                 },
                 child: AbsorbPointer(
-                  // Prevents keyboard from opening
                   child: SimpleCard(
                     controller: authController.contenTypeController,
                     hintText: 'select your role',
@@ -149,9 +147,11 @@ class RegScreen extends StatelessWidget {
                 ),
               ),
 
-              // ============================================
               SizedBox(height: 20.h),
-              // Checkbox + Terms + Button
+
+              // ============================================
+              // Checkbox + Register Button (Loading Logic)
+              // ============================================
               Obx(() {
                 return Column(
                   children: [
@@ -171,7 +171,7 @@ class RegScreen extends StatelessWidget {
                           child: GestureDetector(
                             onTap: () {
                               genController.isCheck.value =
-                                  !genController.isCheck.value;
+                              !genController.isCheck.value;
                             },
                             child: Text(
                               "By creating an account, you agree to our Privacy Policy & Terms and Conditions.",
@@ -187,14 +187,19 @@ class RegScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(height: 120.h),
+                    SizedBox(height: 60.h), // Spacing adjusted
 
-                    // Register Button
-                    CustomSuperButton(
+                    // ✅ Register Button with Loading State
+                    authController.isLoading.value
+                        ? const Center(
+                      child: CircularProgressIndicator(
+                        color: Color(0xff2563EB),
+                      ),
+                    )
+                        : CustomSuperButton(
                       text: Staticstring.register,
                       onTap: () {
                         if (!genController.isCheck.value) {
-                          // Error if checkbox is not checked
                           Get.snackbar(
                             "Error",
                             "Please accept terms & conditions!",
@@ -202,10 +207,7 @@ class RegScreen extends StatelessWidget {
                             colorText: Colors.white,
                           );
                         } else if (authController
-                            .contenTypeController
-                            .text
-                            .isEmpty) {
-                          // Error if Content Type is empty
+                            .contenTypeController.text.isEmpty) {
                           Get.snackbar(
                             "Required",
                             "select your role",
@@ -213,17 +215,13 @@ class RegScreen extends StatelessWidget {
                             colorText: Colors.white,
                           );
                         } else {
-                          // Success Logic
-                          // Convert "Teacher" to "teacher" for database if needed
-                          // Convert "Teacher" to "teacher" for database if needed
-                          // String dbRole = authController.contenTypeController.text.toLowerCase();
-                          // print("select your role: $dbRole");
-
+                          // কলিং রেজিস্টার ফাংশন
                           authController.register();
                         }
                       },
                       bgGradient: Appgradient.primaryGradient,
                     ),
+
                     SizedBox(height: 40.h),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -235,7 +233,6 @@ class RegScreen extends StatelessWidget {
                             color: const Color(0xff2B2B2B),
                           ),
                         ),
-
                         TextButton(
                           onPressed: () {
                             Get.toNamed(AppRoute.login);
@@ -257,13 +254,11 @@ class RegScreen extends StatelessWidget {
     );
   }
 
-  // ==========================================
-  // Bottom Sheet Logic for selection
-  // ==========================================
+  // ================= Bottom Sheet Logic =================
   void _showRoleselectionBottomSheet(
-    BuildContext context,
-    TextEditingController controller,
-  ) {
+      BuildContext context,
+      TextEditingController controller,
+      ) {
     Get.bottomSheet(
       Container(
         padding: const EdgeInsets.all(20),
@@ -291,25 +286,21 @@ class RegScreen extends StatelessWidget {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 20),
-
-            // Teacher Option
             ListTile(
               leading: const Icon(Icons.school, color: Colors.blue),
               title: const Text("tutor"),
               onTap: () {
-                controller.text = "tutor"; // Shows in UI
-                Get.back(); // Closes menu
+                controller.text = "tutor";
+                Get.back();
               },
             ),
             const Divider(),
-
-            // Parent Option
             ListTile(
               leading: const Icon(Icons.family_restroom, color: Colors.green),
               title: const Text("parent"),
               onTap: () {
-                controller.text = "parent"; // Shows in UI
-                Get.back(); // Closes menu
+                controller.text = "parent";
+                Get.back();
               },
             ),
             const SizedBox(height: 20),

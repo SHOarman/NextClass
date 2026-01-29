@@ -3,9 +3,7 @@ import 'package:first_project/Parent_parsentScreen/widget/custom_textfield/custo
 import 'package:first_project/Parent_parsentScreen/widget/custom_button/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_instance/src/extension_instance.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get.dart'; // Get.put এবং Obx এর জন্য
 
 import '../../unity/app_colors/app_gradient.dart';
 import '../../unity/string_static/strig_static/static_string.dart';
@@ -15,35 +13,42 @@ class ForgetPassword extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // কন্ট্রোলার ইনজেক্ট করা
     final AuthController authController = Get.put(AuthController());
 
     return Scaffold(
+      backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: 200.h),
+                SizedBox(height: 150.h), // হাইট কিছুটা অ্যাডজাস্ট করা হয়েছে
                 Center(
                   child: Text(
                     Staticstring.forgotpassword,
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      fontSize: 28.sp,
+                      fontWeight: FontWeight.bold,
+                      color: const Color(0xff2563EB),
+                    ),
                   ),
                 ),
                 SizedBox(height: 12.h),
                 Center(
                   child: Text(
                     Staticstring.forgetdetels,
-                    style: TextStyle(color: Color(0xff888888), fontSize: 12),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: const Color(0xff888888), fontSize: 12.sp),
                   ),
                 ),
 
                 SizedBox(height: 40.h),
                 Text(
-                  "email",
-                  style: TextStyle(color: Color(0xff2B2B2B), fontSize: 16),
+                  "Email",
+                  style: TextStyle(color: const Color(0xff2B2B2B), fontSize: 16.sp),
                 ),
                 SizedBox(height: 12.h),
 
@@ -57,26 +62,35 @@ class ForgetPassword extends StatelessWidget {
 
                 SizedBox(height: 64.h),
 
-                CustomSuperButton(
+                // ✅ Send Code Button with Loading Logic
+                Obx(() => authController.isLoading.value
+                    ? const Center(
+                  child: CircularProgressIndicator(
+                    color: Color(0xff2563EB),
+                  ),
+                )
+                    : CustomSuperButton(
                   text: Staticstring.sendCode,
-                  fontSize: 20,
+                  fontSize: 20.sp,
                   textColor: Colors.white,
                   onTap: () {
                     authController.forgetPassword();
                   },
                   bgGradient: Appgradient.primaryGradient,
-                ),
+                )),
 
                 SizedBox(height: 16.h),
+
+                // Back to Sign In Button
                 CustomSuperButton(
                   text: Staticstring.backtosignin,
-                  fontSize: 20,
-                  textColor: Colors.blue,
+                  fontSize: 20.sp,
+                  textColor: const Color(0xff2563EB),
                   onTap: () {
                     Get.back();
                   },
                   bgColor: Colors.white,
-                  borderColor: Colors.blue,
+                  borderColor: const Color(0xff2563EB),
                 ),
               ],
             ),

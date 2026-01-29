@@ -1,106 +1,3 @@
-// class ApiServices {
-//   ApiServices._();
-//
-//   static const String baseUrl = 'http://10.10.7.51:8000';
-//
-//   // Auth Endpoints
-//   static const String login = '$baseUrl/api/accounts/auth/login/';
-//   static const String register = '$baseUrl/api/accounts/auth/register/';
-//   static const String sendOtp = '$baseUrl/api/accounts/auth/resend_otp/';
-//   static const String verifyOtp = '$baseUrl/api/accounts/auth/verify_otp/';
-//   static const String passwordResetRequest =
-//       '$baseUrl/api/accounts/auth/password_reset_request/';
-//   static const String passwordResetConfirm =
-//       '$baseUrl/api/accounts/auth/password_reset_confirm/';
-//
-//   static const String parentReg = '$baseUrl/api/auth/register/parent/';
-//   static const String tutorReg = '$baseUrl/api/auth/register/tutor/';
-//   static const String changepassword =
-//       '$baseUrl/api/accounts/users/change_password/';
-//
-//   static const String uploadocument =
-//       "$baseUrl/api/tutors/profiles/upload_document/";
-//   static const String updateAcound = "$baseUrl/api/accounts/users/me/";
-//
-//   static const String createAvailability =
-//       "$baseUrl/api/tutors/availability/bulk_create/";
-//   static const String topRated = "$baseUrl/api/tutors/profiles/topRated/";
-//   static const String featuredtutors = "$baseUrl/api/tutors/profiles/featured/";
-//
-//   // Create Class URL
-//   static const String createClass = '$baseUrl/api/classes/';
-//
-//   // Bookings
-//   static const String bookings = "$baseUrl/api/bookings/";
-//
-//   static const String techerallclasses = "$baseUrl/api/classes/my_listings/";
-//
-//   static const String classSummary = "$baseUrl/api/classes/summary/";
-//
-//   //==========================location ways Parents=================================
-//
-//   static const String teachersListLocationsWise =
-//       "$baseUrl/api/tutors/profiles/nearby/";
-//
-//   //=====================Booking Secation=========================================
-//   static const String createbookings = "$baseUrl/api/bookings/";
-//
-//   //======================================Classes Nearb============================
-//   static const String parentApprovedClasses =
-//       "$baseUrl/api/classes/parent-approved-by-admin/";
-//   static const String listoffclass = "$baseUrl/api/classes/";
-//
-//   static const String recommendedClasses =
-//       "/api/accounts/parent-profile/active_classes/";
-//
-//   //=============== Socket Web () ==========================
-//
-//
-//
-//   //bokking===========================================================
-//   static const String bookingRequest = "$baseUrl/api/bookings/";
-//   static const String listbokking = "$baseUrl/api/bookings/";
-//   static const String cencelbokking = "$baseUrl/api/bookings/{id}/cancel/";
-//   static String confirmBooking(int id) => "/api/bookings/$id/confirm/";
-//
-//   //==========================review===========================
-//
-//   static const String reviewAdd = "$baseUrl/api/reviews/";
-//
-//   //==============msg====================
-//   // static const String conversetion="$baseUrl/chat/conversations";
-//
-//
-//
-//
-//   static const String  get socketBaseUrl {
-//     return baseUrl.replaceAll('http', 'ws'); // Output: ws://10.10.7.51:8000
-//
-//   }
-//     // =============== Chat Endpoints ==========================
-//
-//     // 1. Message list fetch korar jonno
-//     // URL format: {{baseURL}}/api/chat/messages/?conversation_id=18
-//     static const String chatMessages = "$baseUrl/api/chat/messages/";
-//
-//     // 2. Conversation list fetch korar jonno
-//     static const String conversationsBase = "$baseUrl/api/chat/conversations/";
-//
-//     // 3. Notun conversation shuru korar jonno
-//     // Post body: {"other_user_id": 42, "class_listing_id": 1}
-//     static const String startConversation = "$baseUrl/api/chat/conversations/start_conversation/";
-//
-//     // 4. Message mark as read korar jonno (Dynamic function)
-//     // Endpoint: {{baseURL}}/api/chat/conversations/{id}/mark_read/
-//     static const String postMarkAsRead(
-//         int id) => "$baseUrl/api/chat/conversations/$id/mark_read/";
-//
-//
-//
-//
-//
-// }
-
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -143,30 +40,27 @@ class ApiServices {
   static const String techerallclasses = "$baseUrl/api/classes/my_listings/";
   static const String classSummary = "$baseUrl/api/classes/summary/";
 
-  //==========================location ways Parents=================================
+  // Teachers nearby
   static const String teachersListLocationsWise =
       "$baseUrl/api/tutors/profiles/nearby/";
 
-  //=====================Booking Secation=========================================
-  static const String createbookings = "$baseUrl/api/bookings/";
-
-  //======================================Classes Nearb============================
+  // Classes approved by admin
   static const String parentApprovedClasses =
       "$baseUrl/api/classes/parent-approved-by-admin/";
   static const String listoffclass = "$baseUrl/api/classes/";
   static const String recommendedClasses =
       "/api/accounts/parent-profile/active_classes/";
 
-  //bokking===========================================================
+  // Booking details
   static const String bookingRequest = "$baseUrl/api/bookings/";
   static const String listbokking = "$baseUrl/api/bookings/";
   static const String cencelbokking = "$baseUrl/api/bookings/{id}/cancel/";
   static String confirmBooking(int id) => "/api/bookings/$id/confirm/";
 
-  //==========================review===========================
+  // Review
   static const String reviewAdd = "$baseUrl/api/reviews/";
 
-  //==============msg Socket====================
+  // Message Socket URL
   static String get socketBaseUrl {
     return baseUrl.replaceAll('http', 'ws');
   }
@@ -178,17 +72,24 @@ class ApiServices {
       "$baseUrl/api/chat/conversations/start_conversation/";
 
   //============================================================================
-  // ১. getChatMessages: মেসেজ লিস্ট নিয়ে আসার জন্য মেথড
+  // ১. getChatMessages: মেসেজ লিস্ট এবং পেজিনেশন সাপোর্ট (Fixed 404 issue)
   //============================================================================
   static Future<Map<String, dynamic>?> getChatMessages(
-    int conversationId,
-  ) async {
+    int conversationId, {
+    int page = 1,
+  }) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('token');
 
+      // URL Formatting: conversation_id এবং page প্যারামিটার যুক্ত করা
+      final String url =
+          "$chatMessages?conversation_id=$conversationId&page=$page&ordering=-created_at";
+
+      debugPrint("🔗 Requesting Chat History: $url");
+
       final response = await http.get(
-        Uri.parse("$chatMessages?conversation_id=$conversationId"),
+        Uri.parse(url),
         headers: {
           "Authorization": "Bearer $token",
           "Content-Type": "application/json",
@@ -198,25 +99,29 @@ class ApiServices {
       if (response.statusCode == 200) {
         return json.decode(response.body);
       } else {
-        debugPrint("Chat Messages API Error: ${response.statusCode}");
+        debugPrint(
+          "❌ Chat Messages API Error: ${response.statusCode} - URL: $url",
+        );
         return null;
       }
     } catch (e) {
-      debugPrint("Chat Messages Exception: $e");
+      debugPrint("❌ Chat Messages Exception: $e");
       return null;
     }
   }
 
   //============================================================================
-  // ২. postMarkAsRead: মেসেজ রিড হিসেবে মার্ক করার মেথড
+  // ২. postMarkAsRead: মেসেজ রিড হিসেবে মার্ক করা
   //============================================================================
   static Future<bool> postMarkAsRead(int id) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('token');
 
+      final String url = "$baseUrl/api/chat/conversations/$id/mark_read/";
+
       final response = await http.post(
-        Uri.parse("$baseUrl/api/chat/conversations/$id/mark_read/"),
+        Uri.parse(url),
         headers: {
           "Authorization": "Bearer $token",
           "Content-Type": "application/json",
@@ -231,7 +136,7 @@ class ApiServices {
   }
 
   //============================================================================
-  // ৩. sendMessage: HTTP এর মাধ্যমে মেসেজ পাঠানো (Socket Fallback)
+  // ৩. sendMessage: HTTP (Socket Fallback) এর মাধ্যমে মেসেজ পাঠানো
   //============================================================================
   static Future<bool> sendChatMessage(
     int conversationId,
@@ -241,18 +146,21 @@ class ApiServices {
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('token');
 
+      // ব্যাকএন্ড সাধারণত conversation_id সহ মেসেজ অবজেক্ট আশা করে
       final response = await http.post(
-        Uri.parse("$chatMessages?conversation_id=$conversationId"),
+        Uri.parse(chatMessages),
         headers: {
           "Authorization": "Bearer $token",
           "Content-Type": "application/json",
         },
         body: json.encode({
-          "message": message,
-        }), // Backend expected format check required
+          "conversation": conversationId,
+          "content": message,
+          "message_type": "text",
+        }),
       );
 
-      debugPrint("📤 HTTP Send Response: ${response.statusCode}");
+      debugPrint("📤 HTTP Send Status: ${response.statusCode}");
       return response.statusCode == 200 || response.statusCode == 201;
     } catch (e) {
       debugPrint("❌ HTTP Send Exception: $e");
@@ -270,8 +178,6 @@ class ApiServices {
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('token');
 
-      debugPrint("🚀 Starting Conversation with User ID: $otherUserId");
-
       final response = await http.post(
         Uri.parse(startConversation),
         headers: {
@@ -282,11 +188,9 @@ class ApiServices {
       );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        debugPrint("✅ Conversation Started/Fetched: ${response.body}");
         return json.decode(response.body);
       } else {
         debugPrint("❌ Start Conversation Failed: ${response.statusCode}");
-        debugPrint("❌ Body: ${response.body}");
         return null;
       }
     } catch (e) {

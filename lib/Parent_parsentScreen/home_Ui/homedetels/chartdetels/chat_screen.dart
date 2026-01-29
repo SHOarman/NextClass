@@ -68,9 +68,13 @@ class _ChatScreenState extends State<ChatScreen> {
 
                     // Debug print to trace if alignment issue persists
                     if (index == 0) {
+
+                      final bool isMe = msg.sender.toString() == controller.currentUserId.value.toString();
                       // Only log for the latest message to avoid spam
                       // debugPrint("MSG: ${msg.content}, Sender: ${msg.sender}, MyID: $myId, IsMe: $isMe");
+                      return _buildMessageBubble(msg, isMe);
                     }
+
 
                     return _buildMessageBubble(msg, isMe);
                   });
