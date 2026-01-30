@@ -10,31 +10,36 @@ class Techerchat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Initialize ChatListController (creates if not already registered)
+    // Initialize ChatListController
     final ChatListController controller = Get.put(ChatListController());
 
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         backgroundColor: Colors.white,
         elevation: 0.5,
-        title: const Text(
-          'Chat with parent',
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+        title: Padding(
+          padding: const EdgeInsets.only(left: 30),
+          child: const Text(
+            'Chat with parent',
+            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          ),
         ),
         centerTitle: false,
         iconTheme: const IconThemeData(color: Colors.black),
       ),
       bottomNavigationBar: const NavButton2(selectIndex: 3),
+
       body: Obx(() {
-        // 1) Show loading indicator while initial data is being fetched
+        // 1) Loading State
         if (controller.isLoading.value && controller.conversations.isEmpty) {
           return const Center(
             child: CircularProgressIndicator(color: Colors.blue),
           );
         }
 
-        // 2) Empty state when there are no conversations
+        // 2) Empty State
         if (controller.conversations.isEmpty) {
           return RefreshIndicator(
             onRefresh: controller.onRefresh,
@@ -52,27 +57,24 @@ class Techerchat extends StatelessWidget {
           );
         }
 
-        // 3) Render conversation list
+        // 3) Render Conversation List (Card Design)
         return RefreshIndicator(
           onRefresh: controller.onRefresh,
           child: ListView.separated(
-            padding: EdgeInsets.symmetric(vertical: 10.h),
+            // প্যাডিং অ্যাডজাস্ট করা হয়েছে যাতে কার্ডের মতো দেখায়
+            padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 16.w),
             itemCount: controller.conversations.length,
-            separatorBuilder: (_, __) => Divider(
-              height: 1,
-              color: Colors.grey.shade100,
-              indent: 75.w,
-            ),
+            // ডিভাইডারের বদলে স্পেস দেওয়া হয়েছে
+            separatorBuilder: (context, index) => SizedBox(height: 10.h),
             itemBuilder: (context, index) {
               final chat = controller.conversations[index];
 
-              // Map data from the OtherUser model
+              // Map data
               final String name = chat.otherUser.fullName;
               final String profile = chat.otherUser.profilePicture;
               final bool isUnread = chat.unreadCount > 0;
 
-              return ListTile(
-                // Navigate to chat details screen with required arguments
+              return GestureDetector(
                 onTap: () {
                   Get.toNamed(
                     AppRoute.chat2,
@@ -83,105 +85,139 @@ class Techerchat extends StatelessWidget {
                     },
                   );
                 },
-                contentPadding:
-                EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
-                leading: Stack(
-                  children: [
-                    CircleAvatar(
-                      radius: 28.r,
-                      backgroundColor: Colors.grey.shade100,
-                      backgroundImage:
-                      profile.isNotEmpty ? NetworkImage(profile) : null,
-                      child: profile.isEmpty
-                          ? Icon(Icons.person,
-                          color: Colors.grey, size: 30.r)
-                          : null,
-                    ),
-
-                    // Online status indicator (based on server status)
-                    if (chat.otherUser.status == 'active')
-                      Positioned(
-                        right: 2,
-                        bottom: 2,
-                        child: Container(
-                          height: 12.r,
-                          width: 12.r,
-                          decoration: BoxDecoration(
-                            color: Colors.green,
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                                color: Colors.white, width: 2),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-                title: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 15.sp,
-                          fontWeight:
-                          isUnread ? FontWeight.bold : FontWeight.w600,
-                          color: Colors.black,
-                        ),
-                      ),
-                    ),
-                    Text(
-                      controller.formatTime(chat.updatedAt),
-                      style: TextStyle(
-                        fontSize: 11.sp,
-                        color: isUnread ? Colors.blue : Colors.grey,
-                      ),
-                    ),
-                  ],
-                ),
-                subtitle: Padding(
-                  padding: EdgeInsets.only(top: 4.h),
+                child: Container(
+                  padding: EdgeInsets.all(12.r),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF9FAFB),
+                    borderRadius: BorderRadius.circular(12.r),
+                    border: Border.all(color: Colors.grey.shade200),
+                  ),
                   child: Row(
                     children: [
-                      Expanded(
-                        child: Text(
-                          chat.lastMessage.isNotEmpty
-                              ? chat.lastMessage
-                              : 'No message yet',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 13.sp,
-                            color: isUnread
-                                ? Colors.black87
-                                : Colors.grey.shade600,
-                            fontWeight: isUnread
-                                ? FontWeight.w500
-                                : FontWeight.normal,
+                      // ---------------- Profile Image ----------------
+                      Stack(
+                        children: [
+                          Container(
+                            height: 60.r,
+                            width: 60.r,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10.r),
+                              color: Colors.grey.shade200,
+                              image: profile.isNotEmpty
+                                  ? DecorationImage(
+                                      image: NetworkImage(profile),
+                                      fit: BoxFit.cover,
+                                    )
+                                  : null,
+                            ),
+                            child: profile.isEmpty
+                                ? Icon(
+                                    Icons.person,
+                                    color: Colors.grey,
+                                    size: 30.r,
+                                  )
+                                : null,
                           ),
+
+                          // Online Status Dot
+                          if (chat.otherUser.status == 'active')
+                            Positioned(
+                              right: 0,
+                              bottom: 0,
+                              child: Container(
+                                height: 12.r,
+                                width: 12.r,
+                                decoration: BoxDecoration(
+                                  color: Colors.green,
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: Colors.white,
+                                    width: 2,
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+
+                      SizedBox(width: 12.w),
+
+                      // ---------------- Name & Message ----------------
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black87,
+                              ),
+                            ),
+                            SizedBox(height: 4.h),
+                            Text(
+                              chat.lastMessage.isNotEmpty
+                                  ? chat.lastMessage
+                                  : 'No message yet',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 13.sp,
+                                color: isUnread
+                                    ? Colors.black87
+                                    : Colors.grey.shade500,
+                                fontWeight: isUnread
+                                    ? FontWeight.w600
+                                    : FontWeight.normal,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
 
-                      // Unread message badge
-                      if (isUnread)
-                        Container(
-                          margin: EdgeInsets.only(left: 8.w),
-                          padding: const EdgeInsets.all(6),
-                          decoration: const BoxDecoration(
-                            color: Colors.blue,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Text(
-                            chat.unreadCount.toString(),
+                      // ---------------- Time & Badge ----------------
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            controller.formatTime(chat.updatedAt),
                             style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.bold,
+                              fontSize: 11.sp,
+                              color: isUnread
+                                  ? const Color(
+                                      0xFF22C55E,
+                                    ) // গ্রিন কালার (Unread)
+                                  : Colors.grey,
+                              fontWeight: isUnread
+                                  ? FontWeight.bold
+                                  : FontWeight.normal,
                             ),
                           ),
-                        ),
+                          SizedBox(height: 6.h),
+                          if (isUnread)
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 6.w,
+                                vertical: 2.h,
+                              ),
+                              decoration: const BoxDecoration(
+                                color: Color(0xFF2563EB), // ব্লু ব্যাজ
+                                shape: BoxShape.circle,
+                              ),
+                              child: Text(
+                                chat.unreadCount.toString(),
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 10.sp,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
                     ],
                   ),
                 ),

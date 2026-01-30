@@ -1,6 +1,5 @@
 // ... Imports ...
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -8,7 +7,7 @@ import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 
-import '../../../../Services/Controller_view/expandedcardController.dart';
+import '../../../../Services/Controller_view/expanded_card_controller.dart';
 import '../../../../core/route/route.dart';
 import '../../../widget/back_slash/back_slash.dart';
 import '../../../widget/custom_textfield/custom_textfield.dart';
@@ -36,19 +35,20 @@ class Expendedpage extends StatelessWidget {
                 hintText: 'Search Subject...',
                 prefixicon: true,
                 onChanged: (value) {
-
                   controller.filterBySubject(value);
                 },
               ),
               SizedBox(height: 20.h),
 
               Obx(() {
-                if (controller.isLoading.value)
+                if (controller.isLoading.value) {
                   return const Center(child: CircularProgressIndicator());
-                if (controller.activeClasses.isEmpty)
+                }
+                if (controller.activeClasses.isEmpty) {
                   return const Center(
                     child: Text("No active classes available"),
                   );
+                }
 
                 return GridView.builder(
                   shrinkWrap: true,
@@ -70,7 +70,7 @@ class Expendedpage extends StatelessWidget {
                       tutorielname: props.tutorDetails.fullName, //
                       subjectName: props.subject, //
                       level: props.level,
-                      amount: "${props.pricePerHour}", //
+                      amount: props.pricePerHour.toString(), //
                       onTap: () {
                         Get.toNamed(
                           AppRoute.recommendedTeacherDetails,

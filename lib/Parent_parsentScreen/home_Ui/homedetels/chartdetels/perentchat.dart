@@ -6,38 +6,35 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../Services/Controller_view/chat_list_controller.dart';
 
 /// Parent-side chat list screen
-/// ------------------------------------------------------------
-/// - Displays all chat conversations
-/// - Supports pull-to-refresh
-/// - Shows unread count and online status
-/// - Navigates to chat details screen on tap
 class Perentchat extends StatelessWidget {
   const Perentchat({super.key});
 
   @override
   Widget build(BuildContext context) {
     // Initialize ChatListController
-    // Get.put is used so the controller stays alive during refresh
     final ChatListController controller = Get.put(ChatListController());
 
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: const Text(
-          "Chat with tutor",
-          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
+        automaticallyImplyLeading: false,
+        title: Padding(
+          padding: const EdgeInsets.only(left: 30),
+          child: const Text(
+            "Chat with tutor",
+            style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
+          ),
         ),
         elevation: 0.5,
         backgroundColor: Colors.white,
         centerTitle: false,
       ),
 
-      // Bottom navigation bar (Parent section index = 2)
+      // Bottom navigation bar
       bottomNavigationBar: const NavButton(selectIndex: 2),
 
       body: Obx(() {
         // ---------------- Loading State ----------------
-        // Show loader only when data is still loading and list is empty
         if (controller.isLoading.value && controller.conversations.isEmpty) {
           return const Center(
             child: CircularProgressIndicator(color: Colors.blue),
@@ -45,7 +42,6 @@ class Perentchat extends StatelessWidget {
         }
 
         // ---------------- Empty State ----------------
-        // If no conversations are found, show message with pull-to-refresh
         if (controller.conversations.isEmpty) {
           return RefreshIndicator(
             onRefresh: () => controller.onRefresh(),
@@ -62,20 +58,18 @@ class Perentchat extends StatelessWidget {
         return RefreshIndicator(
           onRefresh: () => controller.onRefresh(),
           child: ListView.separated(
-            padding: EdgeInsets.symmetric(vertical: 10.h),
+            padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 16.w),
             itemCount: controller.conversations.length,
-            separatorBuilder: (context, index) =>
-                Divider(height: 1, indent: 75.w),
+            separatorBuilder: (context, index) => SizedBox(height: 10.h),
             itemBuilder: (context, index) {
               final chat = controller.conversations[index];
 
-              // Extract server data from model (OtherUser object)
+              // Extract data
               final String name = chat.otherUser.fullName;
               final String profile = chat.otherUser.profilePicture;
               final bool isUnread = chat.unreadCount > 0;
 
-              return ListTile(
-                // Navigate to chat screen with required arguments
+              return GestureDetector(
                 onTap: () {
                   Get.toNamed(
                     AppRoute.chatScreen1,
@@ -86,107 +80,127 @@ class Perentchat extends StatelessWidget {
                     },
                   );
                 },
-
-                contentPadding:
-                EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
-
-                // ---------------- Profile + Online Status ----------------
-                leading: Stack(
-                  children: [
-                    CircleAvatar(
-                      radius: 28.r,
-                      backgroundColor: Colors.grey.shade100,
-                      backgroundImage:
-                      profile.isNotEmpty ? NetworkImage(profile) : null,
-                      child: profile.isEmpty
-                          ? Icon(Icons.person,
-                          color: Colors.grey, size: 30.r)
-                          : null,
-                    ),
-
-                    // Online indicator (shown only if user is active)
-                    if (chat.otherUser.status == "active")
-                      Positioned(
-                        right: 2,
-                        bottom: 2,
-                        child: Container(
-                          height: 12.r,
-                          width: 12.r,
-                          decoration: BoxDecoration(
-                            color: Colors.green,
-                            shape: BoxShape.circle,
-                            border:
-                            Border.all(color: Colors.white, width: 2),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-
-                // ---------------- Title Row ----------------
-                title: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 15.sp,
-                          fontWeight:
-                          isUnread ? FontWeight.bold : FontWeight.w600,
-                        ),
-                      ),
-                    ),
-
-                    // Last message time (formatted in controller)
-                    Text(
-                      controller.formatTime(chat.updatedAt),
-                      style: TextStyle(
-                        fontSize: 11.sp,
-                        color: isUnread ? Colors.blue : Colors.grey,
-                      ),
-                    ),
-                  ],
-                ),
-
-                // ---------------- Subtitle Row ----------------
-                subtitle: Padding(
-                  padding: EdgeInsets.only(top: 4.h),
+                child: Container(
+                  padding: EdgeInsets.all(12.r),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF9FAFB), // Light grey background like image
+                    borderRadius: BorderRadius.circular(12.r),
+                    border: Border.all(color: Colors.grey.shade200),
+                  ),
                   child: Row(
                     children: [
-                      Expanded(
-                        child: Text(
-                          chat.lastMessage,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 13.sp,
-                            color: isUnread
-                                ? Colors.black87
-                                : Colors.grey.shade600,
+                      // ---------------- Profile Image ----------------
+                      // Using Rounded Rectangle instead of CircleAvatar as per design
+                      Stack(
+                        children: [
+                          Container(
+                            height: 60.r,
+                            width: 60.r,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10.r),
+                              color: Colors.grey.shade200,
+                              image: profile.isNotEmpty
+                                  ? DecorationImage(
+                                image: NetworkImage(profile),
+                                fit: BoxFit.cover,
+                              )
+                                  : null,
+                            ),
+                            child: profile.isEmpty
+                                ? Icon(Icons.person,
+                                color: Colors.grey, size: 30.r)
+                                : null,
                           ),
+
+                          // Online Status Dot
+                          if (chat.otherUser.status == "active")
+                            Positioned(
+                              right: 0,
+                              bottom: 0,
+                              child: Container(
+                                height: 12.r,
+                                width: 12.r,
+                                decoration: BoxDecoration(
+                                  color: Colors.green,
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                      color: Colors.white, width: 2),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+
+                      SizedBox(width: 12.w),
+
+                      // ---------------- Name & Message ----------------
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.bold, // Bold Name
+                                color: Colors.black87,
+                              ),
+                            ),
+                            SizedBox(height: 4.h),
+                            Text(
+                              chat.lastMessage,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 13.sp,
+                                color: isUnread
+                                    ? Colors.black87
+                                    : Colors.grey.shade500, // Lighter grey for message
+                                fontWeight: isUnread
+                                    ? FontWeight.w600
+                                    : FontWeight.normal,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
 
-                      // Unread message badge
-                      if (isUnread)
-                        Container(
-                          padding: const EdgeInsets.all(6),
-                          decoration: const BoxDecoration(
-                            color: Colors.blue,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Text(
-                            "${chat.unreadCount}",
+                      // ---------------- Time & Badge ----------------
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            controller.formatTime(chat.updatedAt),
                             style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.bold,
+                              fontSize: 11.sp,
+                              color: isUnread
+                                  ? const Color(0xFF22C55E) // Greenish if unread (like image)
+                                  : Colors.grey,
+                              fontWeight: isUnread ? FontWeight.bold : FontWeight.normal,
                             ),
                           ),
-                        ),
+                          SizedBox(height: 6.h),
+                          if (isUnread)
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 6.w, vertical: 2.h),
+                              decoration: const BoxDecoration(
+                                color: Color(0xFF2563EB), // Blue Badge
+                                shape: BoxShape.circle,
+                              ),
+                              child: Text(
+                                "${chat.unreadCount}",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 10.sp,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
                     ],
                   ),
                 ),

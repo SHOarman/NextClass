@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart'; // ✅ এটি অবশ্যই লাগবে
 import 'package:get/get.dart';
-import '../../core/route/route.dart';
 
 class Regverifyscreen extends StatefulWidget {
   const Regverifyscreen({super.key});
@@ -21,7 +20,7 @@ class _RegverifyscreenState extends State<Regverifyscreen> {
   // ২. ওটিপি বক্সের জন্য কন্ট্রোলার লিস্ট
   final List<TextEditingController> otpControllers = List.generate(
     6,
-        (index) => TextEditingController(),
+    (index) => TextEditingController(),
   );
 
   @override
@@ -43,23 +42,23 @@ class _RegverifyscreenState extends State<Regverifyscreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                SizedBox(height: 100.h),
+                SizedBox(height: 100),
                 Text(
                   'Verify email',
                   style: TextStyle(
-                    fontSize: 28.sp,
+                    fontSize: 28,
                     fontWeight: FontWeight.bold,
                     color: primaryBlue,
                   ),
                 ),
-                SizedBox(height: 16.h),
+                SizedBox(height: 16),
 
                 Text(
                   'Enter the 6 digit OTP sent to your email',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 14.sp, color: Colors.grey),
+                  style: TextStyle(fontSize: 14, color: Colors.grey),
                 ),
-                SizedBox(height: 40.h),
+                SizedBox(height: 40),
 
                 // ৩. ওটিপি বক্স
                 Form(
@@ -71,97 +70,103 @@ class _RegverifyscreenState extends State<Regverifyscreen> {
                   ),
                 ),
 
-                SizedBox(height: 15.h),
+                SizedBox(height: 15),
 
                 // ৪. রিসেন্ড বাটন
                 Align(
                   alignment: Alignment.centerRight,
-                  child: Obx(() => authController.isLoading.value
-                      ? SizedBox(
-                    height: 20.h,
-                    width: 20.w,
-                    child: const CircularProgressIndicator(strokeWidth: 2),
-                  )
-                      : GestureDetector(
-                    onTap: () {
-                      authController.resendOTP();
-                    },
-                    child: Text(
-                      'Send again',
-                      style: TextStyle(
-                        color: primaryBlue,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 14.sp,
-                        decoration: TextDecoration.underline,
-                        decorationColor: primaryBlue,
-                      ),
-                    ),
-                  )),
+                  child: Obx(
+                    () => authController.isLoading.value
+                        ? SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: const CircularProgressIndicator(
+                              strokeWidth: 2,
+                            ),
+                          )
+                        : GestureDetector(
+                            onTap: () {
+                              authController.resendOTP();
+                            },
+                            child: Text(
+                              'Send again',
+                              style: TextStyle(
+                                color: primaryBlue,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 14,
+                                decoration: TextDecoration.underline,
+                                decorationColor: primaryBlue,
+                              ),
+                            ),
+                          ),
+                  ),
                 ),
 
-                SizedBox(height: 40.h),
+                SizedBox(height: 40),
 
                 // ৫. সাবমিট বাটন
                 SizedBox(
                   width: double.infinity,
-                  height: 50.h,
-                  child: Obx(() => ElevatedButton(
-                    onPressed: authController.isLoading.value
-                        ? null
-                        : () {
-                      String otpCode = otpControllers
-                          .map((e) => e.text)
-                          .join();
+                  height: 50,
+                  child: Obx(
+                    () => ElevatedButton(
+                      onPressed: authController.isLoading.value
+                          ? null
+                          : () {
+                              String otpCode = otpControllers
+                                  .map((e) => e.text)
+                                  .join();
 
-                      if (otpCode.length == 6) {
-                        authController.verifyOTP(otpCode);
-                      } else {
-                        Get.snackbar(
-                          "Required",
-                          "Please enter valid 6 digit OTP",
-                          backgroundColor: Colors.orange,
-                          colorText: Colors.white,
-                        );
-                      }
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: primaryBlue,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8.r), // ✅ ফিক্সড
+                              if (otpCode.length == 6) {
+                                authController.verifyOTP(otpCode);
+                              } else {
+                                Get.snackbar(
+                                  "Required",
+                                  "Please enter valid 6 digit OTP",
+                                  backgroundColor: Colors.orange,
+                                  colorText: Colors.white,
+                                );
+                              }
+                            },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: primaryBlue,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        elevation: 0,
                       ),
-                      elevation: 0,
+                      child: authController.isLoading.value
+                          ? const CircularProgressIndicator(color: Colors.white)
+                          : Text(
+                              'Submit',
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.white,
+                              ),
+                            ),
                     ),
-                    child: authController.isLoading.value
-                        ? const CircularProgressIndicator(color: Colors.white)
-                        : Text(
-                      'Submit',
-                      style: TextStyle(
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
-                      ),
-                    ),
-                  )),
+                  ),
                 ),
 
-                SizedBox(height: 16.h),
+                SizedBox(height: 16),
 
                 // ব্যাক বাটন
                 SizedBox(
                   width: double.infinity,
-                  height: 50.h,
+                  height: 50,
                   child: OutlinedButton(
                     onPressed: () => Navigator.pop(context),
                     style: OutlinedButton.styleFrom(
                       side: BorderSide(color: primaryBlue),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8.r), // ✅ ফিক্সড
+                        borderRadius: BorderRadius.circular(8),
                       ),
                     ),
                     child: Text(
                       'Back',
                       style: TextStyle(
-                        fontSize: 18.sp,
+                        fontSize: 18,
                         fontWeight: FontWeight.w600,
                         color: primaryBlue,
                       ),
@@ -178,11 +183,11 @@ class _RegverifyscreenState extends State<Regverifyscreen> {
 
   Widget _buildOtpField(BuildContext context, {required int index}) {
     return Container(
-      height: 55.h,
-      width: 45.w,
+      height: 55,
+      width: 45,
       decoration: BoxDecoration(
         color: const Color(0xFFF3F4F6),
-        borderRadius: BorderRadius.circular(8.r), // ✅ ফিক্সড
+        borderRadius: BorderRadius.circular(8),
         boxShadow: const [
           BoxShadow(color: Colors.black12, blurRadius: 2, offset: Offset(0, 1)),
         ],
@@ -200,7 +205,7 @@ class _RegverifyscreenState extends State<Regverifyscreen> {
         },
         showCursor: false,
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold),
+        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         keyboardType: TextInputType.number,
         maxLength: 1,
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -208,12 +213,12 @@ class _RegverifyscreenState extends State<Regverifyscreen> {
           counterText: "",
           border: const OutlineInputBorder(borderSide: BorderSide.none),
           focusedBorder: OutlineInputBorder(
-            borderSide: BorderSide(color: primaryBlue, width: 2.w),
-            borderRadius: BorderRadius.circular(8.r),
+            borderSide: BorderSide(color: primaryBlue, width: 2),
+            borderRadius: BorderRadius.circular(8),
           ),
           enabledBorder: OutlineInputBorder(
             borderSide: BorderSide.none,
-            borderRadius: BorderRadius.circular(8.r), // ✅ ফিক্সড
+            borderRadius: BorderRadius.circular(8),
           ),
         ),
       ),

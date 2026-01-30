@@ -1,17 +1,15 @@
-// ======================= IMPORTS =======================
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-// Controller & Routes
 import '../../../Services/Controller_view/teacher_details_controller.dart';
+import '../../../Services/Controller_view/chatlogincontoller.dart';
+
 import '../../../core/route/route.dart';
 
-// Custom Widgets
 import '../../widget/back_slash/back_slash.dart';
 import '../../widget/custom_button/custom_button.dart';
 
-// ======================= HOME CLASS DETAILS SCREEN =======================
 class Homeclassdetels extends StatefulWidget {
   const Homeclassdetels({super.key});
 
@@ -20,13 +18,14 @@ class Homeclassdetels extends StatefulWidget {
 }
 
 class _HomeclassdetelsState extends State<Homeclassdetels> {
-  // ======================= CONTROLLER =======================
-  // Inject TeacherDetailsController using GetX
+  // Inject TeacherDetailsController
   final TeacherDetailsController controller = Get.put(
     TeacherDetailsController(),
   );
 
-  // ======================= STATE VARIABLES =======================
+  // ✅ Inject Chat Logic Controller
+  final chatLogic = Get.put(ChatLogicController());
+
   // Favorite icon state
   bool isFavorite = false;
 
@@ -36,9 +35,7 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
       backgroundColor: Colors.white,
 
       // ======================= REACTIVE UI =======================
-      // Obx rebuilds UI when observable data changes
       body: Obx(() {
-        // Show loader while data is loading
         if (controller.classData == null) {
           return const Center(child: CircularProgressIndicator());
         }
@@ -57,7 +54,6 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
               SizedBox(height: 40.h),
 
               // ======================= TOP BAR =======================
-              // Back button and favorite icon
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -76,7 +72,6 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
               SizedBox(height: 20.h),
 
               // ======================= TUTOR IMAGE =======================
-              // Display tutor profile picture
               Center(
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(12.r),
@@ -87,6 +82,8 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) => Image.asset(
                       'assets/backround/placeholder.png',
+                      width: 200.w,
+                      height: 200.h,
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -96,7 +93,6 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
               SizedBox(height: 12.h),
 
               // ======================= VIEW PROFILE BUTTON =======================
-              // Navigate to tutor profile screen
               Center(
                 child: OutlinedButton(
                   onPressed: () {
@@ -147,13 +143,11 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
               // ======================= CLASS INFORMATION =======================
               _buildSimpleInfoText("Subject: ${properties.subject}"),
               _buildSimpleInfoText("Level: Class ${properties.level}"),
-              // _buildSimpleInfoText("Title: ${properties.title}"),
               _buildSimpleInfoText("Address: ${properties.address}"),
 
               SizedBox(height: 20.h),
 
               // ======================= CLASS SCHEDULE =======================
-              // Show class days list
               if (schedules.isNotEmpty) ...[
                 Text(
                   "Class Days:",
@@ -221,37 +215,26 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
 
               SizedBox(height: 15.h),
 
-              // ======================= CHAT BUTTON =======================
-              CustomSuperButton(
-                text: 'Chat with tutor',
-                onTap: () =>
+              // ======================= CHAT BUTTON (UPDATED) =======================
+              Obx(() {
+                bool isLoading = chatLogic.isChatLoading.value;
 
-        //
-        // Get.toNamed(
-        // AppRoute.chatScreen1,
-        // arguments: {
-        // 'conversationId': classData.id,
-        // 'name': data.tutorDetails?.fullName ?? 'Tutor',
-        // 'profile':
-        // data.tutorDetails?.profilePicture ?? '',
-        // },
-        // );
-        //
+                return CustomSuperButton(
+                  text: isLoading ? "Opening..." : 'Chat with tutor',
 
-
-
-
-                    Get.toNamed(
-                  AppRoute.chatScreen1,
-                  arguments: {
-                    "id": controller.classData!.id,
-                    'name': tutor.fullName,
-                    'profile': tutor.profilePicture ?? "",
-                  },
-                ),
-                borderColor: const Color(0xff2563EB),
-                textColor: const Color(0xff2563EB),
-              ),
+                  onTap: isLoading
+                      ? () {}
+                      : () {
+                          chatLogic.initiateChat(
+                            receiverId: tutor.id,
+                            name: tutor.fullName,
+                            profilePicture: tutor.profilePicture ?? "",
+                          );
+                        },
+                  borderColor: const Color(0xff2563EB),
+                  textColor: const Color(0xff2563EB),
+                );
+              }),
 
               SizedBox(height: 20.h),
             ],
@@ -262,7 +245,6 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
   }
 
   // ======================= HELPER WIDGET =======================
-  // Simple reusable text widget for class info
   Widget _buildSimpleInfoText(String text) {
     return Padding(
       padding: EdgeInsets.only(bottom: 6.h),

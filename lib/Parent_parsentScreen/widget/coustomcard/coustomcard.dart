@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomCard extends StatelessWidget {
   final String title;
@@ -19,16 +18,16 @@ class CustomCard extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(8.r),
+        borderRadius: BorderRadius.circular(8),
         child: Container(
-         height: 35.h,
+         height: 35,
           width: MediaQuery.of(context).size.width ,
 
-          constraints: BoxConstraints(minHeight: 50.h),
-          padding: EdgeInsets.symmetric(vertical: 2.h, horizontal: 2.w),
+          constraints: BoxConstraints(minHeight: 50),
+          padding: EdgeInsets.symmetric(vertical: 2, horizontal: 2),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(8.r),
+            borderRadius: BorderRadius.circular(8),
             border: Border.all(
               color: selected ? Colors.blue : Colors.grey.shade300,
               width: 1.5,
@@ -39,14 +38,14 @@ class CustomCard extends StatelessWidget {
               Icon(
                 selected ? Icons.radio_button_checked : Icons.radio_button_off,
                 color: selected ? Colors.blue : Colors.grey,
-                size: 20.sp,
+                size: 20,
               ),
-              SizedBox(width: 2.w),
+              SizedBox(width: 2),
               Expanded(
                 child: Text(
                   title,
                   style: TextStyle(
-                    fontSize: 14.sp,
+                    fontSize: 14,
                     fontWeight: FontWeight.w500,
                     color: Colors.black,
                   ),

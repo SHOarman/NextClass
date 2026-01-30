@@ -1,14 +1,16 @@
-import 'package:first_project/core/route/route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+
+// ✅ Chat Controller Import
+import '../../../../../../Services/Controller_view/chatlogincontoller.dart';
+
+import '../../../../../../core/route/route.dart';
 import '../../../../../../unity/app_colors/app_gradient.dart';
 import '../../../../widget/back_slash/back_slash.dart';
 import '../../../../widget/custom_button/custom_button.dart';
 
 //==================== TUITION REJECTION DETAILS PAGE ==================
-
-//=====================================================================
 
 class Tusionrejestiondetels extends StatefulWidget {
   const Tusionrejestiondetels({super.key});
@@ -18,20 +20,18 @@ class Tusionrejestiondetels extends StatefulWidget {
 }
 
 class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
-  //==================== STATE VARIABLES ===============================
   // Controls favorite (heart) icon state
   bool isFavorite = false;
-  //===================================================================
 
   @override
   Widget build(BuildContext context) {
     //==================== RECEIVE ARGUMENTS ===========================
-    // Receiving booking model data from previous screen
     final dynamic data = Get.arguments;
-    //==================================================================
+
+    // ✅ Chat Logic Controller (Get.put or Get.find)
+    final chatLogic = Get.put(ChatLogicController());
 
     //==================== DATA MAPPING ================================
-    // Safely extracting data from API response
     final String tutorName = data?.tutorDetails?.fullName ?? 'Unknown Tutor';
     final String subject = data?.classDetails?.properties?.subject ?? 'Subject';
     final String classLevel = data?.classDetails?.properties?.level ?? 'N/A';
@@ -41,16 +41,12 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
     final String bio =
         data?.tutorDetails?.profile?.bio ?? "No description available.";
     final double rating = data?.tutorDetails?.profile?.averageRating ?? 0.0;
-    //==================================================================
 
     //==================== PROFILE IMAGE LOGIC =========================
-    // Use network image if available, otherwise fallback to asset
-    final String profileImage =
-        (data?.tutorDetails?.profilePicture != null &&
-            data!.tutorDetails!.profilePicture!.isNotEmpty)
+    final String profileImage = (data?.tutorDetails?.profilePicture != null &&
+        data!.tutorDetails!.profilePicture!.isNotEmpty)
         ? data.tutorDetails!.profilePicture!
         : 'assets/backround/Frame 91.png';
-    //==================================================================
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -60,7 +56,6 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             //==================== TOP BAR ===============================
-            // Back button and favorite icon
             SizedBox(height: 60.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -76,7 +71,6 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
               ],
             ),
 
-            //============================================================
             const SizedBox(height: 20),
 
             //==================== TUTOR IMAGE ===========================
@@ -85,27 +79,26 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
                 borderRadius: BorderRadius.circular(12),
                 child: profileImage.startsWith('http')
                     ? Image.network(
-                        profileImage,
+                  profileImage,
+                  width: 200.w,
+                  height: 200.h,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) =>
+                      Image.asset(
+                        'assets/backround/boking1.png',
                         width: 200.w,
                         height: 200.h,
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) =>
-                            Image.asset(
-                              'assets/backround/boking1.png',
-                              width: 200.w,
-                              height: 200.h,
-                            ),
-                      )
-                    : Image.asset(
-                        profileImage,
-                        width: 200.w,
-                        height: 200.h,
-                        fit: BoxFit.cover,
                       ),
+                )
+                    : Image.asset(
+                  profileImage,
+                  width: 200.w,
+                  height: 200.h,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
 
-            //============================================================
             SizedBox(height: 12.h),
 
             //==================== VIEW PROFILE BUTTON ===================
@@ -128,7 +121,6 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
               ),
             ),
 
-            //============================================================
             SizedBox(height: 24.h),
 
             //==================== NAME & RATING =========================
@@ -163,7 +155,6 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
               ],
             ),
 
-            //============================================================
             SizedBox(height: 16.h),
 
             //==================== TUTOR BIO =============================
@@ -172,7 +163,6 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
               style: TextStyle(color: const Color(0xff888888), fontSize: 16),
             ),
 
-            //============================================================
             SizedBox(height: 16.h),
 
             //==================== CLASS DETAILS =========================
@@ -181,7 +171,6 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
             _buildDetailText('Group class'),
             _buildDetailText(address),
 
-            //============================================================
             SizedBox(height: 24.h),
 
             //==================== PRICE ================================
@@ -194,25 +183,36 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
               ),
             ),
 
-            //============================================================
             SizedBox(height: 62.h),
 
-            //==================== CHAT BUTTON ===========================
-            CustomSuperButton(
-              bgGradient: Appgradient.primaryGradient,
-              text: 'chat with tutor',
-              onTap: () {
-                // Navigate to chat screen with tutor data
-                Get.toNamed(
-                  AppRoute.chatConationTeacher,
-                  arguments: data?.tutorDetails,
-                );
-              },
-              textColor: Colors.white,
-              borderColor: Appgradient.primaryGradient.colors[0],
-            ),
+            //==================== CHAT BUTTON (UPDATED) =================
+            Obx(() {
+              bool isLoading = chatLogic.isChatLoading.value;
 
-            //============================================================
+              return CustomSuperButton(
+                bgGradient: Appgradient.primaryGradient,
+                text: isLoading ? "Opening..." : 'Chat with tutor',
+                textColor: Colors.white,
+                borderColor: Appgradient.primaryGradient.colors[0],
+
+                // লোডিং অবস্থায় ক্লিক কাজ করবে না
+                onTap: isLoading
+                    ? () {}
+                    : () {
+                  if (data?.tutorDetails?.id != null) {
+                    chatLogic.initiateChat(
+                      receiverId: data.tutorDetails!.id!,
+                      name: data.tutorDetails?.fullName ?? "Tutor",
+                      profilePicture:
+                      data.tutorDetails?.profilePicture ?? "",
+                    );
+                  } else {
+                    Get.snackbar("Error", "Tutor information missing");
+                  }
+                },
+              );
+            }),
+
             SizedBox(height: 20.h),
           ],
         ),
@@ -221,7 +221,6 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
   }
 
   //==================== DETAIL TEXT BUILDER ===========================
-  // Reusable widget for displaying class details
   Widget _buildDetailText(String text) {
     return Padding(
       padding: EdgeInsets.only(bottom: 4.h),
@@ -235,6 +234,4 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
       ),
     );
   }
-
-  //===================================================================
 }

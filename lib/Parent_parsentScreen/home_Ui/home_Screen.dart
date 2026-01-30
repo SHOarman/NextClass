@@ -1,6 +1,5 @@
 import 'package:first_project/Parent_parsentScreen/home_Ui/allow_location/allow_location.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../Services/Controller_view/recommend_controlller.dart';
 import '../../core/route/general_controller/general_controller.dart';
@@ -18,7 +17,6 @@ class HomeScreen extends StatelessWidget {
     ParsenttutorRegController(),
   );
 
-  // রিকমেন্ডেড ক্লাস ফেচ করার জন্য কন্ট্রোলার
   final RecommendedController recommendedController = Get.put(
     RecommendedController(),
   );
@@ -32,53 +30,53 @@ class HomeScreen extends StatelessWidget {
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            padding: EdgeInsets.symmetric(horizontal: 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: 60.h),
+                SizedBox(height: 60),
                 Center(child: Image.asset('assets/backround/a_20 1.png')),
-                SizedBox(height: 14.h),
+                SizedBox(height: 14),
                 Center(child: Image.asset('assets/backround/Frame 4 (1).png')),
-                SizedBox(height: 25.h),
+                SizedBox(height: 25),
 
                 // ================== KID LEVEL SECTION ==================
                 _buildSectionTitle('What level is your kid in?'),
-                SizedBox(height: 12.h),
+                SizedBox(height: 12),
                 Row(
                   children: [
                     _buildLevelCard("Preschool"),
-                    SizedBox(width: 8.w),
+                    SizedBox(width: 8),
                     _buildLevelCard("Primary"),
-                    SizedBox(width: 8.w),
+                    SizedBox(width: 6),
                     _buildLevelCard("Secondary"),
                   ],
                 ),
 
-                SizedBox(height: 24.h),
+                SizedBox(height: 24),
 
                 // ================== CLASS TYPE SECTION ==================
                 _buildSectionTitle('Select class type'),
-                SizedBox(height: 12.h),
+                SizedBox(height: 12),
                 Row(
                   children: [
                     _buildTypeCard("Tuition"),
-                    SizedBox(width: 8.w),
+                    SizedBox(width: 8),
                     _buildTypeCard("Enrichment class"),
                   ],
                 ),
 
-                SizedBox(height: 24.h),
+                SizedBox(height: 24),
 
                 // ================== SUBJECT SECTION ==================
                 _buildSectionTitle('What subject you are looking for?'),
-                SizedBox(height: 16.h),
+                SizedBox(height: 16),
                 SimpleCard(
                   controller: parsenttutorRegController.whatSubjectController,
-                  hintText: 'Write subjects name (e.g. Bangla)',
+                  hintText: 'Write subjects name',
                 ),
 
-                SizedBox(height: 40.h),
+                SizedBox(height: 40),
 
                 // ================== SUBMIT BUTTON (Logic Updated) ==================
                 Obx(
@@ -86,7 +84,7 @@ class HomeScreen extends StatelessWidget {
                     text: recommendedController.isLoading.value
                         ? 'Loading...'
                         : 'Submit',
-                    fontSize: 18.sp,
+                    fontSize: 18,
                     fontWeight: FontWeight.bold,
                     bgGradient: const LinearGradient(
                       colors: [Color(0xff2563EB), Color(0xff2563EB)],
@@ -101,7 +99,6 @@ class HomeScreen extends StatelessWidget {
                           .text
                           .trim();
 
-                      // ভ্যালিডেশন
                       if (selectedLevel.isEmpty ||
                           selectedType.isEmpty ||
                           subjects.isEmpty) {
@@ -114,7 +111,6 @@ class HomeScreen extends StatelessWidget {
                         return;
                       }
 
-                      // ১. প্রোফাইল ডাটা কন্ট্রোলারে সেট করা
                       parsenttutorRegController
                               .childEducationLevelController
                               .text =
@@ -122,17 +118,14 @@ class HomeScreen extends StatelessWidget {
                       parsenttutorRegController.classTypeController.text =
                           selectedType;
 
-                      // ২. সার্ভারে প্রোফাইল ডাটা পোস্ট করা
                       await parsenttutorRegController.parentRegistration();
 
-                      // ৩. প্রোফাইল ডাটা অনুযায়ী রিকমেন্ডেড ক্লাস ফেচ করা
                       await recommendedController.fetchRecommendedClasses(
                         level: selectedLevel,
                         type: selectedType,
                         subjects: subjects,
                       );
 
-                      // ৪. হোম ডিটেইলসে নেভিগেট
                       Get.offAllNamed(AppRoute.homedetels);
 
                       Future.delayed(const Duration(milliseconds: 500), () {
@@ -145,13 +138,13 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
 
-                SizedBox(height: 16.h),
+                SizedBox(height: 16),
 
                 // ================== SKIP BUTTON ==================
                 CustomSuperButton(
                   text: 'Skip',
                   fontWeight: FontWeight.bold,
-                  fontSize: 18.sp,
+                  fontSize: 18,
                   borderColor: const Color(0xff2563EB),
                   textGradient: Appgradient.primaryGradient,
                   onTap: () {
@@ -164,7 +157,7 @@ class HomeScreen extends StatelessWidget {
                     });
                   },
                 ),
-                SizedBox(height: 30.h),
+                SizedBox(height: 30),
               ],
             ),
           ),
@@ -177,7 +170,7 @@ class HomeScreen extends StatelessWidget {
   Widget _buildSectionTitle(String title) => Text(
     title,
     style: TextStyle(
-      fontSize: 16.sp,
+      fontSize: 16,
       color: const Color(0xff2B2B2B),
       fontWeight: FontWeight.bold,
     ),

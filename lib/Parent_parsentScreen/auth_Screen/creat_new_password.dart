@@ -20,17 +20,17 @@ class CreatNewPassword extends StatelessWidget {
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          padding: EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 120.h),
+              SizedBox(height: 120),
 
               Center(
                 child: Text(
                   Staticstring.createnewpassword,
                   style: TextStyle(
-                    fontSize: 28.sp,
+                    fontSize: 28,
                     fontWeight: FontWeight.bold,
                     foreground: Paint()
                       ..shader = Appgradient.primaryGradient.createShader(
@@ -40,24 +40,27 @@ class CreatNewPassword extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(height: 12.h),
+              SizedBox(height: 12),
 
               Center(
                 child: Text(
                   Staticstring.createnewpasswordetesls,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: const Color(0xff888888), fontSize: 12.sp),
+                  style: TextStyle(
+                    color: const Color(0xff888888),
+                    fontSize: 12,
+                  ),
                 ),
               ),
 
-              SizedBox(height: 44.h),
+              SizedBox(height: 44),
 
               // Password label
               Text(
                 Staticstring.password,
-                style: TextStyle(color: const Color(0xff2B2B2B), fontSize: 16.sp),
+                style: TextStyle(color: const Color(0xff2B2B2B), fontSize: 16),
               ),
-              SizedBox(height: 12.h),
+              SizedBox(height: 12),
 
               // New Password field
               CustomPasswordFormField(
@@ -66,14 +69,17 @@ class CreatNewPassword extends StatelessWidget {
                 iconPath: 'assets/icon/Frame (1).svg',
               ),
 
-              SizedBox(height: 24.h),
+              SizedBox(height: 24),
 
               // Confirm Password label
               Text(
                 Staticstring.confirmPassword,
-                style: TextStyle(color: const Color(0xff2B2B2B), fontSize: 16.sp),
+                style: TextStyle(
+                  color: const Color(0xff2B2B2B),
+                  fontSize: 16.sp,
+                ),
               ),
-              SizedBox(height: 12.h),
+              SizedBox(height: 12),
 
               // Confirm Password field
               CustomPasswordFormField(
@@ -82,26 +88,27 @@ class CreatNewPassword extends StatelessWidget {
                 iconPath: 'assets/icon/Frame (1).svg',
               ),
 
-              SizedBox(height: 100.h),
+              SizedBox(height: 100),
 
               // ✅ Update Password Button with Loading Logic
-              Obx(() => authController.isLoading.value
-                  ? const Center(
-                child: CircularProgressIndicator(
-                  color: Color(0xff2563EB),
-                ),
-              )
-                  : CustomSuperButton(
-                text: Staticstring.updatePassword,
-                fontSize: 20.sp,
-                onTap: () {
-                  // কন্ট্রোলারের পাসওয়ার্ড রিসেট ফাংশন কল
-                  authController.setNewPassword();
-                },
-                bgGradient: Appgradient.primaryGradient,
-              )),
+              Obx(
+                () => authController.isLoading.value
+                    ? const Center(
+                        child: CircularProgressIndicator(
+                          color: Color(0xff2563EB),
+                        ),
+                      )
+                    : CustomSuperButton(
+                        text: Staticstring.updatePassword,
+                        fontSize: 20,
+                        onTap: () {
+                          authController.setNewPassword();
+                        },
+                        bgGradient: Appgradient.primaryGradient,
+                      ),
+              ),
 
-              SizedBox(height: 40.h),
+              SizedBox(height: 40),
             ],
           ),
         ),

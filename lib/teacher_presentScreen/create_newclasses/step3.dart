@@ -66,7 +66,7 @@ class Step3 extends StatelessWidget {
         SizedBox(height: 10.h),
         Simpletextfield(
           controller: controller.priceController,
-          hintText: "Enter price (e.g. 5000)",
+          hintText: "Enter price____",
         ),
 
         SizedBox(height: 20.h),
@@ -76,7 +76,7 @@ class Step3 extends StatelessWidget {
         SizedBox(height: 10.h),
         Simpletextfield(
           controller: controller.dayController,
-          hintText: "e.g. Monday, Wednesday",
+          hintText: "Day to Day",
         ),
       ],
     );

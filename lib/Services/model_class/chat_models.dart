@@ -18,9 +18,9 @@ class ChatMessageResponse {
       next: json['next'],
       previous: json['previous'],
       results:
-          (json['results'] as List?)
-              ?.map((e) => ChatMessageModel.fromJson(e))
-              .toList() ??
+      (json['results'] as List?)
+          ?.map((e) => ChatMessageModel.fromJson(e))
+          .toList() ??
           [],
     );
   }
@@ -56,9 +56,10 @@ class ChatMessageModel {
       content: json['content'] ?? "",
       messageType: json['message_type'] ?? "text",
       isRead: json['is_read'] ?? false,
+      // ✅ ফিক্স: এখানে .toLocal() যোগ করা হয়েছে যাতে সময় সঠিক দেখায়
       createdAt: DateTime.parse(
         json['created_at'] ?? DateTime.now().toString(),
-      ),
+      ).toLocal(),
       senderDetails: SenderDetails.fromJson(json['sender_details'] ?? {}),
     );
   }
@@ -107,16 +108,16 @@ class ChatConversationModel {
   });
 
   factory ChatConversationModel.fromJson(
-    Map<String, dynamic> json, {
-    int? currentUserId,
-  }) {
+      Map<String, dynamic> json, {
+        int? currentUserId,
+      }) {
     var participants = json['participants'] as List? ?? [];
     Map<String, dynamic>? targetUserJson;
 
     if (currentUserId != null && participants.isNotEmpty) {
       try {
         targetUserJson = participants.firstWhere(
-          (p) => p['id'] != currentUserId,
+              (p) => p['id'] != currentUserId,
         );
       } catch (e) {
         targetUserJson = participants.isNotEmpty ? participants[0] : null;
@@ -145,9 +146,10 @@ class ChatConversationModel {
       id: json['id'] ?? 0,
       lastMessage: messageContent,
       unreadCount: json['unread_count'] ?? 0,
+      // ✅ ফিক্স: এখানেও .toLocal() যোগ করা হয়েছে
       updatedAt: DateTime.parse(
         json['updated_at'] ?? DateTime.now().toString(),
-      ),
+      ).toLocal(),
       otherUser: targetUserJson != null
           ? OtherUser.fromJson(targetUserJson)
           : defaultUser,

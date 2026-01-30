@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'package:first_project/Parent_parsentScreen/profile_Screen/profileController/profile_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:first_project/core/route/general_controller/location_controller.dart';
 
@@ -22,7 +21,7 @@ class Profilesecation extends StatelessWidget {
 
     return Container(
       // Reduced padding slightly to maintain proper top spacing
-      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 15.h),
+      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -54,8 +53,8 @@ class Profilesecation extends StatelessWidget {
             }
 
             return Container(
-              height: 50.h,
-              width: 50.w,
+              height: 50,
+              width: 50,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Colors.grey[200],
@@ -65,7 +64,7 @@ class Profilesecation extends StatelessWidget {
           }),
 
           // --- ✅ DYNAMIC PROFILE IMAGE END ---
-          SizedBox(width: 12.w),
+          SizedBox(width: 12),
 
           // User name and location section
           Expanded(
@@ -78,14 +77,14 @@ class Profilesecation extends StatelessWidget {
                   () => Text(
                     "Hi, ${profileController.fullName.value}",
                     style: TextStyle(
-                      fontSize: 18.sp,
+                      fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: const Color(0xff121212),
                     ),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                SizedBox(height: 4.h),
+                SizedBox(height: 4),
 
                 // Display current location
                 Obx(
@@ -95,7 +94,7 @@ class Profilesecation extends StatelessWidget {
                         : locationController.currentAddress.value.isEmpty
                         ? "Location not found"
                         : locationController.currentAddress.value,
-                    style: TextStyle(fontSize: 14.sp, color: Colors.grey),
+                    style: TextStyle(fontSize: 14, color: Colors.grey),
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
                   ),
@@ -111,11 +110,11 @@ class Profilesecation extends StatelessWidget {
               // Get.toNamed(AppRoute.notifications);
             },
             child: Container(
-              height: 45.h,
-              width: 45.w,
+              height: 45,
+              width: 45,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(12.r),
+                borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.05),
@@ -130,15 +129,15 @@ class Profilesecation extends StatelessWidget {
                   Icon(
                     Icons.notifications_none_rounded,
                     color: const Color(0xff121212),
-                    size: 26.sp,
+                    size: 26,
                   ),
                   // Red dot to indicate new notifications
                   Positioned(
-                    right: 12.w,
-                    top: 12.h,
+                    right: 12,
+                    top: 12,
                     child: Container(
-                      height: 8.h,
-                      width: 8.w,
+                      height: 8,
+                      width: 8,
                       decoration: const BoxDecoration(
                         color: Colors.red,
                         shape: BoxShape.circle,

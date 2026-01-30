@@ -19,7 +19,6 @@ class MyReviewController extends GetxController {
     fetchMyReviews(); // Fetch reviews when controller is initialized
   }
 
-  /// Fetch user's reviews from API
   Future<void> fetchMyReviews() async {
     try {
       isLoading(true);

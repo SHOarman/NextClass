@@ -10,14 +10,12 @@ class RecommendedController extends GetxController {
   var recommendedList = <RecommendedClass>[].obs;
   var isLoading = false.obs;
 
-  // ডাইনামিক ফিল্টারিং ফাংশন
   Future<void> fetchRecommendedClasses({String? level, String? type, String? subjects}) async {
     try {
       isLoading(true);
       final SharedPreferences prefs = await SharedPreferences.getInstance();
       String? token = prefs.getString('token');
 
-      // এপিআই ইউআরএল তৈরি - আপনার প্রোফাইল ডাটা অনুযায়ী
       final String url = "${ApiServices.baseUrl}/api/accounts/parent-profile/active_classes/?"
           "child_education_level=${level ?? ''}"
           "&class_type=${type ?? ''}"
@@ -34,7 +32,6 @@ class RecommendedController extends GetxController {
       if (response.statusCode == 200) {
         var decodedData = jsonDecode(response.body);
 
-        // results -> features লজিক হ্যান্ডেল করা
         var responseModel = RecommendedClassResponse.fromJson(decodedData);
         recommendedList.assignAll(responseModel.results ?? []);
 

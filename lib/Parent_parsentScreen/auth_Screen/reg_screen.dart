@@ -1,8 +1,6 @@
 import 'package:first_project/Parent_parsentScreen/auth_Screen/auth_controller/auth_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-
 import '../../core/route/general_controller/general_controller.dart';
 import '../../core/route/route.dart';
 import '../../unity/app_colors/app_gradient.dart';
@@ -15,7 +13,6 @@ class RegScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // কন্ট্রোলার ইনজেক্ট করা
     final AuthController authController = Get.put(AuthController());
     final GenaralControler genController = Get.put(GenaralControler());
 
@@ -27,12 +24,12 @@ class RegScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 60.h),
+              SizedBox(height: 60),
               Center(
                 child: Text(
                   Staticstring.register,
                   style: TextStyle(
-                    fontSize: 28.sp,
+                    fontSize: 28,
                     fontWeight: FontWeight.bold,
                     foreground: Paint()
                       ..shader = Appgradient.primaryGradient.createShader(
@@ -47,22 +44,22 @@ class RegScreen extends StatelessWidget {
                   Staticstring.registerdetels,
                   style: TextStyle(
                     color: const Color(0xff888888),
-                    fontSize: 12.sp,
+                    fontSize: 12,
                   ),
                   textAlign: TextAlign.center,
                 ),
               ),
 
-              SizedBox(height: 40.h),
+              SizedBox(height: 40),
               // Name Field
               Text(
                 Staticstring.fullname,
                 style: TextStyle(
                   color: const Color(0xff2B2B2B),
-                  fontSize: 16.sp,
+                  fontSize: 16,
                 ),
               ),
-              SizedBox(height: 12.h),
+              SizedBox(height: 12),
               CustomTextField(
                 hintText: 'Enter your full name...',
                 controller: authController.nameController,
@@ -70,16 +67,16 @@ class RegScreen extends StatelessWidget {
                 enableValidation: false,
               ),
 
-              SizedBox(height: 24.h),
+              SizedBox(height: 24),
               // Email Field
               Text(
                 Staticstring.email,
                 style: TextStyle(
                   color: const Color(0xff2B2B2B),
-                  fontSize: 16.sp,
+                  fontSize: 16,
                 ),
               ),
-              SizedBox(height: 12.h),
+              SizedBox(height: 12),
               CustomTextField(
                 hintText: 'Enter your email...',
                 controller: authController.createemailController,
@@ -89,48 +86,48 @@ class RegScreen extends StatelessWidget {
                 errorMessage: 'Invalid email format',
               ),
 
-              SizedBox(height: 24.h),
+              SizedBox(height: 24),
               // Password Field
               Text(
                 Staticstring.password,
                 style: TextStyle(
                   color: const Color(0xff2B2B2B),
-                  fontSize: 16.sp,
+                  fontSize: 16,
                 ),
               ),
-              SizedBox(height: 12.h),
+              SizedBox(height: 12),
               CustomPasswordFormField(
                 hintText: '********',
                 controller: authController.createpasswordController,
                 iconPath: 'assets/icon/Frame (1).svg',
               ),
 
-              SizedBox(height: 24.h),
+              SizedBox(height: 24),
               // Confirm Password Field
               Text(
                 Staticstring.confirmPassword,
                 style: TextStyle(
                   color: const Color(0xff2B2B2B),
-                  fontSize: 16.sp,
+                  fontSize: 16,
                 ),
               ),
-              SizedBox(height: 12.h),
+              SizedBox(height: 12),
               CustomPasswordFormField(
                 hintText: '********',
                 controller: authController.confirmPasswordController,
                 iconPath: 'assets/icon/Frame (1).svg',
               ),
 
-              SizedBox(height: 24.h),
+              SizedBox(height: 24),
               // Role Selection
               Text(
                 'select your role',
                 style: TextStyle(
                   color: const Color(0xff2B2B2B),
-                  fontSize: 16.sp,
+                  fontSize: 16,
                 ),
               ),
-              SizedBox(height: 12.h),
+              SizedBox(height: 12),
 
               GestureDetector(
                 onTap: () {
@@ -147,7 +144,7 @@ class RegScreen extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(height: 20.h),
+              SizedBox(height: 20),
 
               // ============================================
               // Checkbox + Register Button (Loading Logic)
@@ -179,7 +176,7 @@ class RegScreen extends StatelessWidget {
                                 color: genController.isCheck.value
                                     ? const Color(0xff2563EB)
                                     : Colors.black,
-                                fontSize: 12.sp,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -187,7 +184,7 @@ class RegScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(height: 60.h), // Spacing adjusted
+                    SizedBox(height: 60), // Spacing adjusted
 
                     // ✅ Register Button with Loading State
                     authController.isLoading.value
@@ -215,21 +212,20 @@ class RegScreen extends StatelessWidget {
                             colorText: Colors.white,
                           );
                         } else {
-                          // কলিং রেজিস্টার ফাংশন
                           authController.register();
                         }
                       },
                       bgGradient: Appgradient.primaryGradient,
                     ),
 
-                    SizedBox(height: 40.h),
+                    SizedBox(height: 40),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
                           Staticstring.haveanaccount,
                           style: TextStyle(
-                            fontSize: 12.sp,
+                            fontSize: 12,
                             color: const Color(0xff2B2B2B),
                           ),
                         ),

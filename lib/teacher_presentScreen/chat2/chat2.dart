@@ -63,26 +63,39 @@ class _Chat2ScreenState extends State<Chat2> {
                 itemCount:
                     controller.messages.length +
                     (controller.isLoadMore.value ? 1 : 0),
+
+                // Chat2.dart এর itemBuilder-এর ভেতরে
                 itemBuilder: (context, index) {
-                  // Load-more indicator
-                  if (index == controller.messages.length) {
-                    return const Center(
-                      child: Padding(
-                        padding: EdgeInsets.all(8.0),
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                    );
-                  }
-
+                  // ... আগের কোড ...
                   final msg = controller.messages[index];
-
-                  // Alignment fix: compare IDs as string to avoid type mismatch
-                  // final bool isMe = msg.sender.toString() ==
-                  //     controller.currentUserId.value.toString();
                   final int myId = controller.currentUserId.value;
                   final bool isMe = (msg.sender == myId);
-                  return _buildMessageBubble(msg, isMe);
+
+                  return Container(
+                    key: ValueKey(msg.id),
+                    child: _buildMessageBubble(msg, isMe),
+                  );
                 },
+                // itemBuilder: (context, index) {
+                //   // Load-more indicator
+                //   if (index == controller.messages.length) {
+                //     return const Center(
+                //       child: Padding(
+                //         padding: EdgeInsets.all(8.0),
+                //         child: CircularProgressIndicator(strokeWidth: 2),
+                //       ),
+                //     );
+                //   }
+                //
+                //   final msg = controller.messages[index];
+                //
+                //   // Alignment fix: compare IDs as string to avoid type mismatch
+                //   // final bool isMe = msg.sender.toString() ==
+                //   //     controller.currentUserId.value.toString();
+                //   final int myId = controller.currentUserId.value;
+                //   final bool isMe = (msg.sender == myId);
+                //   return _buildMessageBubble(msg, isMe);
+                // },
               );
             }),
           ),
@@ -100,9 +113,13 @@ class _Chat2ScreenState extends State<Chat2> {
       backgroundColor: Colors.white,
       elevation: 0.5,
       leading: IconButton(
-        icon: const Icon(Icons.arrow_back, color: Colors.black),
-        onPressed: () => Get.back(),
+        onPressed: () {
+          Get.back();
+        },
+        icon: Icon(Icons.arrow_back_ios),
+        color: Color(0xFF2563EB),
       ),
+
       title: Row(
         children: [
           // User avatar
@@ -160,7 +177,7 @@ class _Chat2ScreenState extends State<Chat2> {
   // ================= Message Bubble =================
   Widget _buildMessageBubble(ChatMessageModel msg, bool isMe) {
     // Pending state: large temporary ID before server confirmation
-    final bool isPending = isMe && msg.id > 1000000000000;
+    // final bool isPending = isMe && msg.id > 1000000000000;
 
     return Align(
       alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
@@ -202,18 +219,18 @@ class _Chat2ScreenState extends State<Chat2> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (isPending)
-                  Padding(
-                    padding: EdgeInsets.only(right: 4.w),
-                    child: SizedBox(
-                      width: 10.w,
-                      height: 10.w,
-                      child: const CircularProgressIndicator(
-                        strokeWidth: 1.5,
-                        color: Colors.blue,
-                      ),
-                    ),
-                  ),
+                // if (isPending)
+                //   Padding(
+                //     padding: EdgeInsets.only(right: 4.w),
+                //     child: SizedBox(
+                //       width: 10.w,
+                //       height: 10.w,
+                //       child: const CircularProgressIndicator(
+                //         strokeWidth: 1.5,
+                //         color: Colors.blue,
+                //       ),
+                //     ),
+                //   ),
                 Text(
                   DateFormat('hh:mm a').format(msg.createdAt),
                   style: TextStyle(fontSize: 9.sp, color: Colors.grey),
@@ -283,6 +300,10 @@ class _Chat2ScreenState extends State<Chat2> {
 
   @override
   void dispose() {
+    if (Get.isRegistered<InboxController>()) {
+      Get.delete<InboxController>();
+    }
+
     msgController.dispose();
     _scrollController.dispose();
     super.dispose();

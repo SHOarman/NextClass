@@ -7,8 +7,7 @@ class ApiServices {
   ApiServices._();
 
   static const String baseUrl = 'http://10.10.7.51:8000';
-
-  // Auth Endpoints
+//=========================auth===================================
   static const String login = '$baseUrl/api/accounts/auth/login/';
   static const String register = '$baseUrl/api/accounts/auth/register/';
   static const String sendOtp = '$baseUrl/api/accounts/auth/resend_otp/';
@@ -32,35 +31,35 @@ class ApiServices {
   static const String topRated = "$baseUrl/api/tutors/profiles/topRated/";
   static const String featuredtutors = "$baseUrl/api/tutors/profiles/featured/";
 
-  // Create Class URL
+  // ===============================Create Class ===================================
   static const String createClass = '$baseUrl/api/classes/';
 
-  // Bookings
+  // ==============================Bookings==================================
   static const String bookings = "$baseUrl/api/bookings/";
   static const String techerallclasses = "$baseUrl/api/classes/my_listings/";
   static const String classSummary = "$baseUrl/api/classes/summary/";
 
-  // Teachers nearby
+  //=============================Teachers nearby====================================
   static const String teachersListLocationsWise =
       "$baseUrl/api/tutors/profiles/nearby/";
 
-  // Classes approved by admin
+  //==========================Classes approved by admin=====================================
   static const String parentApprovedClasses =
       "$baseUrl/api/classes/parent-approved-by-admin/";
   static const String listoffclass = "$baseUrl/api/classes/";
   static const String recommendedClasses =
       "/api/accounts/parent-profile/active_classes/";
 
-  // Booking details
+  //=============================Booking details===================================
   static const String bookingRequest = "$baseUrl/api/bookings/";
   static const String listbokking = "$baseUrl/api/bookings/";
   static const String cencelbokking = "$baseUrl/api/bookings/{id}/cancel/";
   static String confirmBooking(int id) => "/api/bookings/$id/confirm/";
 
-  // Review
+  //=========================================Review=========================================
   static const String reviewAdd = "$baseUrl/api/reviews/";
 
-  // Message Socket URL
+  //===================================Web Message Socket==========================================
   static String get socketBaseUrl {
     return baseUrl.replaceAll('http', 'ws');
   }
@@ -71,8 +70,10 @@ class ApiServices {
   static const String startConversation =
       "$baseUrl/api/chat/conversations/start_conversation/";
 
+
+  static const String favourites="$baseUrl/api/accounts/favourites/";
+
   //============================================================================
-  // ১. getChatMessages: মেসেজ লিস্ট এবং পেজিনেশন সাপোর্ট (Fixed 404 issue)
   //============================================================================
   static Future<Map<String, dynamic>?> getChatMessages(
     int conversationId, {
@@ -82,7 +83,6 @@ class ApiServices {
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('token');
 
-      // URL Formatting: conversation_id এবং page প্যারামিটার যুক্ত করা
       final String url =
           "$chatMessages?conversation_id=$conversationId&page=$page&ordering=-created_at";
 
@@ -111,7 +111,6 @@ class ApiServices {
   }
 
   //============================================================================
-  // ২. postMarkAsRead: মেসেজ রিড হিসেবে মার্ক করা
   //============================================================================
   static Future<bool> postMarkAsRead(int id) async {
     try {
@@ -136,7 +135,6 @@ class ApiServices {
   }
 
   //============================================================================
-  // ৩. sendMessage: HTTP (Socket Fallback) এর মাধ্যমে মেসেজ পাঠানো
   //============================================================================
   static Future<bool> sendChatMessage(
     int conversationId,
@@ -146,7 +144,6 @@ class ApiServices {
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('token');
 
-      // ব্যাকএন্ড সাধারণত conversation_id সহ মেসেজ অবজেক্ট আশা করে
       final response = await http.post(
         Uri.parse(chatMessages),
         headers: {
@@ -169,7 +166,6 @@ class ApiServices {
   }
 
   //============================================================================
-  // ৪. startChatConversation: নতুন কনভারসেশন তৈরি বা ফেচ করা
   //============================================================================
   static Future<Map<String, dynamic>?> startChatConversation(
     int otherUserId,

@@ -2,24 +2,38 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-import '../../../../../../../core/route/route.dart';
+// Controllers
+import '../../../../../../../Services/Controller_view/chatlogincontoller.dart';
 
-class Tusioncomplectfullreviewscreen extends StatefulWidget {
-  const Tusioncomplectfullreviewscreen({super.key});
+// Routes & Utils
+import '../../../../../../../core/route/route.dart';
+// আপনার ফোল্ডার স্ট্রাকচার অনুযায়ী পাথ এডজাস্ট করা হয়েছে (৭ লেভেল আপ)
+import '../../../../../../../unity/app_colors/app_gradient.dart';
+
+// Widgets
+// আপনার ফোল্ডার স্ট্রাকচার অনুযায়ী পাথ এডজাস্ট করা হয়েছে (৬ লেভেল আপ)
+import '../../../../../../widget/custom_button/custom_button.dart';
+
+class Tutioncomplectfullreviewscreen extends StatefulWidget {
+  const Tutioncomplectfullreviewscreen({super.key});
 
   @override
-  State<Tusioncomplectfullreviewscreen> createState() =>
-      _Tusioncomplectfullreviewscreen();
+  State<Tutioncomplectfullreviewscreen> createState() =>
+      _Tutioncomplectfullreviewscreen();
 }
 
-class _Tusioncomplectfullreviewscreen
-    extends State<Tusioncomplectfullreviewscreen> {
+class _Tutioncomplectfullreviewscreen
+    extends State<Tutioncomplectfullreviewscreen> {
   bool isFavorite = false;
 
   @override
   Widget build(BuildContext context) {
     // Receive BookingModel from previous screen
     final dynamic data = Get.arguments;
+
+    // ✅ Global Chat Controller খুঁজে নেওয়া (Get.find ব্যবহার করা ভালো যদি আগে Put করা থাকে)
+    // যদি আগে Put না করা থাকে তবে Get.put কাজ করবে
+    final chatLogic = Get.put(ChatLogicController());
 
     // Map data safely from BookingModel
     final String tutorName = data?.tutorDetails?.fullName ?? 'Unknown Tutor';
@@ -29,17 +43,15 @@ class _Tusioncomplectfullreviewscreen
     final String address =
         data?.classDetails?.properties?.address ?? 'Location not specified';
 
-    final String price =
-        data?.totalPrice ??
+    final String price = data?.totalPrice ??
         data?.classDetails?.properties?.pricePerHour ??
         '0.00';
 
     final String bio =
         data?.tutorDetails?.profile?.bio ?? 'No description available.';
 
-    final String profileImage =
-        (data?.tutorDetails?.profilePicture != null &&
-            data.tutorDetails.profilePicture.isNotEmpty)
+    final String profileImage = (data?.tutorDetails?.profilePicture != null &&
+        data.tutorDetails.profilePicture.isNotEmpty)
         ? data.tutorDetails.profilePicture
         : 'assets/backround/boking1.png';
 
@@ -112,24 +124,24 @@ class _Tusioncomplectfullreviewscreen
                         borderRadius: BorderRadius.circular(12),
                         child: profileImage.startsWith('http')
                             ? Image.network(
-                                profileImage,
-                                width: 140.w,
-                                height: 140.h,
-                                fit: BoxFit.cover,
-                                errorBuilder: (context, error, stackTrace) =>
-                                    Image.asset(
-                                      'assets/backround/boking1.png',
-                                      width: 140.w,
-                                      height: 140.h,
-                                      fit: BoxFit.cover,
-                                    ),
-                              )
-                            : Image.asset(
-                                profileImage,
+                          profileImage,
+                          width: 140.w,
+                          height: 140.h,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) =>
+                              Image.asset(
+                                'assets/backround/boking1.png',
                                 width: 140.w,
                                 height: 140.h,
                                 fit: BoxFit.cover,
                               ),
+                        )
+                            : Image.asset(
+                          profileImage,
+                          width: 140.w,
+                          height: 140.h,
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
 
@@ -225,6 +237,7 @@ class _Tusioncomplectfullreviewscreen
               padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
               child: Column(
                 children: [
+                  // Write a review Button
                   SizedBox(
                     width: double.infinity,
                     height: 54.h,
@@ -251,29 +264,45 @@ class _Tusioncomplectfullreviewscreen
                     ),
                   ),
                   SizedBox(height: 12.h),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 54.h,
-                    child: OutlinedButton(
-                      onPressed: () {
-                        // Add chat navigation here
-                      },
-                      style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: Color(0xff2563EB)),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
+
+                  // ✅ Chat with tutor Button (UPDATED)
+                  Obx(() {
+                    bool isLoading = chatLogic.isChatLoading.value;
+
+                    return SizedBox(
+                      width: double.infinity,
+                      // হাইট নির্দিষ্ট না করে CustomSuperButton এর ডিফল্ট হাইট ব্যবহার করতে পারেন
+                      // অথবা UI ঠিক রাখতে আগের মতো হাইট র‍্যাপার দিতে পারেন।
+                      // সাধারণত CustomSuperButton এর নিজস্ব প্যাডিং থাকে।
+                      child: CustomSuperButton(
+                        text: isLoading ? "Opening..." : 'Chat with tutor',
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18.sp,
+
+                        // লোডিং অবস্থায় ক্লিক ডিজেবল
+                        onTap: isLoading
+                            ? () {}
+                            : () {
+                          if (data?.tutorDetails?.id != null) {
+                            chatLogic.initiateChat(
+                              receiverId: data.tutorDetails!.id!,
+                              name: data.tutorDetails?.fullName ??
+                                  "Tutor",
+                              profilePicture:
+                              data.tutorDetails?.profilePicture ?? "",
+                            );
+                          } else {
+                            Get.snackbar(
+                                "Error", "Tutor information missing");
+                          }
+                        },
+                        borderColor: const Color(0xff2563EB),
+                        textGradient: Appgradient.primaryGradient,
+                        // বাটনের হাইট যদি CustomSuperButton এ সেট করা থাকে তবে ঠিক আছে,
+                        // না হলে এখানে কাস্টমাইজ করা যেতে পারে।
                       ),
-                      child: Text(
-                        'Chat with tutor',
-                        style: TextStyle(
-                          color: const Color(0xff2563EB),
-                          fontSize: 18.sp,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
+                    );
+                  }),
                 ],
               ),
             ),

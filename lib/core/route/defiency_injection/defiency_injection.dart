@@ -14,7 +14,9 @@ import 'package:get/get.dart';
 
 import '../../../Parent_parsentScreen/home_Ui/homedetels/bokkingdetels/bokkingcontroller.dart';
 import '../../../Services/Controller_view/chat_list_controller.dart';
-import '../../../Services/Controller_view/expandedcardController.dart';
+import '../../../Services/Controller_view/chatlogincontoller.dart';
+import '../../../Services/Controller_view/chatlogintechercontroller.dart';
+import '../../../Services/Controller_view/expanded_card_controller.dart';
 import '../../../Services/Controller_view/inbox_controller.dart';
 import '../../../Services/Controller_view/confirm_booking_controller.dart';
 import '../../../Services/Controller_view/delete_class_controller.dart';
@@ -101,6 +103,8 @@ class DependencyInjection {
     // Get.lazyPut(() => Chartmsg());
     Get.lazyPut(() => ChatListController());
     Get.lazyPut(() => InboxController());
+    Get.lazyPut(() => ChatLogicController());
+    Get.lazyPut(() => ChatLogicControllertecher());
 
     //============classdetels================================
     Get.lazyPut(() => TeacherDetailsController());
@@ -122,6 +126,6 @@ class DependencyInjection {
     //===========review====================
     Get.lazyPut(() => ReviewController());
     Get.lazyPut(() => MyReviewController());
-    Get.lazyPut(()=>ExpandedPageController());
+    Get.lazyPut(() => ExpandedPageController());
   }
 }

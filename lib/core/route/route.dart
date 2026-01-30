@@ -665,7 +665,7 @@ class AppRoute {
     GetPage(name: reviewpage, page: () => Reviewadd()),
     GetPage(
       name: tusioncomplectfullreviewscreen,
-      page: () => Tusioncomplectfullreviewscreen(),
+      page: () => Tutioncomplectfullreviewscreen(),
     ),
     GetPage(name: cancelModel, page: () => CancelModel()),
     GetPage(name: regVerifyScreenallow, page: () => RegScreen()),

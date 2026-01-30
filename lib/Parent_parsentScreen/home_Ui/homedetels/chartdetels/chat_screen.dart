@@ -21,9 +21,21 @@ class _ChatScreenState extends State<ChatScreen> {
   final ScrollController _scrollController = ScrollController();
 
   @override
+  @override
   void initState() {
     super.initState();
-    // InboxController's onInit handles arguments.
+
+    _scrollController.addListener(() {
+      if (_scrollController.position.pixels >=
+          _scrollController.position.maxScrollExtent - 200) {
+        if (controller.hasMoreData.value && !controller.isLoadMore.value) {
+          controller.loadChatHistory(
+            controller.conversationId.value,
+            isLoadMoreAction: true,
+          );
+        }
+      }
+    });
   }
 
   @override
@@ -52,7 +64,8 @@ class _ChatScreenState extends State<ChatScreen> {
                 );
               }
 
-              // 3. Message List
+              final int myId = controller.currentUserId.value;
+
               return ListView.builder(
                 controller: _scrollController,
                 reverse: true,
@@ -60,26 +73,43 @@ class _ChatScreenState extends State<ChatScreen> {
                 itemCount: controller.messages.length,
                 itemBuilder: (context, index) {
                   final msg = controller.messages[index];
+                  final bool isMe = (msg.sender == myId);
 
-                  // Use InboxController's trusted currentUserId
-                  return Obx(() {
-                    final int myId = controller.currentUserId.value;
-                    final bool isMe = (msg.sender == myId);
-
-                    // Debug print to trace if alignment issue persists
-                    if (index == 0) {
-
-                      final bool isMe = msg.sender.toString() == controller.currentUserId.value.toString();
-                      // Only log for the latest message to avoid spam
-                      // debugPrint("MSG: ${msg.content}, Sender: ${msg.sender}, MyID: $myId, IsMe: $isMe");
-                      return _buildMessageBubble(msg, isMe);
-                    }
-
-
-                    return _buildMessageBubble(msg, isMe);
-                  });
+                  return Container(
+                    key: ValueKey(msg.id),
+                    child: _buildMessageBubble(msg, isMe),
+                  );
                 },
               );
+
+              // 3. Message List
+              // return ListView.builder(
+              //   controller: _scrollController,
+              //   reverse: true,
+              //   padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 15.h),
+              //   itemCount: controller.messages.length,
+              //   itemBuilder: (context, index) {
+              //     final msg = controller.messages[index];
+              //
+              //     // Use InboxController's trusted currentUserId
+              //     return Obx(() {
+              //       final int myId = controller.currentUserId.value;
+              //       final bool isMe = (msg.sender == myId);
+              //
+              //       // Debug print to trace if alignment issue persists
+              //       if (index == 0) {
+              //
+              //         final bool isMe = msg.sender.toString() == controller.currentUserId.value.toString();
+              //         // Only log for the latest message to avoid spam
+              //         // debugPrint("MSG: ${msg.content}, Sender: ${msg.sender}, MyID: $myId, IsMe: $isMe");
+              //         return _buildMessageBubble(msg, isMe);
+              //       }
+              //
+              //
+              //       return _buildMessageBubble(msg, isMe);
+              //     });
+              //   },
+              // );
             }),
           ),
           _buildInputArea(),
@@ -93,6 +123,13 @@ class _ChatScreenState extends State<ChatScreen> {
       backgroundColor: Colors.white,
       elevation: 0.5,
       leadingWidth: 40.w,
+      leading: IconButton(
+        onPressed: () {
+          Get.back();
+        },
+        icon: Icon(Icons.arrow_back_ios),
+        color: Color(0xFF2563EB),
+      ),
       title: Row(
         children: [
           Obx(
@@ -283,6 +320,10 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   void dispose() {
+    if (Get.isRegistered<InboxController>()) {
+      Get.delete<InboxController>();
+    }
+
     msgController.dispose();
     _scrollController.dispose();
     super.dispose();

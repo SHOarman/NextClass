@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+
 import '../../../Parent_parsentScreen/widget/custom_button/custom_button.dart';
+import '../../../Services/Controller_view/chatlogintechercontroller.dart';
 import '../../../Services/Controller_view/confirm_booking_controller.dart';
 import '../../../Services/model_class/bokkingmodelclass.dart';
 import '../../../unity/app_colors/app_gradient.dart';
 
 //======================== Main Padding Information Dialog ========================
 class Paddinginpormationmodel extends StatelessWidget {
+
   final VoidCallback reject;
   final VoidCallback chat;
   final VoidCallback? accept; // optional
@@ -23,12 +26,19 @@ class Paddinginpormationmodel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Controller Injection
     final ConfirmBookingController confirmController = Get.put(ConfirmBookingController());
+    final chatLogic = Get.put(ChatLogicControllertecher());
 
+    // Student Info Logic
     String studentName = booking.studentName ?? "N/A";
     String studentAge = (booking.studentAge != null && booking.studentAge! > 0)
         ? "${booking.studentAge} years old"
         : "N/A";
+
+    final int? parentId = booking.parent ?? booking.parentDetails?.id;
+    final String parentName = booking.parentDetails?.fullName ?? "Parent";
+    final String parentImage = booking.parentDetails?.profilePicture ?? "";
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
@@ -41,6 +51,7 @@ class Paddinginpormationmodel extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Header
           Center(
             child: Text(
               'Student Information',
@@ -52,14 +63,17 @@ class Paddinginpormationmodel extends StatelessWidget {
             ),
           ),
           SizedBox(height: 35.h),
+
+          // Info Tiles
           _buildInfoTile('What is the student name?', studentName),
           SizedBox(height: 24.h),
           _buildInfoTile('What is the student age?', studentAge),
           SizedBox(height: 40.h),
 
-          // Reject & Accept buttons
+          // Reject & Accept buttons Row
           Row(
             children: [
+              // Reject Button
               Expanded(
                 child: CustomSuperButton(
                   text: 'Reject',
@@ -69,6 +83,8 @@ class Paddinginpormationmodel extends StatelessWidget {
                 ),
               ),
               SizedBox(width: 8.w),
+
+              // Accept Button (with Loading)
               Expanded(
                 child: Obx(
                       () => CustomSuperButton(
@@ -92,18 +108,38 @@ class Paddinginpormationmodel extends StatelessWidget {
           ),
           SizedBox(height: 14.h),
 
-          // Chat with parent
-          CustomSuperButton(
-            text: 'Chat with parent',
-            onTap: chat,
-            borderColor: Colors.blue,
-            textColor: const Color(0xff2563EB),
-          ),
+          // Chat with parent Button (with Logic)
+          Obx(() {
+            bool isLoading = chatLogic.isChatLoading.value;
+
+            return CustomSuperButton(
+              text: isLoading ? "Opening..." : 'Chat with parent',
+
+              onTap: isLoading
+                  ? () {}
+                  : () {
+                if (parentId != null) {
+                  chatLogic.initiateChat(
+                      receiverId: parentId,
+                      name: parentName,
+                      profilePicture: parentImage
+                  );
+                } else {
+                  Get.snackbar("Error", "Parent information missing");
+                }
+              },
+
+              // স্টাইলিং
+              borderColor: const Color(0xff2563EB),
+              textColor: const Color(0xff2563EB),
+            );
+          })
         ],
       ),
     );
   }
 
+  // Helper Widget
   Widget _buildInfoTile(String label, String value) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -119,7 +155,18 @@ class Paddinginpormationmodel extends StatelessWidget {
   }
 }
 
+
+
+
+
+
+
+
 //======================== Extra Buttons Dialog ========================
+
+
+
+
 class Extrabuttonpaddinginpormationmodel extends StatelessWidget {
   final VoidCallback ontap1;
   final VoidCallback ontap2;
@@ -138,10 +185,20 @@ class Extrabuttonpaddinginpormationmodel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // ✅ 1. Chat Controller Injection
+    final chatLogic = Get.put(ChatLogicControllertecher());
+
+    // Student Data
     String studentName = bookingData.studentName ?? "N/A";
     String studentAge = (bookingData.studentAge != null && bookingData.studentAge! > 0)
         ? "${bookingData.studentAge} years old"
         : "N/A";
+
+    // ✅ 2. Parent Data Extraction (For Chat)
+    // আপনার মডেলে 'parent' হলো ID এবং 'parentDetails' হলো অবজেক্ট
+    final int? parentId = bookingData.parent ?? bookingData.parentDetails?.id;
+    final String parentName = bookingData.parentDetails?.fullName ?? "Parent";
+    final String parentImage = bookingData.parentDetails?.profilePicture ?? "";
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
@@ -154,37 +211,91 @@ class Extrabuttonpaddinginpormationmodel extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Title
           Center(
             child: Text(
               'Student Information',
-              style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold, color: Appgradient.textColor),
+              style: TextStyle(
+                  fontSize: 20.sp,
+                  fontWeight: FontWeight.bold,
+                  color: Appgradient.textColor
+              ),
             ),
           ),
           SizedBox(height: 35.h),
+
+          // Info Tiles
           _buildInfoTile('What is the student name?', studentName),
           SizedBox(height: 24.h),
           _buildInfoTile('What is the student age?', studentAge),
           SizedBox(height: 35.h),
-          CustomSuperButton(text: buttonname1, onTap: ontap1, bgGradient: const LinearGradient(colors: [Color(0xff2563EB), Color(0xff2563EB)])),
-          SizedBox(height: 12.h),
+
+          // Button 1 (সাধারণত Accept/View)
           CustomSuperButton(
-            text: buttonname2,
-            onTap: ontap2,
-            borderColor: const Color(0xff2563EB),
-            textGradient: const LinearGradient(colors: [Color(0xff2563EB), Color(0xff2563EB)]),
+            text: buttonname1,
+            onTap: ontap1,
+            bgGradient: const LinearGradient(
+                colors: [Color(0xff2563EB), Color(0xff2563EB)]
+            ),
           ),
+
+          SizedBox(height: 12.h),
+
+          // ✅ Button 2 (Chat Button with Logic)
+          Obx(() {
+            bool isLoading = chatLogic.isChatLoading.value;
+
+            return CustomSuperButton(
+              // লোডিং হলে টেক্সট চেঞ্জ হবে
+              text: isLoading ? "Opening..." : buttonname2,
+
+              // চ্যাট লজিক ইন্টিগ্রেশন
+              onTap: isLoading
+                  ? () {}
+                  : () {
+                if (parentId != null) {
+                  chatLogic.initiateChat(
+                      receiverId: parentId,
+                      name: parentName,
+                      profilePicture: parentImage
+                  );
+                } else {
+                  Get.snackbar("Error", "Parent information missing");
+                }
+              },
+
+              borderColor: const Color(0xff2563EB),
+              textGradient: const LinearGradient(
+                  colors: [Color(0xff2563EB), Color(0xff2563EB)]
+              ),
+            );
+          }),
         ],
       ),
     );
   }
 
+  // Helper Widget
   Widget _buildInfoTile(String label, String value) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyle(color: const Color(0xff888888), fontSize: 14.sp)),
+        Text(
+            label,
+            style: TextStyle(
+                color: const Color(0xff888888),
+                fontSize: 14.sp
+            )
+        ),
         SizedBox(height: 8.h),
-        Text(value, style: TextStyle(color: Appgradient.textColor, fontSize: 16.sp, fontWeight: FontWeight.w600)),
+        Text(
+            value,
+            style: TextStyle(
+                color: Appgradient.textColor,
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w600
+            )
+        ),
       ],
     );
   }

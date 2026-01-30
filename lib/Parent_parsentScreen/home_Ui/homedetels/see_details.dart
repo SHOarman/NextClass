@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-import '../../../../Services/Controller_view/expandedcardController.dart';
+import '../../../../Services/Controller_view/expanded_card_controller.dart';
 import '../../../core/route/route.dart';
 import '../../widget/custom_textfield/custom_textfield.dart';
 import '../homewigdet/recommended Classes/recommended_classes.dart';
@@ -14,8 +14,7 @@ class Seedetels extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Inject ExpandedPageController using GetX
-    final ExpandedPageController controller =
-    Get.put(ExpandedPageController());
+    final ExpandedPageController controller = Get.put(ExpandedPageController());
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -27,9 +26,7 @@ class Seedetels extends StatelessWidget {
               SizedBox(height: 100.h),
 
               // Back button to return to previous screen
-              BackSlashButton(
-                onTap: () => Get.back(),
-              ),
+              BackSlashButton(onTap: () => Get.back()),
 
               SizedBox(height: 40.h),
 
@@ -86,10 +83,8 @@ class Seedetels extends StatelessWidget {
 
                     return Exploerclasses(
                       selectindex: index,
-                      imagepath:
-                      props.tutorDetails.profilePicture ?? "",
-                      tutorielname:
-                      props.tutorDetails.fullName,
+                      imagepath: props.tutorDetails.profilePicture ?? "",
+                      tutorielname: props.tutorDetails.fullName,
                       subjectName: props.subject,
                       level: props.level,
                       amount: props.pricePerHour,

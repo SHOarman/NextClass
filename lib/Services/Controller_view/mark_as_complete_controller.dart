@@ -26,7 +26,6 @@ class MarkAsCompleteController extends GetxController {
       }
 
       //=============== API Endpoint ===================
-      // POST /api/bookings/{id}/complete/
       final String url =
           "${ApiServices.baseUrl}/api/bookings/$bookingId/complete/";
 

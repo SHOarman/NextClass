@@ -63,7 +63,7 @@ class InboxController extends GetxController {
     }
   }
 
-  // Load current user id (ProfileController -> SharedPreferences)
+  // Load current user id
   Future<void> _loadUserId() async {
     if (Get.isRegistered<ProfileController>()) {
       currentUserId.value = Get.find<ProfileController>().userId.value;
@@ -117,7 +117,6 @@ class InboxController extends GetxController {
           currentPage++;
         }
 
-        // Keep newest message at index 0
         messages.sort((a, b) => b.createdAt.compareTo(a.createdAt));
         messages.refresh();
       }
@@ -157,7 +156,6 @@ class InboxController extends GetxController {
     }
   }
 
-  // Reconnect socket after delay
   void _scheduleReconnect(int convId) {
     isConnected.value = false;
     if (_isDisposed) return;
@@ -166,13 +164,14 @@ class InboxController extends GetxController {
     });
   }
 
-  // Handle socket events
   void _handleSocketEvent(dynamic event, int convId) {
     try {
       final data = json.decode(event);
       if (data['type'] == 'chat_message') {
-        final msg = ChatMessageModel.fromJson(data['message']);
-        _handleIncomingMessage(msg, convId);
+        if (data['message'] != null) {
+          final msg = ChatMessageModel.fromJson(data['message']);
+          _handleIncomingMessage(msg, convId);
+        }
       } else if (data['type'] == 'typing') {
         isOtherUserTyping.value = data['is_typing'] ?? false;
       }
@@ -181,112 +180,46 @@ class InboxController extends GetxController {
     }
   }
 
-  // Insert real message and remove temp duplicate
+  // ==================== INCOMING MESSAGE ====================
   void _handleIncomingMessage(ChatMessageModel newMessage, int convId) {
-    if (newMessage.conversation != convId && newMessage.conversation != 0)
+    if (newMessage.conversation != convId && newMessage.conversation != 0) {
       return;
-
-    //final myIdStr = currentUserId.value.toString();
-
-    final String myIdStr = currentUserId.value.toString();
-    final String senderIdStr = newMessage.sender.toString();
-
-
-    messages.removeWhere(
-          (m) =>
-      m.id == newMessage.id ||
-          (m.sender.toString() == myIdStr &&
-              m.content == newMessage.content &&
-              m.id > 1000000000000), // টেম্পোরারি আইডি সাধারণত অনেক বড় হয়
-    );
-
-    messages.insert(0, newMessage);
-    messages.refresh();
-
-
-    if (Get.isRegistered<ChatListController>()) {
-      Get.find<ChatListController>().updateConversationFromSocket(
-        newMessage,
-        convId,
-      );
     }
 
-    // messages.removeWhere(
-    //   (m) =>
-    //       m.id == newMessage.id ||
-    //       (m.sender.toString() == myIdStr &&
-    //           m.content == newMessage.content &&
-    //           m.id > 1000000000000),
-    // );
+    final String myIdStr = currentUserId.value.toString();
 
-    // messages.insert(0, newMessage);
-    // messages.refresh();
+    // Duplicate Check
+    bool exists = messages.any(
+      (m) =>
+          m.id == newMessage.id ||
+          (m.sender.toString() == myIdStr &&
+              m.content == newMessage.content &&
+              m.id > 1000000000000),
+    );
 
-    // if (Get.isRegistered<ChatListController>()) {
-    //   Get.find<ChatListController>().updateConversationFromSocket(
-    //     newMessage,
-    //     convId,
-    //   );
-    // }
+    if (!exists) {
+      messages.insert(0, newMessage);
+      messages.refresh();
+
+      // if (Get.isRegistered<ChatListController>()) {
+      //   Get.find<ChatListController>().updateConversationFromSocket(
+      //     newMessage,
+      //     convId,
+      //   );
+      // }
+    }
   }
 
-  // //==================== SEND ====================
-  // Future<void> sendMessage(String text) async {
-  //   if (text.trim().isEmpty) return;
-  //   final content = text.trim();
-
-  //   if (currentUserId.value == 0) {
-  //     await _loadUserId();
-  //   }
-  //   final myId = currentUserId.value;
-
-  //   final tempId = DateTime.now().millisecondsSinceEpoch;
-
-  //   final tempMsg = ChatMessageModel(
-  //     id: tempId,
-  //     conversation: conversationId.value,
-  //     sender: myId,
-  //     content: content,
-  //     messageType: 'text',
-  //     isRead: false,
-  //     createdAt: DateTime.now(),
-  //     senderDetails: SenderDetails(
-  //       id: myId,
-  //       fullName: 'Me',
-  //       profilePicture: '',
-  //       userType: '',
-  //       status: 'active',
-  //     ),
-  //   );
-
-  //   messages.insert(0, tempMsg);
-  //   messages.refresh();
-
-  //   if (isConnected.value && channel != null) {
-  //     try {
-  //       channel!.sink.add(
-  //         json.encode({'type': 'chat_message', 'message': content}),
-  //       );
-  //     } catch (_) {
-  //       await _sendViaHttp(conversationId.value, content, tempId);
-  //     }
-  //   } else {
-  //     await _sendViaHttp(conversationId.value, content, tempId);
-  //   }
-  // }
-
-
-
+  // ==================== SEND MESSAGE ====================
   Future<void> sendMessage(String text) async {
     if (text.trim().isEmpty) return;
     final String messageContent = text.trim();
 
     final myId = currentUserId.value;
-    // একটি খুব বড় টেম্পোরারি আইডি তৈরি করুন (যেমন বর্তমান সময়)
     final tempId = DateTime.now().millisecondsSinceEpoch;
 
     final tempMsg = ChatMessageModel(
-      id: tempId, // এই বড় আইডিটি দেখে আমরা লোডার চিনব
+      id: tempId,
       conversation: conversationId.value,
       sender: myId,
       content: messageContent,
@@ -302,28 +235,45 @@ class InboxController extends GetxController {
       ),
     );
 
+    // 1. Add locally
     messages.insert(0, tempMsg);
     messages.refresh();
 
-    // সকেট বা এপিআই এর মাধ্যমে মেসেজ পাঠান
+    // 2. Update Chat List (Card)
+    if (Get.isRegistered<ChatListController>()) {
+      Get.find<ChatListController>().updateConversationFromSocket(
+        tempMsg,
+        conversationId.value,
+      );
+    }
+
+    // 3. Send via Socket
     if (isConnected.value && channel != null) {
-      channel!.sink.add(json.encode({'type': 'chat_message', 'message': messageContent}));
-    } else {
-      await _sendViaHttp(conversationId.value, messageContent, tempId);
+      try {
+        channel!.sink.add(
+          json.encode({'type': 'chat_message', 'message': messageContent}),
+        );
+      } catch (e) {
+        debugPrint("Socket Send Error: $e");
+      }
     }
+
+    // 4. Send via API (Background)
+    // await _sendViaHttp(conversationId.value, messageContent, tempId);
   }
-  // Fallback HTTP send
-  Future<void> _sendViaHttp(int convId, String content, int tempId) async {
-    final success = await ApiServices.sendChatMessage(convId, content);
-    if (success) {
-      Future.delayed(const Duration(seconds: 1), () {
-        loadChatHistory(convId);
-      });
-    } else {
-      messages.removeWhere((m) => m.id == tempId);
-      Get.snackbar('Error', 'Message failed to send');
-    }
-  }
+
+  // ==================== HTTP SEND (FIXED) ====================
+  // Future<void> _sendViaHttp(int convId, String content, int tempId) async {
+  //   final success = await ApiServices.sendChatMessage(convId, content);
+  //
+  //   if (!success) {
+  //     // Remove only if failed
+  //     messages.removeWhere((m) => m.id == tempId);
+  //     messages.refresh();
+  //     Get.snackbar('Error', 'Message failed to send');
+  //   }
+  //
+  // }
 
   //==================== CONVERSATION ====================
   Future<void> _createConversationIfNeeded() async {

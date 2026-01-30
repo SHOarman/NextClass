@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+// ✅ আপনার ফোল্ডার স্ট্রাকচার অনুযায়ী সঠিক ইম্পোর্ট করুন
 import '../../Services/Controller_view/delete_booking_controller.dart';
+import '../../Services/Controller_view/chatlogintechercontroller.dart'; // Chat Controller Import
 import '../../Services/model_class/bokkingmodelclass.dart';
 import '../techerall_widget/customcard/customcard.dart';
 import '../techerall_widget/padding_information_model/padding_information_model.dart';
@@ -14,10 +16,11 @@ class RejectedValue extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Initialize delete booking controller
-    final DeleteBookingController deleteController = Get.put(
-      DeleteBookingController(),
-    );
+    // 1. Delete Controller
+    final DeleteBookingController deleteController = Get.put(DeleteBookingController());
+
+    // 2. Chat Controller (নতুন অ্যাড করা হলো)
+    final ChatLogicControllertecher chatLogic = Get.put(ChatLogicControllertecher());
 
     // Empty state
     if (list.isEmpty) {
@@ -41,9 +44,12 @@ class RejectedValue extends StatelessWidget {
           String parentName = booking.parentDetails?.fullName ?? 'Parent Name';
           String classLevel = booking.classDetails?.properties?.level ?? 'N/A';
           String profileImg =
-              booking.parentDetails?.profilePicture?.isNotEmpty == true
+          booking.parentDetails?.profilePicture?.isNotEmpty == true
               ? booking.parentDetails!.profilePicture!
               : 'assets/backround/Rectangle 5050 (5).png';
+
+          // প্যারেন্টের আইডি চ্যাটের জন্য
+          final int? parentId = booking.parent ?? booking.parentDetails?.id;
 
           return Padding(
             padding: EdgeInsets.only(bottom: 12.h),
@@ -53,7 +59,6 @@ class RejectedValue extends StatelessWidget {
               imagePath: profileImg,
               iconName: 'Rejected by you',
               fullscrenonTap: () {
-                // Show detailed dialog on card tap
                 showDialog(
                   context: context,
                   barrierDismissible: true,
@@ -64,25 +69,39 @@ class RejectedValue extends StatelessWidget {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16.r),
                     ),
-                    content: Rejecationpaddinginpormationmodel(
-                      bookingData: booking,
-                      buttonname1: 'Chat with parent',
-                      buttonname2: 'Delete from list',
-                      ontap1: () {
-                        // print("ljaj");
-                        // Action for chat button
-                        if (booking.id != null) {
-                          deleteController.deleteOrRejectBooking(booking.id!);
-                        }
-                      },
-                      ontap2: () {
-                        // print("fufff");
-                        // Action for delete button
-                        // if (booking.id != null) {
-                        //   deleteController.deleteOrRejectBooking(booking.id!);
-                        // }
-                      },
-                    ),
+                    content: Obx(() { // Obx ব্যবহার করা হলো যাতে লোডিং স্টেট আপডেট হয়
+                      return Rejecationpaddinginpormationmodel(
+                        bookingData: booking,
+
+                        // ✅ Button 1: Chat Logic
+                        buttonname1: chatLogic.isChatLoading.value
+                            ? 'Opening...'
+                            : 'Chat with parent',
+                        isLoading: chatLogic.isChatLoading.value, // বাটনে লোডার দেখাবে
+                        ontap1: chatLogic.isChatLoading.value
+                            ? () {}
+                            : () {
+                          if (parentId != null) {
+                            chatLogic.initiateChat(
+                                receiverId: parentId,
+                                name: parentName,
+                                profilePicture: profileImg
+                            );
+                          } else {
+                            Get.snackbar("Error", "Parent info missing");
+                          }
+                        },
+
+                        // ✅ Button 2: Delete Logic
+                        buttonname2: 'Delete from list',
+                        ontap2: () {
+                          if (booking.id != null) {
+                            deleteController.deleteOrRejectBooking(booking.id!);
+                            Get.back(); // ডিলিট হওয়ার পর ডায়ালগ বন্ধ হবে
+                          }
+                        },
+                      );
+                    }),
                   ),
                 );
               },

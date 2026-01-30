@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
+
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
@@ -19,16 +19,16 @@ class HomeController extends GetxController {
   // State variables
   // --------------------------
   var allBookingData = BookingResponseModel().obs;
-  var classList = [].obs;             // টিউটরের নিজের ক্লাস
-  var recommendedClasses = [].obs;    // রিকমেন্ডেড ক্লাস লিস্ট
-  var searchResults = [].obs;         // ✅ নতুন: সার্চ রেজাল্ট লিস্ট
+  var classList = [].obs; // টিউটরের নিজের ক্লাস
+  var recommendedClasses = [].obs; // রিকমেন্ডেড ক্লাস লিস্ট
+  var searchResults = [].obs; // ✅ নতুন: সার্চ রেজাল্ট লিস্ট
 
   var pendingRequestCount = 0.obs;
-  var isLoading = false.obs;          // জেনারেল লোডিং
-  var isRecLoading = false.obs;       // রিকমেন্ডেশন লোডিং
-  var isSearching = false.obs;        // ✅ নতুন: সার্চ লোডিং ইন্ডিকেটর
+  var isLoading = false.obs; // জেনারেল লোডিং
+  var isRecLoading = false.obs; // রিকমেন্ডেশন লোডিং
+  var isSearching = false.obs; // ✅ নতুন: সার্চ লোডিং ইন্ডিকেটর
 
-  var userSelectedSubject = "".obs;   // ইউজারের পছন্দের বিষয়
+  var userSelectedSubject = "".obs; // ইউজারের পছন্দের বিষয়
 
   // --------------------------
   // Lifecycle: onInit
@@ -56,7 +56,8 @@ class HomeController extends GetxController {
       String? token = prefs.getString('token');
 
       // সার্চ API URL (Query Parameter সহ)
-      String url = "${ApiServices.baseUrl}/api/accounts/parent-profile/active_classes/?search=$query";
+      String url =
+          "${ApiServices.baseUrl}/api/accounts/parent-profile/active_classes/?search=$query";
 
       var response = await http.get(
         Uri.parse(url),
@@ -88,10 +89,12 @@ class HomeController extends GetxController {
       String? token = prefs.getString('token');
 
       // SharedPreferences থেকে পছন্দের বিষয় নেওয়া
-      String preferredSubject = prefs.getString('preferred_subjects') ?? "English";
+      String preferredSubject =
+          prefs.getString('preferred_subjects') ?? "English";
       userSelectedSubject.value = preferredSubject;
 
-      String url = "${ApiServices.baseUrl}/api/accounts/parent-profile/active_classes/?preferred_subjects=$preferredSubject";
+      String url =
+          "${ApiServices.baseUrl}/api/accounts/parent-profile/active_classes/?preferred_subjects=$preferredSubject";
 
       var response = await http.get(
         Uri.parse(url),
