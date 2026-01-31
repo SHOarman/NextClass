@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../Services/Controller_view/expanded_card_controller.dart';
+import '../../../../Services/Controller_view/FavoriteController.dart'; // ফেভারিট কন্ট্রোলার ইমপোর্ট
 import '../../../core/route/route.dart';
 import '../../widget/custom_textfield/custom_textfield.dart';
 import '../homewigdet/recommended Classes/recommended_classes.dart';
@@ -13,8 +14,9 @@ class Seedetels extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Inject ExpandedPageController using GetX
+    // কন্ট্রোলারগুলো ইনজেক্ট করা
     final ExpandedPageController controller = Get.put(ExpandedPageController());
+    final FavoriteController favController = Get.put(FavoriteController());
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -25,61 +27,61 @@ class Seedetels extends StatelessWidget {
             children: [
               SizedBox(height: 100.h),
 
-              // Back button to return to previous screen
+              // ব্যাক বাটন
               BackSlashButton(onTap: () => Get.back()),
 
               SizedBox(height: 40.h),
 
-              // Search bar to filter classes by subject
+              // সার্চ বার
               SimpleCard(
                 controller: TextEditingController(),
                 hintText: 'Search by subject',
                 prefixicon: true,
                 onChanged: (value) {
-                  // Filter class list when user types
                   controller.filterBySubject(value);
                 },
               ),
 
               SizedBox(height: 24.h),
 
-              // Reactive UI using Obx (listens to controller changes)
+              // Obx ব্যবহার করে ডাটা লিসেন করা
               Obx(() {
-                // Show loader while data is loading
                 if (controller.isLoading.value) {
                   return const Center(
                     child: Padding(
-                      padding: EdgeInsets.only(top: 50),
+                      padding: EdgeInsets.only(top: 100),
                       child: CircularProgressIndicator(),
                     ),
                   );
                 }
 
-                // Show message if no data found
                 if (controller.activeClasses.isEmpty) {
                   return const Center(
                     child: Padding(
-                      padding: EdgeInsets.only(top: 50),
+                      padding: EdgeInsets.only(top: 100),
                       child: Text("No classes found from server"),
                     ),
                   );
                 }
 
-                // Grid view to show class cards
                 return GridView.builder(
-                  padding: EdgeInsets.only(top: 10.h),
+                  padding: EdgeInsets.only(top: 10.h, bottom: 20.h),
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2, // Two cards per row
+                    crossAxisCount: 2,
                     mainAxisSpacing: 12.h,
                     crossAxisSpacing: 12.w,
-                    childAspectRatio: 0.68, // Card height control
+                    childAspectRatio: 0.70, // কার্ডের হাইট ঠিক রাখা হয়েছে
                   ),
                   itemCount: controller.activeClasses.length,
                   itemBuilder: (context, index) {
                     final item = controller.activeClasses[index];
                     final props = item.properties;
+
+                    // ফেভারিট চেক করার লজিক (কন্ট্রোলারের লিস্টে এই আইডি আছে কি না)
+                    final bool isAddedToFav = favController.favoriteClasses
+                        .any((favItem) => favItem.id == item.id);
 
                     return Exploerclasses(
                       selectindex: index,
@@ -88,8 +90,16 @@ class Seedetels extends StatelessWidget {
                       subjectName: props.subject,
                       level: props.level,
                       amount: props.pricePerHour,
+
+                      // ফেভারিট স্ট্যাটাস পাস করা
+                      isFavorite: isAddedToFav,
+
+                      // ফেভারিট বাটনে ক্লিক করলে কি হবে
+                      onFavoriteTap: () {
+                        favController.toggleFavourite(item.id, index);
+                      },
+
                       onTap: () {
-                        // Navigate to details screen with selected data
                         Get.toNamed(
                           AppRoute.recommendedTeacherDetails,
                           arguments: item,

@@ -4,7 +4,6 @@ class RecommendedClassResponse {
   RecommendedClassResponse({this.results});
 
   factory RecommendedClassResponse.fromJson(Map<String, dynamic> json) {
-    // results -> features লিস্টটি রিড করা হচ্ছে
     var featuresList = json['results']?['features'] as List?;
     return RecommendedClassResponse(
       results: featuresList != null

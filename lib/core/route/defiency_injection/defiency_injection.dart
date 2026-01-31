@@ -13,6 +13,7 @@ import 'package:first_project/teacher_presentScreen/home_ui/home_controller.dart
 import 'package:get/get.dart';
 
 import '../../../Parent_parsentScreen/home_Ui/homedetels/bokkingdetels/bokkingcontroller.dart';
+import '../../../Services/Controller_view/FavoriteController.dart';
 import '../../../Services/Controller_view/chat_list_controller.dart';
 import '../../../Services/Controller_view/chatlogincontoller.dart';
 import '../../../Services/Controller_view/chatlogintechercontroller.dart';
@@ -127,5 +128,8 @@ class DependencyInjection {
     Get.lazyPut(() => ReviewController());
     Get.lazyPut(() => MyReviewController());
     Get.lazyPut(() => ExpandedPageController());
+
+    //==================favourite==========================
+    Get.lazyPut(()=>FavoriteController());
   }
 }
