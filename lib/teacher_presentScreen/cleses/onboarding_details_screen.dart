@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../Parent_parsentScreen/widget/back_slash/back_slash.dart';
@@ -26,7 +25,7 @@ class Onlodingdetelsscareen extends StatelessWidget {
 
     //================= Initialize booking controller ========================
     final Bookingtecherlistcontroller controller =
-        Get.isRegistered<Bookingtecherlistcontroller>()
+    Get.isRegistered<Bookingtecherlistcontroller>()
         ? Get.find<Bookingtecherlistcontroller>()
         : Get.put(Bookingtecherlistcontroller());
 
@@ -41,7 +40,7 @@ class Onlodingdetelsscareen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 60.h),
+              const SizedBox(height: 60),
 
               //================= Top row: Back button and inactive button ========================
               Row(
@@ -53,13 +52,12 @@ class Onlodingdetelsscareen extends StatelessWidget {
                     ontap: () => Get.toNamed(
                       AppRoute.inacriveongoingdetelsscreen,
                       arguments: classItem,
-
                     ),
                   ),
                 ],
               ),
 
-              SizedBox(height: 34.h),
+              const SizedBox(height: 34),
 
               //================= Search field with real-time filtering ========================
               SimpleCard(
@@ -69,7 +67,7 @@ class Onlodingdetelsscareen extends StatelessWidget {
                 onChanged: (value) => controller.updateSearchQuery(value),
               ),
 
-              SizedBox(height: 24.h),
+              const SizedBox(height: 24),
 
               //================= Tuition details section ========================
               Tuitiondetails(
@@ -82,16 +80,16 @@ class Onlodingdetelsscareen extends StatelessWidget {
                 title1: "Class ${props?.level ?? 'N/A'}",
               ),
 
-              SizedBox(height: 32.h),
+              const SizedBox(height: 32),
 
               //================= Enrolled student list section ========================
               Obx(() {
                 //================= Filter accepted or confirmed students ========================
                 final allInClass = (controller.groupedBookings[classId] ?? [])
                     .where((b) {
-                      final s = (b.status ?? "").toLowerCase().trim();
-                      return s == "confirmed" || s == "accepted";
-                    })
+                  final s = (b.status ?? "").toLowerCase().trim();
+                  return s == "confirmed" || s == "accepted";
+                })
                     .toList();
 
                 //================= Apply search filter ========================
@@ -114,67 +112,67 @@ class Onlodingdetelsscareen extends StatelessWidget {
                           'Booking by',
                           style: TextStyle(
                             color: Appgradient.textColor,
-                            fontSize: 20.sp,
+                            fontSize: 20,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
                         Text(
                           '${acceptedStudents.length}',
-                          style: TextStyle(
-                            color: const Color(0xff2563EB),
-                            fontSize: 20.sp,
+                          style: const TextStyle(
+                            color: Color(0xff2563EB),
+                            fontSize: 20,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
                       ],
                     ),
 
-                    SizedBox(height: 12.h),
+                    const SizedBox(height: 12),
                     const Text(
                       'Accept new student requests in the Bookings Section',
                       style: TextStyle(color: Color(0xff888888), fontSize: 12),
                     ),
 
-                    SizedBox(height: 24.h),
+                    const SizedBox(height: 24),
 
                     //================= Student list display ========================
                     acceptedStudents.isEmpty
-                        ? Center(
-                            child: Padding(
-                              padding: EdgeInsets.only(top: 40.h),
-                              child: const Text(
-                                "No enrolled students found.",
-                                style: TextStyle(color: Colors.grey),
-                              ),
-                            ),
-                          )
+                        ? const Center(
+                      child: Padding(
+                        padding: EdgeInsets.only(top: 40),
+                        child: Text(
+                          "No enrolled students found.",
+                          style: TextStyle(color: Colors.grey),
+                        ),
+                      ),
+                    )
                         : ListView.builder(
-                            shrinkWrap: true,
-                            padding: EdgeInsets.zero,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemCount: acceptedStudents.length,
-                            itemBuilder: (context, index) {
-                              final booking = acceptedStudents[index];
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: acceptedStudents.length,
+                      itemBuilder: (context, index) {
+                        final booking = acceptedStudents[index];
 
-                              return Padding(
-                                padding: EdgeInsets.only(bottom: 16.h),
-                                child: CustomCardnew(
-                                  title:
-                                      booking.parentDetails?.fullName ??
-                                      "Parent name",
-                                  subtitle: "Class ${props?.level ?? ''}",
-                                  iconName:
-                                      booking.studentName ?? "Student name",
-                                  imagePath:
-                                      booking.parentDetails?.profilePicture ??
-                                      'assets/backround/Rectangle 5050 (5).png',
-                                  fullscrenonTap: () {
-                                    _showStudentInfoModal(context, booking);
-                                  },
-                                ),
-                              );
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 16),
+                          child: CustomCardnew(
+                            title:
+                            booking.parentDetails?.fullName ??
+                                "Parent name",
+                            subtitle: "Class ${props?.level ?? ''}",
+                            iconName:
+                            booking.studentName ?? "Student name",
+                            imagePath:
+                            booking.parentDetails?.profilePicture ??
+                                'assets/backround/Rectangle 5050 (5).png',
+                            fullscrenonTap: () {
+                              _showStudentInfoModal(context, booking);
                             },
                           ),
+                        );
+                      },
+                    ),
                   ],
                 );
               }),
@@ -195,14 +193,14 @@ class Onlodingdetelsscareen extends StatelessWidget {
       context: context,
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
-        insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 20),
         contentPadding: EdgeInsets.zero,
         backgroundColor: Colors.white,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(16),
         ),
         content: Obx(
-          () => Rejecationpaddinginpormationmodel(
+              () => Rejecationpaddinginpormationmodel(
             bookingData: booking,
             buttonname1: 'Mark as complete',
             buttonname2: 'Close',
@@ -218,6 +216,4 @@ class Onlodingdetelsscareen extends StatelessWidget {
       ),
     );
   }
-
-  //================= Mark as inactive dialog ========================
 }

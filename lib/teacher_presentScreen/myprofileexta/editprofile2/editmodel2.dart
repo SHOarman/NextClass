@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../Parent_parsentScreen/profile_Screen/profileController/profile_controller.dart';
@@ -12,37 +11,36 @@ class EditModel2 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // কন্ট্রোলার ইনিশিলাইজ করা
     final ProfileController controller = Get.put(ProfileController());
 
     return Scaffold(
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 50.h),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 50),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Center(
+            const Center(
               child: Text(
                 'Edit Profile',
                 style: TextStyle(
-                  color: const Color(0xff2B2B2B),
-                  fontSize: 24.sp,
+                  color: Color(0xff2B2B2B),
+                  fontSize: 24,
                   fontWeight: FontWeight.w700,
                 ),
               ),
             ),
-            SizedBox(height: 48.h),
+            const SizedBox(height: 48),
 
             /// ===== Full Name Label
-            Text(
+            const Text(
               'Full name',
               style: TextStyle(
-                color: const Color(0xff2B2B2B),
+                color: Color(0xff2B2B2B),
                 fontWeight: FontWeight.w500,
-                fontSize: 16.sp,
+                fontSize: 16,
               ),
             ),
-            SizedBox(height: 16.h),
+            const SizedBox(height: 16),
 
             /// ===== Name TextField =====
             Simpletextfield(
@@ -50,18 +48,18 @@ class EditModel2 extends StatelessWidget {
               hintText: 'Write here..',
             ),
 
-            SizedBox(height: 16.h),
+            const SizedBox(height: 16),
 
             /// ===== Bio Label
-            Text(
+            const Text(
               'Bio',
               style: TextStyle(
-                color: const Color(0xff2B2B2B),
+                color: Color(0xff2B2B2B),
                 fontWeight: FontWeight.w500,
-                fontSize: 16.sp,
+                fontSize: 16,
               ),
             ),
-            SizedBox(height: 16.h),
+            const SizedBox(height: 16),
 
             /// ===== Bio TextField =====
             Customdetesl(
@@ -69,7 +67,7 @@ class EditModel2 extends StatelessWidget {
               hintText: 'Write here..',
             ),
 
-            SizedBox(height: 48.h),
+            const SizedBox(height: 48),
 
             /// ===== Save Changes Button =====
             CustomSuperButton(

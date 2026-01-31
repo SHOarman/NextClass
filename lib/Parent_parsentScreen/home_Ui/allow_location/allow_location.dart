@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 //======================== Location Controller ========================
@@ -22,66 +21,66 @@ class AllowLocationDialog extends StatelessWidget {
 
     return Dialog(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(16),
       ),
       backgroundColor: Colors.white,
-      insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20),
 
       child: Padding(
-        padding: EdgeInsets.all(20.w),
+        padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
 
-            SizedBox(height: 10.h),
+            const SizedBox(height: 10),
 
             //======================== Location Icon ========================
             Container(
-              height: 60.h,
-              width: 60.w,
+              height: 60,
+              width: 60,
               decoration: BoxDecoration(
                 color: Colors.blue.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: Icon(
+              child: const Icon(
                 Icons.location_on,
                 color: Colors.blue,
-                size: 30.sp,
+                size: 30,
               ),
             ),
 
-            SizedBox(height: 15.h),
+            const SizedBox(height: 15),
 
             //======================== Title Text ========================
-            Text(
+            const Text(
               "Access your location",
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 18.sp,
+                fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: Colors.black87,
               ),
             ),
 
-            SizedBox(height: 8.h),
+            const SizedBox(height: 8),
 
             //======================== Description Text ========================
             Text(
               "NextClass needs your location to find nearby tutors and connect you with students in your area.",
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 13.sp,
+                fontSize: 13,
                 color: Colors.grey[600],
               ),
             ),
 
-            SizedBox(height: 20.h),
+            const SizedBox(height: 20),
 
             //======================== Map Image ========================
             ClipRRect(
-              borderRadius: BorderRadius.circular(12.r),
+              borderRadius: BorderRadius.circular(12),
               child: Container(
-                height: 100.h,
+                height: 100,
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: Colors.grey[100],
@@ -95,7 +94,7 @@ class AllowLocationDialog extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height: 25.h),
+            const SizedBox(height: 25),
 
             //======================== Action Buttons ========================
 
@@ -110,7 +109,7 @@ class AllowLocationDialog extends StatelessWidget {
               },
             ),
 
-            SizedBox(height: 10.h),
+            const SizedBox(height: 10),
 
             // Don't Allow Location Access
             _buildOptionButton(
@@ -136,21 +135,21 @@ class AllowLocationDialog extends StatelessWidget {
   }) {
     return SizedBox(
       width: double.infinity,
-      height: 45.h,
+      height: 45,
       child: ElevatedButton(
         onPressed: onTap,
         style: ElevatedButton.styleFrom(
           backgroundColor: color,
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8.r),
+            borderRadius: BorderRadius.circular(8),
           ),
         ),
         child: Text(
           label,
           style: TextStyle(
             color: textColor,
-            fontSize: 14.sp,
+            fontSize: 14,
             fontWeight: FontWeight.w600,
           ),
         ),

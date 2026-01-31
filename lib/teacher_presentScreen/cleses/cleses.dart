@@ -1,6 +1,5 @@
 import 'package:first_project/teacher_presentScreen/cleses/classes_tab.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../techerall_widget/nav_button/nav_button.dart';
 
@@ -17,13 +16,13 @@ class _ClesesState extends State<Cleses> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: NavButton2(selectIndex: 2),
+      bottomNavigationBar: const NavButton2(selectIndex: 2),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 100.h),
+            const SizedBox(height: 100),
 
             /// 🔹 TITLE
             Text(
@@ -35,7 +34,7 @@ class _ClesesState extends State<Cleses> {
               ),
             ),
 
-            SizedBox(height: 12.h),
+            const SizedBox(height: 12),
 
             /// 🔹 SUBTITLE
             Text(
@@ -49,7 +48,7 @@ class _ClesesState extends State<Cleses> {
               ),
             ),
 
-            SizedBox(height: 40.h),
+            const SizedBox(height: 40),
 
             /// 🔹 TAB VIEW
             Expanded(
@@ -67,5 +66,3 @@ class _ClesesState extends State<Cleses> {
     );
   }
 }
-
-

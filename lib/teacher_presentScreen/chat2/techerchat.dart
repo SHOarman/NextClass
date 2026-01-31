@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../Services/Controller_view/chat_list_controller.dart';
 import '../../../../core/route/route.dart';
 import 'package:first_project/teacher_presentScreen/techerall_widget/nav_button/nav_button.dart';
@@ -45,11 +44,11 @@ class Techerchat extends StatelessWidget {
             onRefresh: controller.onRefresh,
             child: ListView(
               children: [
-                SizedBox(height: 200.h),
+                SizedBox(height: 200),
                 Center(
                   child: Text(
                     'No messages from parents yet',
-                    style: TextStyle(color: Colors.grey, fontSize: 14.sp),
+                    style: TextStyle(color: Colors.grey, fontSize: 14),
                   ),
                 ),
               ],
@@ -61,11 +60,9 @@ class Techerchat extends StatelessWidget {
         return RefreshIndicator(
           onRefresh: controller.onRefresh,
           child: ListView.separated(
-            // প্যাডিং অ্যাডজাস্ট করা হয়েছে যাতে কার্ডের মতো দেখায়
-            padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 16.w),
+            padding: EdgeInsets.symmetric(vertical: 15, horizontal: 16),
             itemCount: controller.conversations.length,
-            // ডিভাইডারের বদলে স্পেস দেওয়া হয়েছে
-            separatorBuilder: (context, index) => SizedBox(height: 10.h),
+            separatorBuilder: (context, index) => SizedBox(height: 10),
             itemBuilder: (context, index) {
               final chat = controller.conversations[index];
 
@@ -86,10 +83,10 @@ class Techerchat extends StatelessWidget {
                   );
                 },
                 child: Container(
-                  padding: EdgeInsets.all(12.r),
+                  padding: EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: const Color(0xFFF9FAFB),
-                    borderRadius: BorderRadius.circular(12.r),
+                    borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: Colors.grey.shade200),
                   ),
                   child: Row(
@@ -98,24 +95,24 @@ class Techerchat extends StatelessWidget {
                       Stack(
                         children: [
                           Container(
-                            height: 60.r,
-                            width: 60.r,
+                            height: 60,
+                            width: 60,
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10.r),
+                              borderRadius: BorderRadius.circular(10),
                               color: Colors.grey.shade200,
                               image: profile.isNotEmpty
                                   ? DecorationImage(
-                                      image: NetworkImage(profile),
-                                      fit: BoxFit.cover,
-                                    )
+                                image: NetworkImage(profile),
+                                fit: BoxFit.cover,
+                              )
                                   : null,
                             ),
                             child: profile.isEmpty
                                 ? Icon(
-                                    Icons.person,
-                                    color: Colors.grey,
-                                    size: 30.r,
-                                  )
+                              Icons.person,
+                              color: Colors.grey,
+                              size: 30,
+                            )
                                 : null,
                           ),
 
@@ -125,8 +122,8 @@ class Techerchat extends StatelessWidget {
                               right: 0,
                               bottom: 0,
                               child: Container(
-                                height: 12.r,
-                                width: 12.r,
+                                height: 12,
+                                width: 12,
                                 decoration: BoxDecoration(
                                   color: Colors.green,
                                   shape: BoxShape.circle,
@@ -140,7 +137,7 @@ class Techerchat extends StatelessWidget {
                         ],
                       ),
 
-                      SizedBox(width: 12.w),
+                      SizedBox(width: 12),
 
                       // ---------------- Name & Message ----------------
                       Expanded(
@@ -152,12 +149,12 @@ class Techerchat extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 16.sp,
+                                fontSize: 16,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.black87,
                               ),
                             ),
-                            SizedBox(height: 4.h),
+                            SizedBox(height: 4),
                             Text(
                               chat.lastMessage.isNotEmpty
                                   ? chat.lastMessage
@@ -165,7 +162,7 @@ class Techerchat extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 13.sp,
+                                fontSize: 13,
                                 color: isUnread
                                     ? Colors.black87
                                     : Colors.grey.shade500,
@@ -185,33 +182,33 @@ class Techerchat extends StatelessWidget {
                           Text(
                             controller.formatTime(chat.updatedAt),
                             style: TextStyle(
-                              fontSize: 11.sp,
+                              fontSize: 11,
                               color: isUnread
                                   ? const Color(
-                                      0xFF22C55E,
-                                    ) // গ্রিন কালার (Unread)
+                                0xFF22C55E,
+                              )
                                   : Colors.grey,
                               fontWeight: isUnread
                                   ? FontWeight.bold
                                   : FontWeight.normal,
                             ),
                           ),
-                          SizedBox(height: 6.h),
+                          SizedBox(height: 6),
                           if (isUnread)
                             Container(
                               padding: EdgeInsets.symmetric(
-                                horizontal: 6.w,
-                                vertical: 2.h,
+                                horizontal: 6,
+                                vertical: 2,
                               ),
                               decoration: const BoxDecoration(
-                                color: Color(0xFF2563EB), // ব্লু ব্যাজ
+                                color: Color(0xFF2563EB),
                                 shape: BoxShape.circle,
                               ),
                               child: Text(
                                 chat.unreadCount.toString(),
                                 style: TextStyle(
                                   color: Colors.white,
-                                  fontSize: 10.sp,
+                                  fontSize: 10,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lottie/lottie.dart';
 
 import '../../Parent_parsentScreen/widget/custom_button/custom_button.dart';
@@ -29,7 +28,7 @@ class Successfullmsg extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 360,
-      constraints: BoxConstraints(maxWidth: 392.w),
+      constraints: BoxConstraints(maxWidth: 392),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
@@ -37,7 +36,7 @@ class Successfullmsg extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SizedBox(height: 10.h),
+          SizedBox(height: 10),
 
           Center(child: Lottie.asset('assets/loti/Untitled file.json')),
 
@@ -45,22 +44,22 @@ class Successfullmsg extends StatelessWidget {
             child: Text(
               name,
               style: TextStyle(
-                fontSize: 24.sp,
+                fontSize: 24,
                 fontWeight: FontWeight.bold,
                 color: Colors.black,
               ),
             ),
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: 8),
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            padding: EdgeInsets.symmetric(horizontal: 24),
             child: Text(
               namedetels,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14.sp, color: Colors.grey[700]),
+              style: TextStyle(fontSize: 14, color: Colors.grey[700]),
             ),
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 10),
 
           // ✅ Button 1
           if (buName1 != null)
@@ -76,7 +75,7 @@ class Successfullmsg extends StatelessWidget {
                     },
               ),
             ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 10),
 
           // ✅ Button 2
           if (buName2 != null)
@@ -121,7 +120,7 @@ class Reviewpopupmsg extends StatelessWidget {
     return Container(
       width: 360,
       height: 400,
-      constraints: BoxConstraints(maxWidth: 392.w),
+      constraints: BoxConstraints(maxWidth: 392),
       decoration: BoxDecoration(
         color: const Color(0xffFFFFFF),
         borderRadius: BorderRadius.circular(16),
@@ -137,21 +136,21 @@ class Reviewpopupmsg extends StatelessWidget {
             child: Text(
               name,
               style: TextStyle(
-                fontSize: 24.sp,
+                fontSize: 24,
                 fontWeight: FontWeight.bold,
                 color: Colors.black,
               ),
             ),
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: 8),
 
           Text(
             namedetels,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 16.sp, color: Colors.grey[700]),
+            style: TextStyle(fontSize: 16, color: Colors.grey[700]),
           ),
 
-          SizedBox(height: 20.h),
+          SizedBox(height: 20),
 
           CustomSuperButton(
             text: buName1,
@@ -162,7 +161,7 @@ class Reviewpopupmsg extends StatelessWidget {
             },
           ),
 
-          SizedBox(height: 24.h),
+          SizedBox(height: 24),
         ],
       ),
     );

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 //==================== CUSTOM CARD WIDGET ==============================
 // A reusable card widget used to display:
@@ -79,10 +78,10 @@ class CustomCardnew extends StatelessWidget {
       //===============================================================
 
       child: Container(
-        constraints: BoxConstraints(minHeight: 72.h),
-        padding: EdgeInsets.all(8.w),
+        constraints: BoxConstraints(minHeight: 72),
+        padding: EdgeInsets.all(8),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8.r),
+          borderRadius: BorderRadius.circular(8),
           color: const Color(0xffF3F5F9),
         ),
         child: Row(
@@ -93,7 +92,7 @@ class CustomCardnew extends StatelessWidget {
             if (imagePath != null) _buildImage(),
             //===========================================================
 
-            SizedBox(width: 12.w),
+            SizedBox(width: 12),
 
             //==================== TEXT SECTION =========================
             Expanded(
@@ -106,17 +105,17 @@ class CustomCardnew extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 14.sp,
+                      fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 4.h),
+                  SizedBox(height: 4),
                   Text(
                     subtitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 12.sp,
+                      fontSize: 12,
                       color: Colors.grey[700],
                     ),
                   ),
@@ -125,7 +124,7 @@ class CustomCardnew extends StatelessWidget {
             ),
             //===========================================================
 
-            SizedBox(width: 12.w),
+            SizedBox(width: 12),
 
             //==================== TRAILING SECTION =====================
             _buildTrailing(),
@@ -144,19 +143,19 @@ class CustomCardnew extends StatelessWidget {
         cleanPath.startsWith('http') || cleanPath.startsWith('https');
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(6.r),
+      borderRadius: BorderRadius.circular(6),
       child: isNetwork
           ? Image.network(
         cleanPath,
-        height: 56.h,
-        width: 56.w,
+        height: 56,
+        width: 56,
         fit: BoxFit.cover,
         errorBuilder: (context, error, stackTrace) => _errorIcon(),
       )
           : Image.asset(
         cleanPath,
-        height: 56.h,
-        width: 56.w,
+        height: 56,
+        width: 56,
         fit: BoxFit.cover,
         errorBuilder: (context, error, stackTrace) => _errorIcon(),
       ),
@@ -167,12 +166,12 @@ class CustomCardnew extends StatelessWidget {
   //==================== IMAGE ERROR FALLBACK =========================
   Widget _errorIcon() {
     return Container(
-      height: 56.h,
-      width: 56.w,
+      height: 56,
+      width: 56,
       color: Colors.grey[200],
       child: Icon(
         Icons.image_not_supported,
-        size: 30.sp,
+        size: 30,
         color: Colors.grey,
       ),
     );
@@ -183,7 +182,7 @@ class CustomCardnew extends StatelessWidget {
   // Shows status text and optional rating
   Widget _buildTrailing() {
     return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: 100.w),
+      constraints: BoxConstraints(maxWidth: 100),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -201,7 +200,7 @@ class CustomCardnew extends StatelessWidget {
                 style: TextStyle(
                   color: getStatusColor(iconName),
                   fontWeight: FontWeight.bold,
-                  fontSize: 12.sp,
+                  fontSize: 12,
                 ),
               ),
             ),
@@ -209,17 +208,17 @@ class CustomCardnew extends StatelessWidget {
 
           //==================== RATING SECTION ========================
           if (showRating && rating != null) ...[
-            SizedBox(height: 4.h),
+            SizedBox(height: 4),
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(Icons.star,
-                    color: Colors.yellow[700], size: 14.sp),
-                SizedBox(width: 2.w),
+                    color: Colors.yellow[700], size: 14),
+                SizedBox(width: 2),
                 Text(
                   rating!.toStringAsFixed(1),
                   style: TextStyle(
-                    fontSize: 14.sp,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

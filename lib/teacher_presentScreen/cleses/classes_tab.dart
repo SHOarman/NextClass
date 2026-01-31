@@ -1,7 +1,6 @@
 import 'package:first_project/teacher_presentScreen/cleses/activepage.dart';
 import 'package:first_project/teacher_presentScreen/cleses/inactivepage.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class Classestab extends StatefulWidget {
   final Function(int) onTabChange;
@@ -42,10 +41,10 @@ class _ClassestabState extends State<Classestab> with SingleTickerProviderStateM
       children: [
         // 🔹 Tab Bar Design (Custom Look)
         Container(
-          height: 45.h,
+          height: 45,
           decoration: BoxDecoration(
             color: Colors.grey.shade200, // Background color of the TabBar
-            borderRadius: BorderRadius.circular(25.r),
+            borderRadius: BorderRadius.circular(25),
           ),
           child: Material(
             // Material widget prevents "No Material widget" error
@@ -55,7 +54,7 @@ class _ClassestabState extends State<Classestab> with SingleTickerProviderStateM
               indicatorSize: TabBarIndicatorSize.tab,
               indicator: BoxDecoration(
                 color: Colors.black, // Color for the Active/selected Tab
-                borderRadius: BorderRadius.circular(25.r),
+                borderRadius: BorderRadius.circular(25),
               ),
               labelColor: Colors.white,
               unselectedLabelColor: Colors.grey,
@@ -72,7 +71,7 @@ class _ClassestabState extends State<Classestab> with SingleTickerProviderStateM
           ),
         ),
 
-        SizedBox(height: 20.h),
+        const SizedBox(height: 20),
 
         // 🔹 Tab View Sections (The Pages)
         Expanded(

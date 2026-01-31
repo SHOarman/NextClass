@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../Services/Controller_view/FavoriteController.dart';
@@ -14,7 +13,6 @@ class Expendedpage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // কন্ট্রোলারগুলো ইনিশিয়ালাইজ করা
     final ExpandedPageController controller = Get.put(ExpandedPageController());
     final FavoriteController favController = Get.put(FavoriteController());
 
@@ -22,35 +20,35 @@ class Expendedpage extends StatelessWidget {
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             children: [
-              SizedBox(height: 60.h),
+              const SizedBox(height: 60),
               BackSlashButton(onTap: () => Get.back()),
-              SizedBox(height: 20.h),
+              const SizedBox(height: 20),
               SimpleCard(
                 controller: TextEditingController(),
                 hintText: 'Search Subject...',
                 prefixicon: true,
                 onChanged: (value) => controller.filterBySubject(value),
               ),
-              SizedBox(height: 20.h),
+              const SizedBox(height: 20),
               Obx(() {
                 if (controller.isLoading.value) {
-                  return SizedBox(height: 300.h, child: const Center(child: CircularProgressIndicator()));
+                  return const SizedBox(height: 300, child: Center(child: CircularProgressIndicator()));
                 }
 
                 if (controller.activeClasses.isEmpty) {
-                  return SizedBox(height: 300.h, child: const Center(child: Text("No active classes available")));
+                  return const SizedBox(height: 300, child: Center(child: Text("No active classes available")));
                 }
 
                 return GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
-                    mainAxisSpacing: 12.h,
-                    crossAxisSpacing: 12.w,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
                     childAspectRatio: 0.72,
                   ),
                   itemCount: controller.activeClasses.length,
@@ -58,7 +56,6 @@ class Expendedpage extends StatelessWidget {
                     final item = controller.activeClasses[index];
                     final props = item.properties;
 
-                    // ফেভারিট চেক করার লজিক: বর্তমান আইটেমের ID কি ফেভারিট লিস্টে আছে?
                     final bool isAddedToFav = favController.favoriteClasses.any((fav) => fav.id == item.id);
 
                     return Exploerclasses(
@@ -79,7 +76,7 @@ class Expendedpage extends StatelessWidget {
                   },
                 );
               }),
-              SizedBox(height: 40.h),
+              const SizedBox(height: 40),
             ],
           ),
         ),

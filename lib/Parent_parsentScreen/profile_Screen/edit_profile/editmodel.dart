@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../unity/app_colors/app_gradient.dart';
 import '../../widget/custom_textfield/custom_textfield.dart';
@@ -15,31 +14,31 @@ class EditModel extends StatelessWidget {
 
     return Scaffold(
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 50.h),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 50),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Center(
+            const Center(
               child: Text(
                 'Edit Profile',
                 style: TextStyle(
-                  color: const Color(0xff2B2B2B),
-                  fontSize: 24.sp,
+                  color: Color(0xff2B2B2B),
+                  fontSize: 24,
                   fontWeight: FontWeight.w700,
                 ),
               ),
             ),
-            SizedBox(height: 48.h),
+            const SizedBox(height: 48),
 
-            Text(
+            const Text(
               'Full name',
               style: TextStyle(
-                color: const Color(0xff2B2B2B),
+                color: Color(0xff2B2B2B),
                 fontWeight: FontWeight.w500,
-                fontSize: 16.sp,
+                fontSize: 16,
               ),
             ),
-            SizedBox(height: 16.h),
+            const SizedBox(height: 16),
 
             /// ===== TextField (controller connected)
             Simpletextfield(
@@ -47,14 +46,7 @@ class EditModel extends StatelessWidget {
               hintText: 'Write here..',
             ),
 
-            //  SizedBox(height: 16.h),
-
-            /// ===== Bio TextField =====
-            // Customdetesl(
-            //   controller: profileController.bioController,
-            //   hintText: 'Write here..',
-            // ),
-            SizedBox(height: 48.h),
+            const SizedBox(height: 48),
 
             /// ===== Save Changes Button
             CustomSuperButton(
@@ -74,7 +66,7 @@ class EditModel extends StatelessWidget {
                 }
               },
             ),
-            SizedBox(height: 16.h),
+            const SizedBox(height: 16),
 
             /// ===== Close Button
             CustomSuperButton(
@@ -85,7 +77,7 @@ class EditModel extends StatelessWidget {
                 Get.back();
               },
             ),
-            SizedBox(height: 40.h),
+            const SizedBox(height: 40),
           ],
         ),
       ),

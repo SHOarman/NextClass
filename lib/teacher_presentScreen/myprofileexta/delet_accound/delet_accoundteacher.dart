@@ -1,6 +1,5 @@
 import 'package:first_project/Parent_parsentScreen/widget/custom_button/custom_button.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../core/route/route.dart';
@@ -26,11 +25,11 @@ class _CancelModelState extends State<DeletAccoundteacher> {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(height: 20.h),
+              const SizedBox(height: 20),
 
               /// ===== Title
               const Text(
@@ -42,7 +41,7 @@ class _CancelModelState extends State<DeletAccoundteacher> {
                 ),
               ),
 
-              SizedBox(height: 8.h),
+              const SizedBox(height: 8),
 
               /// ===== Subtitle
               const Text(
@@ -51,7 +50,7 @@ class _CancelModelState extends State<DeletAccoundteacher> {
                 style: TextStyle(color: Color(0xff888888), fontSize: 12),
               ),
 
-              SizedBox(height: 24.h),
+              const SizedBox(height: 24),
 
               /// ===== Yes / No Buttons
               Row(
@@ -65,7 +64,7 @@ class _CancelModelState extends State<DeletAccoundteacher> {
                         });
                       },
                       child: Container(
-                        height: 40.h,
+                        height: 40,
                         decoration: BoxDecoration(
                           color: isYesselected
                               ? const Color(0xff2563EB)
@@ -88,7 +87,7 @@ class _CancelModelState extends State<DeletAccoundteacher> {
                     ),
                   ),
 
-                  SizedBox(width: 12.w),
+                  const SizedBox(width: 12),
 
                   Expanded(
                     child: GestureDetector(
@@ -100,7 +99,7 @@ class _CancelModelState extends State<DeletAccoundteacher> {
                         Get.back();
                       },
                       child: Container(
-                        height: 40.h,
+                        height: 40,
                         decoration: BoxDecoration(
                           color: isNoselected
                               ? const Color(0xff2563EB)
@@ -125,7 +124,7 @@ class _CancelModelState extends State<DeletAccoundteacher> {
                 ],
               ),
 
-              SizedBox(height: 40.h),
+              const SizedBox(height: 40),
 
               /// ===== Reason Title
               const Align(
@@ -140,7 +139,7 @@ class _CancelModelState extends State<DeletAccoundteacher> {
                 ),
               ),
 
-              SizedBox(height: 12.h),
+              const SizedBox(height: 12),
 
               /// ===== Reason Input
               Customdetesl(
@@ -148,7 +147,7 @@ class _CancelModelState extends State<DeletAccoundteacher> {
                 hintText: 'Write here..',
               ),
 
-              SizedBox(height: 40.h),
+              const SizedBox(height: 40),
 
               /// ===== Submit Button
               CustomSuperButton(
@@ -156,10 +155,9 @@ class _CancelModelState extends State<DeletAccoundteacher> {
                 bgGradient: Appgradient.primaryGradient,
                 onTap: () {
                   Get.showSnackbar(
-                    GetSnackBar(
+                    const GetSnackBar(
                       title: 'Deleted',
                       message: 'Your account has been deleted',
-
                       backgroundColor: Colors.green,
                       snackPosition: SnackPosition.BOTTOM,
                       duration: Duration(seconds: 2),

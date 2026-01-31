@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 //======================== Controllers ========================
@@ -41,13 +40,13 @@ class Completed extends StatelessWidget {
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
               children: [
-                SizedBox(height: 200.h),
+                const SizedBox(height: 200),
                 Center(
                   child: Text(
                     'No completed lessons found',
                     style: TextStyle(
                       color: Colors.grey[500],
-                      fontSize: 16.sp,
+                      fontSize: 16,
                     ),
                   ),
                 ),
@@ -64,7 +63,7 @@ class Completed extends StatelessWidget {
             await reviewController.fetchMyReviews();
           },
           child: ListView.builder(
-            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
             physics: const AlwaysScrollableScrollPhysics(),
             itemCount: bookingController.completedBookings.length,
             itemBuilder: (context, index) {
@@ -88,7 +87,7 @@ class Completed extends StatelessWidget {
               final double displayRating = reviewData?.rating?.toDouble() ?? 0.0;
 
               return Padding(
-                padding: EdgeInsets.only(bottom: 16.h),
+                padding: const EdgeInsets.only(bottom: 16),
                 child: CustomCardnew(
                   showRating: displayRating > 0,
                   title: tutorName,

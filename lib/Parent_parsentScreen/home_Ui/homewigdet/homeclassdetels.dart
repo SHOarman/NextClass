@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../Services/Controller_view/teacher_details_controller.dart';
@@ -47,11 +46,11 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
 
         return SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 40.h),
+              const SizedBox(height: 40),
 
               // ======================= TOP BAR =======================
               Row(
@@ -63,34 +62,34 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
                     icon: Icon(
                       isFavorite ? Icons.favorite : Icons.favorite_border,
                       color: isFavorite ? Colors.red : const Color(0xff2B2B2B),
-                      size: 28.sp,
+                      size: 28,
                     ),
                   ),
                 ],
               ),
 
-              SizedBox(height: 20.h),
+              const SizedBox(height: 20),
 
               // ======================= TUTOR IMAGE =======================
               Center(
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12.r),
+                  borderRadius: BorderRadius.circular(12),
                   child: Image.network(
                     tutor.profilePicture ?? "",
-                    width: 200.w,
-                    height: 200.h,
+                    width: 200,
+                    height: 200,
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) => Image.asset(
                       'assets/backround/placeholder.png',
-                      width: 200.w,
-                      height: 200.h,
+                      width: 200,
+                      height: 200,
                       fit: BoxFit.cover,
                     ),
                   ),
                 ),
               ),
 
-              SizedBox(height: 12.h),
+              const SizedBox(height: 12),
 
               // ======================= VIEW PROFILE BUTTON =======================
               Center(
@@ -101,103 +100,103 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
                   style: OutlinedButton.styleFrom(
                     side: BorderSide(color: Colors.grey.shade300),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8.r),
+                      borderRadius: BorderRadius.circular(8),
                     ),
                   ),
-                  child: Text(
+                  child: const Text(
                     "View Tutor Profile",
                     style: TextStyle(
-                      color: const Color(0xff2563EB),
-                      fontSize: 14.sp,
+                      color: Color(0xff2563EB),
+                      fontSize: 14,
                     ),
                   ),
                 ),
               ),
 
-              SizedBox(height: 20.h),
+              const SizedBox(height: 20),
 
               // ======================= TUTOR NAME =======================
               Text(
                 tutor.fullName,
-                style: TextStyle(
-                  fontSize: 20.sp,
+                style: const TextStyle(
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: Colors.black,
                 ),
               ),
 
-              SizedBox(height: 10.h),
+              const SizedBox(height: 10),
 
               // ======================= CLASS DESCRIPTION =======================
               Text(
                 ("CLASS DESCRIPTION: ${properties.description}"),
-                style: TextStyle(
-                  fontSize: 14.sp,
+                style: const TextStyle(
+                  fontSize: 14,
                   color: Colors.black,
                   height: 1.4,
                 ),
               ),
 
-              SizedBox(height: 15.h),
+              const SizedBox(height: 15),
 
               // ======================= CLASS INFORMATION =======================
               _buildSimpleInfoText("Subject: ${properties.subject}"),
               _buildSimpleInfoText("Level: Class ${properties.level}"),
               _buildSimpleInfoText("Address: ${properties.address}"),
 
-              SizedBox(height: 20.h),
+              const SizedBox(height: 20),
 
               // ======================= CLASS SCHEDULE =======================
               if (schedules.isNotEmpty) ...[
-                Text(
+                const Text(
                   "Class Days:",
                   style: TextStyle(
-                    fontSize: 16.sp,
+                    fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                SizedBox(height: 10.h),
+                const SizedBox(height: 10),
                 Wrap(
-                  spacing: 8.w,
-                  runSpacing: 8.h,
+                  spacing: 8,
+                  runSpacing: 8,
                   children: schedules.map((schedule) {
                     return Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 14.w,
-                        vertical: 8.h,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 8,
                       ),
                       decoration: BoxDecoration(
                         color: const Color(0xff2563EB).withValues(alpha: 0.08),
-                        borderRadius: BorderRadius.circular(30.r),
+                        borderRadius: BorderRadius.circular(30),
                         border: Border.all(
                           color: const Color(0xff2563EB).withValues(alpha: 0.5),
                         ),
                       ),
                       child: Text(
                         schedule.dayOfWeek.toString().capitalizeFirst ?? "N/A",
-                        style: TextStyle(
-                          color: const Color(0xff2563EB),
-                          fontSize: 14.sp,
+                        style: const TextStyle(
+                          color: Color(0xff2563EB),
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                     );
                   }).toList(),
                 ),
-                SizedBox(height: 20.h),
+                const SizedBox(height: 20),
               ],
 
               // ======================= PRICE =======================
               Text(
                 "\$${properties.pricePerHour}/monthly",
-                style: TextStyle(
-                  fontSize: 24.sp,
+                style: const TextStyle(
+                  fontSize: 24,
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xff2563EB),
+                  color: Color(0xff2563EB),
                 ),
               ),
 
-              SizedBox(height: 40.h),
+              const SizedBox(height: 40),
 
               // ======================= REQUEST BOOKING BUTTON =======================
               CustomSuperButton(
@@ -213,7 +212,7 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
                 ),
               ),
 
-              SizedBox(height: 15.h),
+              const SizedBox(height: 15),
 
               // ======================= CHAT BUTTON (UPDATED) =======================
               Obx(() {
@@ -225,18 +224,18 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
                   onTap: isLoading
                       ? () {}
                       : () {
-                          chatLogic.initiateChat(
-                            receiverId: tutor.id,
-                            name: tutor.fullName,
-                            profilePicture: tutor.profilePicture ?? "",
-                          );
-                        },
+                    chatLogic.initiateChat(
+                      receiverId: tutor.id,
+                      name: tutor.fullName,
+                      profilePicture: tutor.profilePicture ?? "",
+                    );
+                  },
                   borderColor: const Color(0xff2563EB),
                   textColor: const Color(0xff2563EB),
                 );
               }),
 
-              SizedBox(height: 20.h),
+              const SizedBox(height: 20),
             ],
           ),
         );
@@ -247,11 +246,11 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
   // ======================= HELPER WIDGET =======================
   Widget _buildSimpleInfoText(String text) {
     return Padding(
-      padding: EdgeInsets.only(bottom: 6.h),
+      padding: const EdgeInsets.only(bottom: 6),
       child: Text(
         text,
-        style: TextStyle(
-          fontSize: 15.sp,
+        style: const TextStyle(
+          fontSize: 15,
           fontWeight: FontWeight.w500,
           color: Colors.black87,
         ),

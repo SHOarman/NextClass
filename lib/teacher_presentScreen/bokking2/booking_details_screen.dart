@@ -2,7 +2,6 @@ import 'package:first_project/Parent_parsentScreen/widget/back_slash/back_slash.
 import 'package:first_project/Parent_parsentScreen/widget/custom_textfield/custom_textfield.dart'
     show SimpleCard;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart' show SizeExtension;
 import 'package:get/get.dart';
 
 //========================= Controllers =========================
@@ -122,7 +121,7 @@ class _BokingDetelsscreenState extends State<BokingDetelsscreen> {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Column(
                 children: [
-                  SizedBox(height: 60.h),
+                  SizedBox(height: 60),
 
                   // Back button
                   Align(
@@ -130,7 +129,7 @@ class _BokingDetelsscreenState extends State<BokingDetelsscreen> {
                     child: BackSlashButton(onTap: () => Get.back()),
                   ),
 
-                  SizedBox(height: 40.h),
+                  SizedBox(height: 40),
 
                   // Search field
                   SimpleCard(
@@ -139,7 +138,7 @@ class _BokingDetelsscreenState extends State<BokingDetelsscreen> {
                     prefixicon: true,
                   ),
 
-                  SizedBox(height: 20.h),
+                  SizedBox(height: 20),
 
                   // Tuition details card
                   Tuitiondetails(
@@ -150,7 +149,7 @@ class _BokingDetelsscreenState extends State<BokingDetelsscreen> {
                     title4: 'Group class',
                   ),
 
-                  SizedBox(height: 32.h),
+                  SizedBox(height: 32),
 
                   // Tabs with filtered booking lists
                   Bokingtabbar(

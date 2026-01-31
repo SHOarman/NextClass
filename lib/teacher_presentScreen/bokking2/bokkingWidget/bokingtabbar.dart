@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // ======================== Imports ========================
 import '../../../Services/model_class/bokkingmodelclass.dart';
@@ -37,7 +36,7 @@ class Bokingtabbar extends StatelessWidget {
             indicatorSize: TabBarIndicatorSize.tab,
             unselectedLabelColor: const Color(0xff888888),
             labelStyle: TextStyle(
-              fontSize: 14.sp,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
             ),
             tabs: [
@@ -51,7 +50,7 @@ class Bokingtabbar extends StatelessWidget {
 
           /// ======================== Tab Views ========================
           SizedBox(
-            height: 500.h, // Tab content height
+            height: 500, // Tab content height
             child: TabBarView(
               children: [
                 // 1. Pending Requests Tab

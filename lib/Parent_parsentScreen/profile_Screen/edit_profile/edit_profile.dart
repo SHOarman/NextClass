@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import '../../../unity/app_colors/app_gradient.dart';
@@ -19,11 +18,11 @@ class EditProfile extends StatelessWidget {
 
     return Scaffold(
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 100.h),
+            const SizedBox(height: 100),
 
             /// ===== Back Button
             BackSlashButton(
@@ -32,7 +31,7 @@ class EditProfile extends StatelessWidget {
               },
             ),
 
-            SizedBox(height: 62.h),
+            const SizedBox(height: 62),
 
             /// ===== Profile Image with Edit Icon (Stack)
             Center(
@@ -71,16 +70,16 @@ class EditProfile extends StatelessWidget {
                       // -------------------
 
                       return Container(
-                        height: 120.h,
-                        width: 120.w,
+                        height: 120,
+                        width: 120,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.2),
+                              color: Colors.black.withOpacity(0.2),
                               spreadRadius: 2,
                               blurRadius: 8,
-                              offset: Offset(0, 4),
+                              offset: const Offset(0, 4),
                             ),
                           ],
                           image: DecorationImage(
@@ -99,8 +98,8 @@ class EditProfile extends StatelessWidget {
                     child: GestureDetector(
                       onTap: () => profileController.pickImg(),
                       child: Container(
-                        height: 35.h,
-                        width: 35.w,
+                        height: 35,
+                        width: 35,
                         decoration: const BoxDecoration(
                           color: Color(0xff2563EB),
                           shape: BoxShape.circle,
@@ -108,8 +107,8 @@ class EditProfile extends StatelessWidget {
                         child: Center(
                           child: SvgPicture.asset(
                             'assets/icon/camfra.svg',
-                            height: 20.h,
-                            width: 20.w,
+                            height: 20,
+                            width: 20,
                           ),
                         ),
                       ),
@@ -119,62 +118,62 @@ class EditProfile extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height: 48.h),
+            const SizedBox(height: 48),
 
-            Text(
+            const Text(
               'Basic info',
               style: TextStyle(
-                fontSize: 20.sp,
+                fontSize: 20,
                 fontWeight: FontWeight.w600,
-                color: const Color(0xff2B2B2B),
+                color: Color(0xff2B2B2B),
               ),
             ),
-            SizedBox(height: 28.h),
+            const SizedBox(height: 28),
 
             /// ===== Name Field (Reactive) =====
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
+                const Text(
                   'Full name',
                   style: TextStyle(
-                    fontSize: 16.sp,
-                    color: const Color(0xff888888),
+                    fontSize: 16,
+                    color: Color(0xff888888),
                   ),
                 ),
-                SizedBox(width: 10.w),
+                const SizedBox(width: 10),
                 Obx(
-                  () => Text(
+                      () => Text(
                     profileController.fullName.value,
-                    style: TextStyle(
-                      color: const Color(0xff888888),
-                      fontSize: 16.sp,
+                    style: const TextStyle(
+                      color: Color(0xff888888),
+                      fontSize: 16,
                       fontWeight: FontWeight.w400,
                     ),
                   ),
                 ),
               ],
             ),
-            SizedBox(height: 16.h),
+            const SizedBox(height: 16),
 
             /// ===== email Field (Reactive) =====
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
+                const Text(
                   'email',
                   style: TextStyle(
-                    fontSize: 16.sp,
-                    color: const Color(0xff888888),
+                    fontSize: 16,
+                    color: Color(0xff888888),
                   ),
                 ),
-                SizedBox(width: 10.w),
+                const SizedBox(width: 10),
                 Obx(
-                  () => Text(
+                      () => Text(
                     profileController.email.value,
-                    style: TextStyle(
-                      color: const Color(0xff888888),
-                      fontSize: 16.sp,
+                    style: const TextStyle(
+                      color: Color(0xff888888),
+                      fontSize: 16,
                       fontWeight: FontWeight.w400,
                     ),
                   ),
@@ -182,7 +181,7 @@ class EditProfile extends StatelessWidget {
               ],
             ),
 
-            SizedBox(height: 118.h),
+            const SizedBox(height: 118),
 
             /// ===== Edit Profile Button =====
             CustomSuperButton(
@@ -194,7 +193,7 @@ class EditProfile extends StatelessWidget {
               bgGradient: Appgradient.primaryGradient,
             ),
 
-            SizedBox(height: 40.h),
+            const SizedBox(height: 40),
           ],
         ),
       ),

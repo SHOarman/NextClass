@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../Parent_parsentScreen/widget/custom_button/custom_button.dart';
@@ -50,7 +49,7 @@ class _CreateNewclassesState extends State<CreateNewclasses> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 20.h),
+              SizedBox(height: 20),
 
               // --- Page Title ---
               const Text(
@@ -62,7 +61,7 @@ class _CreateNewclassesState extends State<CreateNewclasses> {
                 ),
               ),
 
-              SizedBox(height: 20.h),
+              SizedBox(height: 20),
 
               // --- Step Indicator Widget ---
               StepIndicator(
@@ -76,7 +75,7 @@ class _CreateNewclassesState extends State<CreateNewclasses> {
                 titles: const ['Step 1', 'Step 2', 'Step 3'],
               ),
 
-              SizedBox(height: 20.h),
+              SizedBox(height: 20),
 
               // --- Step Content Body ---
               Expanded(
@@ -87,7 +86,7 @@ class _CreateNewclassesState extends State<CreateNewclasses> {
 
               // --- Bottom Button Section ---
               Padding(
-                padding: EdgeInsets.symmetric(vertical: 20.h),
+                padding: EdgeInsets.symmetric(vertical: 20),
                 child: Row(
                   children: [
                     // --- Previous / Cancel Button ---

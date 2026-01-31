@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lottie/lottie.dart';
 
 // Assuming these are your file paths
@@ -33,9 +32,9 @@ class SuccessfullMsg extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       // REMOVED fixed height to prevent overflow errors
-      width: 360.w,
-      constraints: BoxConstraints(maxWidth: 392.w),
-      padding: EdgeInsets.all(16.w), // Added padding for spacing
+      width: 360,
+      constraints: BoxConstraints(maxWidth: 392),
+      padding: EdgeInsets.all(16), // Added padding for spacing
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
@@ -44,11 +43,11 @@ class SuccessfullMsg extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min, // Takes only required space
           children: [
-            SizedBox(height: 10.h),
+            SizedBox(height: 10),
 
             // Lottie Animation
             SizedBox(
-              height: 150.h,
+              height: 150,
               child: Lottie.asset(
                 'assets/loti/Untitled file.json',
                 fit: BoxFit.contain,
@@ -58,27 +57,27 @@ class SuccessfullMsg extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height: 10.h),
+            SizedBox(height: 10),
 
             Text(
               title,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 24.sp,
+                fontSize: 24,
                 fontWeight: FontWeight.bold,
                 color: Colors.black,
               ),
             ),
 
-            SizedBox(height: 8.h),
+            SizedBox(height: 8),
 
             Text(
               details,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14.sp, color: Colors.grey[700]),
+              style: TextStyle(fontSize: 14, color: Colors.grey[700]),
             ),
 
-            SizedBox(height: 30.h),
+            SizedBox(height: 30),
 
             // ✅ Button 1
             if (btnText1 != null)
@@ -90,7 +89,7 @@ class SuccessfullMsg extends StatelessWidget {
                 },
               ),
 
-            SizedBox(height: 10.h),
+            SizedBox(height: 10),
 
             // ✅ Button 2
             if (btnText2 != null)
@@ -103,7 +102,7 @@ class SuccessfullMsg extends StatelessWidget {
                 },
               ),
 
-            SizedBox(height: 10.h),
+            SizedBox(height: 10),
           ],
         ),
       ),
@@ -131,9 +130,9 @@ class ReviewPopupMsg extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       // REMOVED fixed height
-      width: 360.w,
-      constraints: BoxConstraints(maxWidth: 392.w),
-      padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 16.w),
+      width: 360,
+      constraints: BoxConstraints(maxWidth: 392),
+      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 16),
       decoration: BoxDecoration(
         color: const Color(0xffFFFFFF),
         borderRadius: BorderRadius.circular(16),
@@ -144,31 +143,31 @@ class ReviewPopupMsg extends StatelessWidget {
         children: [
 
           SizedBox(
-            height: 120.h,
+            height: 120,
             child: Lottie.asset('assets/loti/Untitled file.json'),
           ),
 
-          SizedBox(height: 10.h),
+          SizedBox(height: 10),
 
           Text(
             title,
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 24.sp,
+              fontSize: 24,
               fontWeight: FontWeight.bold,
               color: Colors.black,
             ),
           ),
 
-          SizedBox(height: 8.h),
+          SizedBox(height: 8),
 
           Text(
             details,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 16.sp, color: Colors.grey[700]),
+            style: TextStyle(fontSize: 16, color: Colors.grey[700]),
           ),
 
-          SizedBox(height: 30.h),
+          SizedBox(height: 30),
 
           CustomSuperButton(
             text: btnText1,

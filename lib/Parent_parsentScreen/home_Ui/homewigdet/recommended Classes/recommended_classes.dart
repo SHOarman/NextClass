@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../Services/model_class/usershow_model.dart';
 import '../../../../core/route/route.dart';
@@ -32,13 +31,13 @@ class _RecommendedclassesState extends State<Recommendedclasses> {
         );
       },
       child: Container(
-        margin: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+        margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
+              color: Colors.black.withOpacity(0.05),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -56,8 +55,8 @@ class _RecommendedclassesState extends State<Recommendedclasses> {
                   Hero(
                     tag: "tutor_${widget.classData.id}",
                     child: ClipRRect(
-                      borderRadius: BorderRadius.vertical(
-                        top: Radius.circular(16.r),
+                      borderRadius: const BorderRadius.vertical(
+                        top: Radius.circular(16),
                       ),
                       child: _buildImage(tutorDetails.profilePicture),
                     ),
@@ -65,19 +64,19 @@ class _RecommendedclassesState extends State<Recommendedclasses> {
 
                   //=========================== Favorite Button ===========================
                   Positioned(
-                    top: 10.h,
-                    right: 10.w,
+                    top: 10,
+                    right: 10,
                     child: GestureDetector(
                       onTap: () => setState(() => isFavorite = !isFavorite),
                       child: CircleAvatar(
-                        backgroundColor: Colors.white.withValues(alpha: 0.9),
-                        radius: 15.r,
+                        backgroundColor: Colors.white.withOpacity(0.9),
+                        radius: 15,
                         child: Icon(
                           isFavorite
                               ? Icons.favorite
                               : Icons.favorite_border,
                           color: isFavorite ? Colors.red : Colors.grey,
-                          size: 18.sp,
+                          size: 18,
                         ),
                       ),
                     ),
@@ -90,46 +89,46 @@ class _RecommendedclassesState extends State<Recommendedclasses> {
             Expanded(
               flex: 8,
               child: Padding(
-                padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 12.h),
+                padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     //=========================== Tutor Name ===========================
                     Text(
                       tutorDetails.fullName,
-                      style: TextStyle(
-                        fontSize: 16.sp,
+                      style: const TextStyle(
+                        fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        color: const Color(0xff1F2937),
+                        color: Color(0xff1F2937),
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
 
-                    SizedBox(height: 6.h),
+                    const SizedBox(height: 6),
 
                     //=========================== Subject Name ===========================
                     Text(
                       properties.subject,
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        color: const Color(0xff2563EB),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: Color(0xff2563EB),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
 
-                    SizedBox(height: 4.h),
+                    const SizedBox(height: 4),
 
                     //=========================== Level ===========================
                     Text(
                       "Level: ${properties.level}",
-                      style: TextStyle(
-                        fontSize: 13.sp,
-                        color: const Color(0xff6B7280),
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: Color(0xff6B7280),
                       ),
                     ),
 
-                    SizedBox(height: 8.h),
+                    const SizedBox(height: 8),
 
                     //=========================== Price ===========================
                     Row(
@@ -137,10 +136,10 @@ class _RecommendedclassesState extends State<Recommendedclasses> {
                       children: [
                         Text(
                           "\$${properties.pricePerHour}/monthly",
-                          style: TextStyle(
-                            fontSize: 12.sp,
+                          style: const TextStyle(
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
-                            color: const Color(0xff2563EB),
+                            color: Color(0xff2563EB),
                           ),
                         ),
                       ],
@@ -160,7 +159,7 @@ class _RecommendedclassesState extends State<Recommendedclasses> {
     if (url == null || url.isEmpty || !url.startsWith('http')) {
       return Container(
         color: const Color(0xffF3F4F6),
-        child: Icon(Icons.person, size: 50.sp, color: Colors.grey[400]),
+        child: Icon(Icons.person, size: 50, color: Colors.grey[400]),
       );
     }
     return Image.network(
@@ -169,7 +168,7 @@ class _RecommendedclassesState extends State<Recommendedclasses> {
       errorBuilder: (context, error, stackTrace) => Container(
         color: const Color(0xffF3F4F6),
         child:
-        Icon(Icons.broken_image, size: 50.sp, color: Colors.grey[400]),
+        Icon(Icons.broken_image, size: 50, color: Colors.grey[400]),
       ),
     );
   }
@@ -205,10 +204,10 @@ class Exploerclasses extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: EdgeInsets.symmetric(horizontal: 5.w, vertical: 8.h),
+        margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 8),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.05),
@@ -228,25 +227,25 @@ class Exploerclasses extends StatelessWidget {
                 children: [
                   ClipRRect(
                     borderRadius:
-                    BorderRadius.vertical(top: Radius.circular(16.r)),
+                    const BorderRadius.vertical(top: Radius.circular(16)),
                     child: _buildImage(imagepath),
                   ),
 
                   //=========================== Favorite Button ===========================
                   Positioned(
-                    top: 10.h,
-                    right: 10.w,
+                    top: 10,
+                    right: 10,
                     child: GestureDetector(
                       onTap: onFavoriteTap,
                       child: CircleAvatar(
                         backgroundColor: Colors.white.withOpacity(0.9),
-                        radius: 15.r,
+                        radius: 15,
                         child: Icon(
                           isFavorite
                               ? Icons.favorite
                               : Icons.favorite_border,
                           color: isFavorite ? Colors.red : Colors.grey,
-                          size: 18.sp,
+                          size: 18,
                         ),
                       ),
                     ),
@@ -259,43 +258,43 @@ class Exploerclasses extends StatelessWidget {
             Expanded(
               flex: 7,
               child: Padding(
-                padding: EdgeInsets.all(12.w),
+                padding: const EdgeInsets.all(12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       tutorielname,
-                      style: TextStyle(
-                          fontSize: 16.sp,
+                      style: const TextStyle(
+                          fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: const Color(0xff1F2937)),
+                          color: Color(0xff1F2937)),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    SizedBox(height: 4.h),
+                    const SizedBox(height: 4),
                     Text(
                       subjectName,
-                      style: TextStyle(
-                          fontSize: 14.sp,
-                          color: const Color(0xff2563EB),
+                      style: const TextStyle(
+                          fontSize: 14,
+                          color: Color(0xff2563EB),
                           fontWeight: FontWeight.w500),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    SizedBox(height: 2.h),
+                    const SizedBox(height: 2),
                     Text(
                       "Level: $level",
-                      style: TextStyle(
-                          fontSize: 12.sp,
-                          color: const Color(0xff6B7280)),
+                      style: const TextStyle(
+                          fontSize: 12,
+                          color: Color(0xff6B7280)),
                     ),
                     const Spacer(),
                     Text(
                       "\$$amount/mo",
-                      style: TextStyle(
-                          fontSize: 14.sp,
+                      style: const TextStyle(
+                          fontSize: 14,
                           fontWeight: FontWeight.bold,
-                          color: const Color(0xff1F2937)),
+                          color: Color(0xff1F2937)),
                     ),
                   ],
                 ),
@@ -312,7 +311,7 @@ class Exploerclasses extends StatelessWidget {
     if (url == null || url.isEmpty || !url.startsWith('http')) {
       return Container(
         color: const Color(0xffF3F4F6),
-        child: Icon(Icons.person, size: 50.sp, color: Colors.grey[400]),
+        child: Icon(Icons.person, size: 50, color: Colors.grey[400]),
       );
     }
     return Image.network(
@@ -321,13 +320,14 @@ class Exploerclasses extends StatelessWidget {
       errorBuilder: (_, __, ___) => Container(
         color: const Color(0xffF3F4F6),
         child:
-        Icon(Icons.broken_image, size: 50.sp, color: Colors.grey[400]),
+        Icon(Icons.broken_image, size: 50, color: Colors.grey[400]),
       ),
     );
   }
 }
 
 //=========================== Favorite Classes Card ===========================
+
 class LoveReactedClasses extends StatelessWidget {
   const LoveReactedClasses({
     super.key,
@@ -338,6 +338,7 @@ class LoveReactedClasses extends StatelessWidget {
     required this.classname,
     required this.amount,
     required this.onToggle,
+    this.onTap,
   });
 
   final int selectindex;
@@ -347,114 +348,132 @@ class LoveReactedClasses extends StatelessWidget {
   final String classname;
   final String amount;
   final VoidCallback onToggle;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.symmetric(horizontal: 5.w, vertical: 8.h),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          //=========================== Image & Favorite Section ===========================
-          Expanded(
-            flex: 5,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                ClipRRect(
-                  borderRadius:
-                  BorderRadius.vertical(top: Radius.circular(16.r)),
-                  child: _buildImage(imagepath),
-                ),
-                Positioned(
-                  top: 10.h,
-                  right: 10.w,
-                  child: GestureDetector(
-                    onTap: onToggle,
-                    child: CircleAvatar(
-                      backgroundColor: Colors.white.withOpacity(0.9),
-                      radius: 15.r,
-                      child: Icon(
-                        Icons.favorite,
-                        color: Colors.red,
-                        size: 18.sp,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+    return GestureDetector(
+      onTap: onTap, // কার্ডে ক্লিক করলে ডিটেইলস পেজে যাওয়ার জন্য
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 8),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
             ),
-          ),
-
-          //=========================== Details Section ===========================
-          Expanded(
-            flex: 6,
-            child: Padding(
-              padding: EdgeInsets.all(10.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            //=========================== Image & Favorite Section ===========================
+            Expanded(
+              flex: 5,
+              child: Stack(
+                fit: StackFit.expand,
                 children: [
-                  Text(
-                    tutorielname,
-                    style: TextStyle(
-                        fontSize: 15.sp, fontWeight: FontWeight.bold),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  ClipRRect(
+                    borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(16)),
+                    child: _buildImage(imagepath),
                   ),
-                  SizedBox(height: 4.h),
-                  Text(
-                    subjectName,
-                    style: TextStyle(
-                        fontSize: 13.sp,
-                        color: const Color(0xff2563EB),
-                        fontWeight: FontWeight.w500),
-                    maxLines: 1,
-                  ),
-                  const Spacer(),
-                  Text(
-                    "\$$amount/mo",
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
-                      color: const Color(0xff1F2937),
+                  Positioned(
+                    top: 10,
+                    right: 10,
+                    child: GestureDetector(
+                      onTap: onToggle, // ফেভারিট থেকে রিমুভ করার জন্য
+                      child: CircleAvatar(
+                        backgroundColor: Colors.white.withOpacity(0.9),
+                        radius: 15,
+                        child: const Icon(
+                          Icons.favorite,
+                          color: Colors.red,
+                          size: 18,
+                        ),
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-          ),
-        ],
+
+            //=========================== Details Section ===========================
+            Expanded(
+              flex: 6,
+              child: Padding(
+                padding: const EdgeInsets.all(10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      tutorielname,
+                      style: const TextStyle(
+                          fontSize: 15, fontWeight: FontWeight.bold),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      subjectName,
+                      style: const TextStyle(
+                          fontSize: 13,
+                          color: Color(0xff2563EB),
+                          fontWeight: FontWeight.w500),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const Spacer(),
+                    // আপনি চাইলে এখানে classname (যেমন: 'Active Class') দেখাতে পারেন
+                    Text(
+                      "\$$amount/hr", // আপনার ডাটা অনুযায়ী /mo বা /hr দিন
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xff1F2937),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 
   //=========================== Image Builder ===========================
   Widget _buildImage(String? url) {
-    if (url == null || url.isEmpty || !url.startsWith('http')) {
+    // যদি URL খালি থাকে বা ভুল থাকে তবে ডিফল্ট আইকন দেখাবে
+    if (url == null || url.isEmpty) {
       return Container(
         color: const Color(0xffF3F4F6),
-        child:
-        Icon(Icons.person, size: 40.sp, color: Colors.grey),
+        child: const Icon(Icons.person, size: 40, color: Colors.grey),
       );
     }
+
+    // আপনার সার্ভার যদি শুধুমাত্র ইমেজ পাথ পাঠায় (যেমন: /media/profile.jpg),
+    // তবে সামনে Base URL যোগ করতে হতে পারে।
+    final String fullUrl = url.startsWith('http') ? url : "http://YOUR_BASE_URL$url";
+
     return Image.network(
-      url,
+      fullUrl,
       fit: BoxFit.cover,
       errorBuilder: (_, __, ___) => Container(
         color: const Color(0xffF3F4F6),
         child: const Icon(Icons.broken_image, color: Colors.grey),
       ),
+      loadingBuilder: (context, child, loadingProgress) {
+        if (loadingProgress == null) return child;
+        return Container(
+          color: const Color(0xffF3F4F6),
+          child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        );
+      },
     );
   }
 }

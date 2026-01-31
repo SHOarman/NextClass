@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 // ======================= CONTROLLER IMPORT =======================
@@ -35,25 +34,25 @@ class TutorProfileScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: 100.h),
+                const SizedBox(height: 100),
 
                 // ======================= BACK BUTTON =======================
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.w),
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: GestureDetector(
                     onTap: () => Get.back(),
-                    child: Row(
+                    child: const Row(
                       children: [
                         Icon(
                           Icons.arrow_back_ios,
                           color: Colors.blue,
-                          size: 20.sp,
+                          size: 20,
                         ),
                         Text(
                           "Back",
                           style: TextStyle(
                             color: Colors.blue,
-                            fontSize: 18.sp,
+                            fontSize: 18,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -62,33 +61,33 @@ class TutorProfileScreen extends StatelessWidget {
                   ),
                 ),
 
-                SizedBox(height: 30.h),
+                const SizedBox(height: 30),
 
                 // ======================= PROFILE IMAGE =======================
                 // Network image with error handling
                 Center(
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(12.r),
+                    borderRadius: BorderRadius.circular(12),
                     child: Image.network(
                       ctrl.image, // Common image getter from controller
-                      width: 200.w,
-                      height: 180.h,
+                      width: 200,
+                      height: 180,
                       fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) => Image.asset(
                         'assets/backround/placeholder.png',
-                        width: 200.w,
-                        height: 180.h,
+                        width: 200,
+                        height: 180,
                         fit: BoxFit.cover,
                       ),
                     ),
                   ),
                 ),
 
-                SizedBox(height: 20.h),
+                const SizedBox(height: 20),
 
                 // ======================= TUTOR INFORMATION =======================
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.w),
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -99,8 +98,8 @@ class TutorProfileScreen extends StatelessWidget {
                           Expanded(
                             child: Text(
                               ctrl.name, // Tutor name getter
-                              style: TextStyle(
-                                fontSize: 22.sp,
+                              style: const TextStyle(
+                                fontSize: 22,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.black,
                               ),
@@ -108,16 +107,16 @@ class TutorProfileScreen extends StatelessWidget {
                           ),
                           Row(
                             children: [
-                              Icon(
+                              const Icon(
                                 Icons.star,
                                 color: Colors.amber,
-                                size: 20.sp,
+                                size: 20,
                               ),
-                              SizedBox(width: 4.w),
+                              const SizedBox(width: 4),
                               Text(
                                 ctrl.rating.toString(), // Rating getter
-                                style: TextStyle(
-                                  fontSize: 18.sp,
+                                style: const TextStyle(
+                                  fontSize: 18,
                                   fontWeight: FontWeight.bold,
                                   color: Colors.black,
                                 ),
@@ -127,41 +126,41 @@ class TutorProfileScreen extends StatelessWidget {
                         ],
                       ),
 
-                      SizedBox(height: 10.h),
+                      const SizedBox(height: 10),
 
                       // ======================= BIO SECTION =======================
                       Text(
                         ctrl.bio, // Tutor bio getter
                         style: TextStyle(
-                          fontSize: 14.sp,
+                          fontSize: 14,
                           color: Colors.grey.shade600,
                           height: 1.5,
                         ),
                       ),
 
-                      SizedBox(height: 25.h),
+                      const SizedBox(height: 25),
 
                       // ======================= VERIFICATION TITLE =======================
-                      Text(
+                      const Text(
                         "Verification Status",
                         style: TextStyle(
-                          fontSize: 18.sp,
+                          fontSize: 18,
                           fontWeight: FontWeight.bold,
                           color: Colors.black,
                         ),
                       ),
 
-                      SizedBox(height: 10.h),
+                      const SizedBox(height: 10),
 
                       // ======================= VERIFICATION STATUS =======================
-                      Row(
+                      const Row(
                         children: [
-                          const Icon(Icons.verified, color: Colors.blue),
-                          SizedBox(width: 8.w),
+                          Icon(Icons.verified, color: Colors.blue),
+                          SizedBox(width: 8),
                           Text(
                             "Verified",
                             style: TextStyle(
-                              fontSize: 16.sp,
+                              fontSize: 16,
                               color: Colors.blue,
                               fontWeight: FontWeight.w600,
                             ),
@@ -169,7 +168,7 @@ class TutorProfileScreen extends StatelessWidget {
                         ],
                       ),
 
-                      SizedBox(height: 30.h),
+                      const SizedBox(height: 30),
                     ],
                   ),
                 ),

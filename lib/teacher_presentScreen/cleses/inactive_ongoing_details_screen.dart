@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../Parent_parsentScreen/widget/back_slash/back_slash.dart';
@@ -28,16 +27,16 @@ class Inacriveongoingdetelsscreen extends StatelessWidget {
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 60.h),
+              const SizedBox(height: 60),
 
               // Back button
               BackSlashButton(onTap: () => Get.back()),
 
-              SizedBox(height: 40.h),
+              const SizedBox(height: 40),
 
               // Tuition details section
               Tuitiondetails(
@@ -52,11 +51,11 @@ class Inacriveongoingdetelsscreen extends StatelessWidget {
                     : 'Individual class',
               ),
 
-              SizedBox(height: 400.h),
+              const SizedBox(height: 400),
 
               // Delete class button with loading state
               Obx(
-                () => CustomSuperButton(
+                    () => CustomSuperButton(
                   text: 'Delete class',
                   isLoading: deleteClassController.isLoading.value,
                   onTap: () {
@@ -77,7 +76,7 @@ class Inacriveongoingdetelsscreen extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(height: 20.h),
+              const SizedBox(height: 20),
             ],
           ),
         ),

@@ -2,7 +2,6 @@
 // Verified: filename is tech_slash.dart
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
@@ -29,42 +28,40 @@ class TechSlash extends StatelessWidget {
     );
     final DateController dateController = Get.put(DateController());
 
-    // Main controller might be initialized earlier, so Get.find is okay.
-    // If not, change this to Get.put() as well.
     final ParsenttutorRegController parsenttutorRegController = Get.put(
       ParsenttutorRegController(),
     );
 
     return Scaffold(
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 80.h),
+            const SizedBox(height: 80),
             Image.asset('assets/backround/a_20 1.png'),
-            SizedBox(height: 14.h),
+            const SizedBox(height: 14),
             Center(child: Image.asset('assets/backround/Frame 4 (1).png')),
-            SizedBox(height: 20.h),
-            Text(
+            const SizedBox(height: 20),
+            const Text(
               'How long have you been teaching?',
               style: TextStyle(
-                fontSize: 16.sp,
+                fontSize: 16,
                 color: Color(0xff2B2B2B),
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: 12.h),
+            const SizedBox(height: 12),
 
             /// ===========================
             ///     CHECKBOX
             /// ===========================
             Obx(
-              () => Row(
+                  () => Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   Checkbox(
-                    activeColor: Color(0xff2563EB),
+                    activeColor: const Color(0xff2563EB),
                     value: techController.isCurrentlyTeaching.value,
                     onChanged: (value) {
                       techController.isCurrentlyTeaching.value = value!;
@@ -72,10 +69,10 @@ class TechSlash extends StatelessWidget {
                       parsenttutorRegController.currentlyTeaching = value;
                     },
                   ),
-                  Text(
+                  const Text(
                     "Currently Teaching",
                     style: TextStyle(
-                      fontSize: 14.sp,
+                      fontSize: 14,
                       color: Color(0xff2563EB),
                       fontWeight: FontWeight.w600,
                     ),
@@ -83,7 +80,7 @@ class TechSlash extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(height: 10.h),
+            const SizedBox(height: 10),
 
             Row(
               children: const [
@@ -101,7 +98,7 @@ class TechSlash extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: 12.h),
+            const SizedBox(height: 12),
 
             Row(
               children: [
@@ -117,7 +114,7 @@ class TechSlash extends StatelessWidget {
                     },
                   ),
                 ),
-                SizedBox(width: 12.w),
+                const SizedBox(width: 12),
 
                 /// TO
                 Expanded(
@@ -133,17 +130,17 @@ class TechSlash extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: 24.h),
+            const SizedBox(height: 24),
 
-            Text(
+            const Text(
               'Certifications (NIE cert, ABRSM)',
               style: TextStyle(
                 color: Color(0xff2B2B2B),
-                fontSize: 16.sp,
+                fontSize: 16,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: 12.h),
+            const SizedBox(height: 12),
 
             /// UPLOAD BOX
             Obx(() {
@@ -152,91 +149,86 @@ class TechSlash extends StatelessWidget {
                   imagepickureController.getImage();
                 },
                 child: Container(
-                  height: 200.h,
+                  height: 200,
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: Color(0xffF3F5F9),
+                    color: const Color(0xffF3F5F9),
                     borderRadius: BorderRadius.circular(8),
                     image: imagepickureController.selectedImagePath.value == ''
                         ? null
                         : DecorationImage(
-                            image: FileImage(
-                              File(
-                                imagepickureController.selectedImagePath.value,
-                              ),
-                            ),
-                            fit: BoxFit.cover,
-                          ),
+                      image: FileImage(
+                        File(
+                          imagepickureController.selectedImagePath.value,
+                        ),
+                      ),
+                      fit: BoxFit.cover,
+                    ),
                   ),
                   child: imagepickureController.selectedImagePath.value == ''
                       ? Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            SvgPicture.asset('assets/icon/upload.svg'),
-                            SizedBox(height: 10.h),
-                            Text(
-                              'Upload image or pdf',
-                              style: TextStyle(
-                                color: Color(0xff888888),
-                                fontSize: 16.sp,
-                              ),
-                            ),
-                          ],
-                        )
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SvgPicture.asset('assets/icon/upload.svg'),
+                      const SizedBox(height: 10),
+                      const Text(
+                        'Upload image or pdf',
+                        style: TextStyle(
+                          color: Color(0xff888888),
+                          fontSize: 16,
+                        ),
+                      ),
+                    ],
+                  )
                       : null,
                 ),
               );
             }),
 
-            SizedBox(height: 30.h),
+            const SizedBox(height: 30),
 
-            Text(
+            const Text(
               'Personal Education Level',
               style: TextStyle(
                 color: Color(0xff2B2B2B),
-                fontSize: 16.sp,
+                fontSize: 16,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: 16.h),
+            const SizedBox(height: 16),
 
-            // ✅ FIX: Use the correct controller for Personal Education Level
             SimpleCard(
               controller: parsenttutorRegController.personalEduLevelController,
               hintText: 'Write here.......',
             ),
-            SizedBox(height: 34.h),
+            const SizedBox(height: 34),
 
             // Submit Button
             CustomSuperButton(
               text: 'Submit',
-              fontSize: 20.sp,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
               onTap: () async {
-                // ✅ FIX: Use await to wait for the registration process
                 await parsenttutorRegController.registerTutor(context);
-
-                // Note: The success dialog is now inside the controller logic
               },
-              // clear: dateController.cleartext,
               bgGradient: const LinearGradient(
                 colors: [Color(0xff2563EB), Color(0xff2563EB)],
               ),
             ),
 
-            SizedBox(height: 16.h),
+            const SizedBox(height: 16),
 
             CustomSuperButton(
               text: 'skip',
               fontWeight: FontWeight.bold,
-              fontSize: 20.sp,
+              fontSize: 20,
               onTap: () {
                 Get.toNamed(AppRoute.home2);
               },
-              borderColor: Color(0xff2563EB),
+              borderColor: const Color(0xff2563EB),
               textGradient: Appgradient.primaryGradient,
             ),
-            SizedBox(height: 30.h),
+            const SizedBox(height: 30),
           ],
         ),
       ),

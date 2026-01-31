@@ -1,6 +1,5 @@
 import 'package:first_project/Services/Controller_view/rejectbokking2.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../core/route/route.dart';
@@ -41,29 +40,29 @@ class _ReasonWidgetState extends State<ReasonWidget> {
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(height: 20.h),
+              SizedBox(height: 20),
               Text(
                 'Are you sure?',
                 style: TextStyle(
                   color: const Color(0xff2B2B2B),
-                  fontSize: 24.sp,
+                  fontSize: 24,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              SizedBox(height: 8.h),
+              SizedBox(height: 8),
               Text(
                 'Once you cancel, you won’t be able to join this class.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: const Color(0xff888888),
-                  fontSize: 12.sp,
+                  fontSize: 12,
                 ),
               ),
-              SizedBox(height: 24.h),
+              SizedBox(height: 24),
 
               // Selection Toggle Buttons
               Row(
@@ -77,12 +76,12 @@ class _ReasonWidgetState extends State<ReasonWidget> {
                         });
                       },
                       child: Container(
-                        height: 40.h,
+                        height: 40,
                         decoration: BoxDecoration(
                           color: isYesselected
                               ? const Color(0xff2563EB)
                               : const Color(0xffDBDBDB),
-                          borderRadius: BorderRadius.circular(6.r),
+                          borderRadius: BorderRadius.circular(6),
                         ),
                         child: Center(
                           child: Text(
@@ -91,7 +90,7 @@ class _ReasonWidgetState extends State<ReasonWidget> {
                               color: isYesselected
                                   ? Colors.white
                                   : const Color(0xff2B2B2B),
-                              fontSize: 16.sp,
+                              fontSize: 16,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -99,7 +98,7 @@ class _ReasonWidgetState extends State<ReasonWidget> {
                       ),
                     ),
                   ),
-                  SizedBox(width: 12.w),
+                  SizedBox(width: 12),
                   Expanded(
                     child: GestureDetector(
                       onTap: () {
@@ -110,12 +109,12 @@ class _ReasonWidgetState extends State<ReasonWidget> {
                         Get.offAllNamed(AppRoute.homedetels);
                       },
                       child: Container(
-                        height: 40.h,
+                        height: 40,
                         decoration: BoxDecoration(
                           color: isNoselected
                               ? const Color(0xff2563EB)
                               : const Color(0xffDBDBDB),
-                          borderRadius: BorderRadius.circular(6.r),
+                          borderRadius: BorderRadius.circular(6),
                         ),
                         child: Center(
                           child: Text(
@@ -124,7 +123,7 @@ class _ReasonWidgetState extends State<ReasonWidget> {
                               color: isNoselected
                                   ? Colors.white
                                   : const Color(0xff2B2B2B),
-                              fontSize: 16.sp,
+                              fontSize: 16,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -134,7 +133,7 @@ class _ReasonWidgetState extends State<ReasonWidget> {
                   ),
                 ],
               ),
-              SizedBox(height: 40.h),
+              SizedBox(height: 40),
               const Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
@@ -146,12 +145,12 @@ class _ReasonWidgetState extends State<ReasonWidget> {
                   ),
                 ),
               ),
-              SizedBox(height: 12.h),
+              SizedBox(height: 12),
               Customdetesl(
                 controller: cancelBookingController.reasonController,
                 hintText: 'Write here..',
               ),
-              SizedBox(height: 40.h),
+              SizedBox(height: 40),
 
               // Submission Section
               Obx(

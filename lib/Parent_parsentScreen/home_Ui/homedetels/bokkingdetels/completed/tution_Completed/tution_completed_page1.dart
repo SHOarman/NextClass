@@ -1,12 +1,4 @@
-//==================== TUTION COMPLETED PAGE ==========================
-// This screen shows completed tuition details including:
-// - Tutor information
-// - Booking related class details
-// - User rating & review for this booking
-//====================================================================
-
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
@@ -67,13 +59,13 @@ class _Tutioncomplectadepage1 extends State<Tutioncomplectadepage1> {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             //==================== TOP BAR ===============================
             // Back button + Favorite icon
-            SizedBox(height: 60.h),
+            SizedBox(height: 60),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -96,21 +88,21 @@ class _Tutioncomplectadepage1 extends State<Tutioncomplectadepage1> {
                 child: profileImage.startsWith('http')
                     ? Image.network(
                         profileImage,
-                        width: 140.w,
-                        height: 140.h,
+                        width: 140,
+                        height: 140,
                         fit: BoxFit.cover,
                       )
                     : Image.asset(
                         profileImage,
-                        width: 140.w,
-                        height: 140.h,
+                        width: 140,
+                        height: 140,
                         fit: BoxFit.cover,
                       ),
               ),
             ),
 
             //============================================================
-            SizedBox(height: 24.h),
+            SizedBox(height: 24),
 
             //==================== NAME & RATING =========================
             Row(
@@ -119,7 +111,7 @@ class _Tutioncomplectadepage1 extends State<Tutioncomplectadepage1> {
                 Text(
                   tutorName,
                   style: TextStyle(
-                    fontSize: 20.sp,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -128,12 +120,12 @@ class _Tutioncomplectadepage1 extends State<Tutioncomplectadepage1> {
                     Icon(
                       Icons.star,
                       color: const Color(0xffFFC107),
-                      size: 20.sp,
+                      size: 20
                     ),
-                    SizedBox(width: 4.w),
+                    SizedBox(width: 4),
                     Text(
                       specificReview?.rating?.toString() ?? '0.0',
-                      style: TextStyle(fontSize: 18.sp),
+                      style: TextStyle(fontSize: 18),
                     ),
                   ],
                 ),
@@ -141,16 +133,16 @@ class _Tutioncomplectadepage1 extends State<Tutioncomplectadepage1> {
             ),
 
             //============================================================
-            SizedBox(height: 16.h),
+            SizedBox(height: 16),
 
             //==================== TUTOR BIO =============================
             Text(
               bio,
-              style: TextStyle(color: const Color(0xff888888), fontSize: 16.sp),
+              style: TextStyle(color: const Color(0xff888888), fontSize: 16),
             ),
 
             //============================================================
-            SizedBox(height: 16.h),
+            SizedBox(height: 16),
 
             //==================== CLASS DETAILS =========================
             _buildDetailText(subject),
@@ -160,7 +152,7 @@ class _Tutioncomplectadepage1 extends State<Tutioncomplectadepage1> {
             _buildDetailText(address),
 
             //============================================================
-            SizedBox(height: 24.h),
+            SizedBox(height: 24),
 
             //==================== PRICE ================================
             Text(
@@ -173,7 +165,7 @@ class _Tutioncomplectadepage1 extends State<Tutioncomplectadepage1> {
             ),
 
             //============================================================
-            SizedBox(height: 30.h),
+            SizedBox(height: 30),
 
             //==================== RATING SECTION ========================
             const Text(
@@ -182,13 +174,13 @@ class _Tutioncomplectadepage1 extends State<Tutioncomplectadepage1> {
             ),
             Row(
               children: [
-                Icon(Icons.star, color: Colors.amber, size: 18.sp),
+                Icon(Icons.star, color: Colors.amber, size: 18),
                 Text(' ${specificReview?.rating ?? "No Rating"}'),
               ],
             ),
 
             //============================================================
-            SizedBox(height: 20.h),
+            SizedBox(height: 20),
 
             //==================== REVIEW SECTION ========================
             const Text(
@@ -210,7 +202,7 @@ class _Tutioncomplectadepage1 extends State<Tutioncomplectadepage1> {
   // Used for showing subject, class, address etc.
   Widget _buildDetailText(String text) {
     return Padding(
-      padding: EdgeInsets.only(bottom: 4.h),
+      padding: EdgeInsets.only(bottom: 4),
       child: Text(
         text,
         style: const TextStyle(

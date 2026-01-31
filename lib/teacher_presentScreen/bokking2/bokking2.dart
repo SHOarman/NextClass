@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 // ======================== Imports ========================
@@ -24,11 +23,11 @@ class Bokking2 extends StatelessWidget {
       backgroundColor: Colors.white,
       bottomNavigationBar: const NavButton2(selectIndex: 1),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        padding: EdgeInsets.symmetric(horizontal: 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 60.h),
+            SizedBox(height: 60),
 
             //========================= Page Title =========================
             Text(
@@ -36,19 +35,19 @@ class Bokking2 extends StatelessWidget {
               style: TextStyle(
                 color: Appgradient.textColor,
                 fontWeight: FontWeight.w600,
-                fontSize: 22.sp,
+                fontSize: 22,
               ),
             ),
 
-            SizedBox(height: 8.h),
+            SizedBox(height: 8),
 
             //========================= Page Subtitle =========================
             Text(
               'You can manage your booking requests here',
-              style: TextStyle(color: const Color(0xff888888), fontSize: 13.sp),
+              style: TextStyle(color: const Color(0xff888888), fontSize: 13),
             ),
 
-            SizedBox(height: 30.h),
+            SizedBox(height: 30),
 
             //========================= Booking List =========================
             Expanded(
@@ -72,7 +71,7 @@ class Bokking2 extends StatelessWidget {
                     child: SingleChildScrollView(
                       physics: const AlwaysScrollableScrollPhysics(),
                       child: Container(
-                        height: 400.h,
+                        height: 400,
                         alignment: Alignment.center,
                         child: const Text("No bookings found"),
                       ),
@@ -101,7 +100,7 @@ class Bokking2 extends StatelessWidget {
                           bookingsInClass.where((b) => b.status == "pending").length;
 
                       return Padding(
-                        padding: EdgeInsets.only(bottom: 16.h),
+                        padding: EdgeInsets.only(bottom: 16),
                         child: CustomCardnew(
                           title: properties?.subject ?? 'Subject',
                           subtitle: 'Class ${properties?.level ?? 'N/A'}',

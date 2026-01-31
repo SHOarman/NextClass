@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 Widget buildRoleCard({
   required String title,
@@ -10,11 +9,11 @@ Widget buildRoleCard({
   return Container(
 
     width: double.infinity,
-    padding: EdgeInsets.all(16.w.h),
+    padding: EdgeInsets.all(16),
     decoration: BoxDecoration(
 
       color: selected ? Color(0xffFFFFFF) : Colors.white54,
-      borderRadius: BorderRadius.circular(16.r),
+      borderRadius: BorderRadius.circular(16),
       //   border: Border.all(
       //       color: selected ? Colors.blue : Color(0xffFFFFFF),),
       // ),
@@ -29,7 +28,7 @@ Widget buildRoleCard({
             selected ? Icons.radio_button_checked : Icons.radio_button_off,
             color: selected ? Colors.blue : Colors.grey,
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,7 +40,7 @@ Widget buildRoleCard({
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                SizedBox(height: 5.h),
+                SizedBox(height: 5),
               ],
             ),
           ),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../Services/model_class/bokkingmodelclass.dart';
@@ -27,7 +26,7 @@ class AcceptedValue extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       body: ListView.builder(
-        padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
+        padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
         itemCount: list.length,
         itemBuilder: (context, index) {
           final booking = list[index];
@@ -41,7 +40,7 @@ class AcceptedValue extends StatelessWidget {
               : 'assets/backround/Rectangle 5050 (5).png';
 
           return Padding(
-            padding: EdgeInsets.only(bottom: 12.h),
+            padding: EdgeInsets.only(bottom: 12),
             child: CustomCardnew(
               title: parentName,
               subtitle: 'Class $classLevel',
@@ -52,11 +51,11 @@ class AcceptedValue extends StatelessWidget {
                   context: context,
                   barrierDismissible: true,
                   builder: (ctx) => AlertDialog(
-                    insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
+                    insetPadding: EdgeInsets.symmetric(horizontal: 20),
                     contentPadding: EdgeInsets.zero,
                     backgroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16.r),
+                      borderRadius: BorderRadius.circular(16),
                     ),
                     content: Extrabuttonpaddinginpormationmodel(
                       bookingData: booking,

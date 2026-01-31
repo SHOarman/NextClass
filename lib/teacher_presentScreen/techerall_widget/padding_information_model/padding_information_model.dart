@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../Parent_parsentScreen/widget/custom_button/custom_button.dart';
@@ -10,7 +9,6 @@ import '../../../unity/app_colors/app_gradient.dart';
 
 //======================== Main Padding Information Dialog ========================
 class Paddinginpormationmodel extends StatelessWidget {
-
   final VoidCallback reject;
   final VoidCallback chat;
   final VoidCallback? accept; // optional
@@ -27,7 +25,8 @@ class Paddinginpormationmodel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Controller Injection
-    final ConfirmBookingController confirmController = Get.put(ConfirmBookingController());
+    final ConfirmBookingController confirmController =
+    Get.put(ConfirmBookingController());
     final chatLogic = Get.put(ChatLogicControllertecher());
 
     // Student Info Logic
@@ -41,34 +40,34 @@ class Paddinginpormationmodel extends StatelessWidget {
     final String parentImage = booking.parentDetails?.profilePicture ?? "";
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
-      width: 440.w,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      width: 440,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Header
-          Center(
+          const Center(
             child: Text(
               'Student Information',
               style: TextStyle(
                 color: Colors.black,
-                fontSize: 20.sp,
+                fontSize: 20,
                 fontWeight: FontWeight.w700,
               ),
             ),
           ),
-          SizedBox(height: 35.h),
+          const SizedBox(height: 35),
 
           // Info Tiles
           _buildInfoTile('What is the student name?', studentName),
-          SizedBox(height: 24.h),
+          const SizedBox(height: 24),
           _buildInfoTile('What is the student age?', studentAge),
-          SizedBox(height: 40.h),
+          const SizedBox(height: 40),
 
           // Reject & Accept buttons Row
           Row(
@@ -82,7 +81,7 @@ class Paddinginpormationmodel extends StatelessWidget {
                   textColor: Colors.red,
                 ),
               ),
-              SizedBox(width: 8.w),
+              const SizedBox(width: 8),
 
               // Accept Button (with Loading)
               Expanded(
@@ -95,7 +94,8 @@ class Paddinginpormationmodel extends StatelessWidget {
                         ? () {}
                         : () {
                       if (booking.id != null) {
-                        confirmController.confirmBooking(booking.id!, context);
+                        confirmController.confirmBooking(
+                            booking.id!, context);
                       }
                     },
                     bgGradient: const LinearGradient(
@@ -106,7 +106,7 @@ class Paddinginpormationmodel extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 14.h),
+          const SizedBox(height: 14),
 
           // Chat with parent Button (with Logic)
           Obx(() {
@@ -114,7 +114,6 @@ class Paddinginpormationmodel extends StatelessWidget {
 
             return CustomSuperButton(
               text: isLoading ? "Opening..." : 'Chat with parent',
-
               onTap: isLoading
                   ? () {}
                   : () {
@@ -122,14 +121,11 @@ class Paddinginpormationmodel extends StatelessWidget {
                   chatLogic.initiateChat(
                       receiverId: parentId,
                       name: parentName,
-                      profilePicture: parentImage
-                  );
+                      profilePicture: parentImage);
                 } else {
                   Get.snackbar("Error", "Parent information missing");
                 }
               },
-
-              // স্টাইলিং
               borderColor: const Color(0xff2563EB),
               textColor: const Color(0xff2563EB),
             );
@@ -144,28 +140,20 @@ class Paddinginpormationmodel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyle(color: const Color(0xff888888), fontSize: 14.sp)),
-        SizedBox(height: 8.h),
+        Text(label,
+            style: const TextStyle(color: Color(0xff888888), fontSize: 14)),
+        const SizedBox(height: 8),
         Text(
           value,
-          style: TextStyle(color: Colors.black, fontSize: 16.sp, fontWeight: FontWeight.w600),
+          style: const TextStyle(
+              color: Colors.black, fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ],
     );
   }
 }
 
-
-
-
-
-
-
-
 //======================== Extra Buttons Dialog ========================
-
-
-
 
 class Extrabuttonpaddinginpormationmodel extends StatelessWidget {
   final VoidCallback ontap1;
@@ -185,27 +173,24 @@ class Extrabuttonpaddinginpormationmodel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // ✅ 1. Chat Controller Injection
     final chatLogic = Get.put(ChatLogicControllertecher());
 
-    // Student Data
     String studentName = bookingData.studentName ?? "N/A";
-    String studentAge = (bookingData.studentAge != null && bookingData.studentAge! > 0)
+    String studentAge =
+    (bookingData.studentAge != null && bookingData.studentAge! > 0)
         ? "${bookingData.studentAge} years old"
         : "N/A";
 
-    // ✅ 2. Parent Data Extraction (For Chat)
-    // আপনার মডেলে 'parent' হলো ID এবং 'parentDetails' হলো অবজেক্ট
     final int? parentId = bookingData.parent ?? bookingData.parentDetails?.id;
     final String parentName = bookingData.parentDetails?.fullName ?? "Parent";
     final String parentImage = bookingData.parentDetails?.profilePicture ?? "";
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -216,40 +201,35 @@ class Extrabuttonpaddinginpormationmodel extends StatelessWidget {
             child: Text(
               'Student Information',
               style: TextStyle(
-                  fontSize: 20.sp,
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: Appgradient.textColor
-              ),
+                  color: Appgradient.textColor),
             ),
           ),
-          SizedBox(height: 35.h),
+          const SizedBox(height: 35),
 
           // Info Tiles
           _buildInfoTile('What is the student name?', studentName),
-          SizedBox(height: 24.h),
+          const SizedBox(height: 24),
           _buildInfoTile('What is the student age?', studentAge),
-          SizedBox(height: 35.h),
+          const SizedBox(height: 35),
 
-          // Button 1 (সাধারণত Accept/View)
+          // Button 1
           CustomSuperButton(
             text: buttonname1,
             onTap: ontap1,
             bgGradient: const LinearGradient(
-                colors: [Color(0xff2563EB), Color(0xff2563EB)]
-            ),
+                colors: [Color(0xff2563EB), Color(0xff2563EB)]),
           ),
 
-          SizedBox(height: 12.h),
+          const SizedBox(height: 12),
 
-          // ✅ Button 2 (Chat Button with Logic)
+          // Button 2 (Chat Button with Logic)
           Obx(() {
             bool isLoading = chatLogic.isChatLoading.value;
 
             return CustomSuperButton(
-              // লোডিং হলে টেক্সট চেঞ্জ হবে
               text: isLoading ? "Opening..." : buttonname2,
-
-              // চ্যাট লজিক ইন্টিগ্রেশন
               onTap: isLoading
                   ? () {}
                   : () {
@@ -257,17 +237,14 @@ class Extrabuttonpaddinginpormationmodel extends StatelessWidget {
                   chatLogic.initiateChat(
                       receiverId: parentId,
                       name: parentName,
-                      profilePicture: parentImage
-                  );
+                      profilePicture: parentImage);
                 } else {
                   Get.snackbar("Error", "Parent information missing");
                 }
               },
-
               borderColor: const Color(0xff2563EB),
               textGradient: const LinearGradient(
-                  colors: [Color(0xff2563EB), Color(0xff2563EB)]
-              ),
+                  colors: [Color(0xff2563EB), Color(0xff2563EB)]),
             );
           }),
         ],
@@ -280,22 +257,14 @@ class Extrabuttonpaddinginpormationmodel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-            label,
-            style: TextStyle(
-                color: const Color(0xff888888),
-                fontSize: 14.sp
-            )
-        ),
-        SizedBox(height: 8.h),
-        Text(
-            value,
+        Text(label,
+            style: const TextStyle(color: Color(0xff888888), fontSize: 14)),
+        const SizedBox(height: 8),
+        Text(value,
             style: TextStyle(
                 color: Appgradient.textColor,
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w600
-            )
-        ),
+                fontSize: 16,
+                fontWeight: FontWeight.w600)),
       ],
     );
   }
@@ -323,14 +292,16 @@ class Rejecationpaddinginpormationmodel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String studentName = bookingData.studentName ?? "N/A";
-    String studentAge = (bookingData.studentAge != null && bookingData.studentAge! > 0)
+    String studentAge =
+    (bookingData.studentAge != null && bookingData.studentAge! > 0)
         ? "${bookingData.studentAge} years old"
         : "N/A";
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       width: MediaQuery.of(context).size.width,
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16.r)),
+      decoration: BoxDecoration(
+          color: Colors.white, borderRadius: BorderRadius.circular(16)),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -338,19 +309,31 @@ class Rejecationpaddinginpormationmodel extends StatelessWidget {
           Center(
             child: Text(
               'Student Information',
-              style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold, color: Appgradient.textColor),
+              style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Appgradient.textColor),
             ),
           ),
-          SizedBox(height: 35.h),
+          const SizedBox(height: 35),
           _buildInfoTile('What is the student name?', studentName),
-          SizedBox(height: 24.h),
+          const SizedBox(height: 24),
           _buildInfoTile('What is the student age?', studentAge),
-          SizedBox(height: 35.h),
+          const SizedBox(height: 35),
 
           // Action button
-          CustomSuperButton(text: buttonname1, onTap: ontap1, isLoading: isLoading, bgGradient: const LinearGradient(colors: [Color(0xff2563EB), Color(0xff2563EB)])),
-          SizedBox(height: 12.h),
-          CustomSuperButton(text: buttonname2, onTap: ontap2, borderColor: Colors.red, textColor: Colors.red),
+          CustomSuperButton(
+              text: buttonname1,
+              onTap: ontap1,
+              isLoading: isLoading,
+              bgGradient: const LinearGradient(
+                  colors: [Color(0xff2563EB), Color(0xff2563EB)])),
+          const SizedBox(height: 12),
+          CustomSuperButton(
+              text: buttonname2,
+              onTap: ontap2,
+              borderColor: Colors.red,
+              textColor: Colors.red),
         ],
       ),
     );
@@ -360,9 +343,14 @@ class Rejecationpaddinginpormationmodel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyle(color: const Color(0xff888888), fontSize: 14.sp)),
-        SizedBox(height: 8.h),
-        Text(value, style: TextStyle(color: Appgradient.textColor, fontSize: 16.sp, fontWeight: FontWeight.w600)),
+        Text(label,
+            style: const TextStyle(color: Color(0xff888888), fontSize: 14)),
+        const SizedBox(height: 8),
+        Text(value,
+            style: TextStyle(
+                color: Appgradient.textColor,
+                fontSize: 16,
+                fontWeight: FontWeight.w600)),
       ],
     );
   }

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 // Controllers
@@ -7,11 +6,9 @@ import '../../../../../../../Services/Controller_view/chatlogincontoller.dart';
 
 // Routes & Utils
 import '../../../../../../../core/route/route.dart';
-// আপনার ফোল্ডার স্ট্রাকচার অনুযায়ী পাথ এডজাস্ট করা হয়েছে (৭ লেভেল আপ)
 import '../../../../../../../unity/app_colors/app_gradient.dart';
 
 // Widgets
-// আপনার ফোল্ডার স্ট্রাকচার অনুযায়ী পাথ এডজাস্ট করা হয়েছে (৬ লেভেল আপ)
 import '../../../../../../widget/custom_button/custom_button.dart';
 
 class Tutioncomplectfullreviewscreen extends StatefulWidget {
@@ -31,8 +28,6 @@ class _Tutioncomplectfullreviewscreen
     // Receive BookingModel from previous screen
     final dynamic data = Get.arguments;
 
-    // ✅ Global Chat Controller খুঁজে নেওয়া (Get.find ব্যবহার করা ভালো যদি আগে Put করা থাকে)
-    // যদি আগে Put না করা থাকে তবে Get.put কাজ করবে
     final chatLogic = Get.put(ChatLogicController());
 
     // Map data safely from BookingModel
@@ -62,7 +57,7 @@ class _Tutioncomplectfullreviewscreen
           children: [
             Expanded(
               child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -77,11 +72,11 @@ class _Tutioncomplectfullreviewscreen
                             color: Color(0xff2563EB),
                             size: 18,
                           ),
-                          label: Text(
+                          label: const Text(
                             'Back',
                             style: TextStyle(
-                              color: const Color(0xff2563EB),
-                              fontSize: 18.sp,
+                              color: Color(0xff2563EB),
+                              fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -89,14 +84,14 @@ class _Tutioncomplectfullreviewscreen
                         GestureDetector(
                           onTap: () => setState(() => isFavorite = !isFavorite),
                           child: Container(
-                            height: 40.h,
-                            width: 40.w,
+                            height: 40,
+                            width: 40,
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(8),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.05),
+                                  color: Colors.black.withOpacity(0.05),
                                   blurRadius: 10,
                                   spreadRadius: 1,
                                 ),
@@ -109,14 +104,14 @@ class _Tutioncomplectfullreviewscreen
                               color: isFavorite
                                   ? Colors.red
                                   : const Color(0xff2563EB),
-                              size: 24.sp,
+                              size: 24,
                             ),
                           ),
                         ),
                       ],
                     ),
 
-                    SizedBox(height: 20.h),
+                    const SizedBox(height: 20),
 
                     // Tutor Image
                     Center(
@@ -125,33 +120,33 @@ class _Tutioncomplectfullreviewscreen
                         child: profileImage.startsWith('http')
                             ? Image.network(
                           profileImage,
-                          width: 140.w,
-                          height: 140.h,
+                          width: 140,
+                          height: 140,
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stackTrace) =>
                               Image.asset(
                                 'assets/backround/boking1.png',
-                                width: 140.w,
-                                height: 140.h,
+                                width: 140,
+                                height: 140,
                                 fit: BoxFit.cover,
                               ),
                         )
                             : Image.asset(
                           profileImage,
-                          width: 140.w,
-                          height: 140.h,
+                          width: 140,
+                          height: 140,
                           fit: BoxFit.cover,
                         ),
                       ),
                     ),
 
-                    SizedBox(height: 12.h),
+                    const SizedBox(height: 12),
 
                     // View Tutor Profile Button
                     Center(
                       child: SizedBox(
-                        height: 36.h,
-                        width: 160.w,
+                        height: 36,
+                        width: 160,
                         child: OutlinedButton(
                           onPressed: () {
                             if (data?.tutorDetails != null) {
@@ -171,11 +166,11 @@ class _Tutioncomplectfullreviewscreen
                             ),
                             padding: EdgeInsets.zero,
                           ),
-                          child: Text(
+                          child: const Text(
                             'View Tutor Profile',
                             style: TextStyle(
-                              color: const Color(0xff2563EB),
-                              fontSize: 14.sp,
+                              color: Color(0xff2563EB),
+                              fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -183,32 +178,32 @@ class _Tutioncomplectfullreviewscreen
                       ),
                     ),
 
-                    SizedBox(height: 24.h),
+                    const SizedBox(height: 24),
 
                     // Tutor Name
                     Text(
                       tutorName,
-                      style: TextStyle(
-                        color: const Color(0xff2B2B2B),
-                        fontSize: 22.sp,
+                      style: const TextStyle(
+                        color: Color(0xff2B2B2B),
+                        fontSize: 22,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
 
-                    SizedBox(height: 12.h),
+                    const SizedBox(height: 12),
 
                     // Tutor Bio
                     Text(
                       bio,
-                      style: TextStyle(
-                        color: const Color(0xff888888),
-                        fontSize: 15.sp,
+                      style: const TextStyle(
+                        color: Color(0xff888888),
+                        fontSize: 15,
                         height: 1.5,
                       ),
                       textAlign: TextAlign.justify,
                     ),
 
-                    SizedBox(height: 20.h),
+                    const SizedBox(height: 20),
 
                     // Class Details
                     _buildInfoText(subject, isBold: true),
@@ -216,14 +211,14 @@ class _Tutioncomplectfullreviewscreen
                     _buildInfoText('Group class', isBold: true),
                     _buildInfoText(address, isBold: true),
 
-                    SizedBox(height: 24.h),
+                    const SizedBox(height: 24),
 
                     // Price
                     Text(
                       '\$$price/\$ monthly',
-                      style: TextStyle(
-                        color: const Color(0xff2563EB),
-                        fontSize: 24.sp,
+                      style: const TextStyle(
+                        color: Color(0xff2563EB),
+                        fontSize: 24,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -234,13 +229,13 @@ class _Tutioncomplectfullreviewscreen
 
             // Bottom Action Buttons
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
               child: Column(
                 children: [
                   // Write a review Button
                   SizedBox(
                     width: double.infinity,
-                    height: 54.h,
+                    height: 54,
                     child: ElevatedButton(
                       onPressed: () {
                         if (data?.id != null) {
@@ -253,33 +248,27 @@ class _Tutioncomplectfullreviewscreen
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
-                      child: Text(
+                      child: const Text(
                         'Write a review',
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 18.sp,
+                          fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                     ),
                   ),
-                  SizedBox(height: 12.h),
+                  const SizedBox(height: 12),
 
-                  // ✅ Chat with tutor Button (UPDATED)
                   Obx(() {
                     bool isLoading = chatLogic.isChatLoading.value;
 
                     return SizedBox(
                       width: double.infinity,
-                      // হাইট নির্দিষ্ট না করে CustomSuperButton এর ডিফল্ট হাইট ব্যবহার করতে পারেন
-                      // অথবা UI ঠিক রাখতে আগের মতো হাইট র‍্যাপার দিতে পারেন।
-                      // সাধারণত CustomSuperButton এর নিজস্ব প্যাডিং থাকে।
                       child: CustomSuperButton(
                         text: isLoading ? "Opening..." : 'Chat with tutor',
                         fontWeight: FontWeight.bold,
-                        fontSize: 18.sp,
-
-                        // লোডিং অবস্থায় ক্লিক ডিজেবল
+                        fontSize: 18,
                         onTap: isLoading
                             ? () {}
                             : () {
@@ -298,8 +287,6 @@ class _Tutioncomplectfullreviewscreen
                         },
                         borderColor: const Color(0xff2563EB),
                         textGradient: Appgradient.primaryGradient,
-                        // বাটনের হাইট যদি CustomSuperButton এ সেট করা থাকে তবে ঠিক আছে,
-                        // না হলে এখানে কাস্টমাইজ করা যেতে পারে।
                       ),
                     );
                   }),
@@ -315,12 +302,12 @@ class _Tutioncomplectfullreviewscreen
   // Helper widget for displaying detail text
   Widget _buildInfoText(String text, {bool isBold = false}) {
     return Padding(
-      padding: EdgeInsets.only(bottom: 6.h),
+      padding: const EdgeInsets.only(bottom: 6),
       child: Text(
         text,
         style: TextStyle(
           color: const Color(0xff2B2B2B),
-          fontSize: 16.sp,
+          fontSize: 16,
           fontWeight: isBold ? FontWeight.w600 : FontWeight.normal,
         ),
       ),

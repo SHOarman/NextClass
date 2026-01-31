@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 //======================== Controller ========================
@@ -22,6 +21,7 @@ class Rejected extends StatelessWidget {
     Get.find<BookingListController>();
 
     return Scaffold(
+
       backgroundColor: Colors.white,
 
       //======================== Reactive UI ========================
@@ -43,26 +43,26 @@ class Rejected extends StatelessWidget {
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
               children: [
-                SizedBox(height: 200.h),
+                const SizedBox(height: 200),
                 Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(
                         Icons.cancel_presentation_outlined,
-                        size: 80.sp,
+                        size: 80,
                         color: Colors.grey[300],
                       ),
-                      SizedBox(height: 16.h),
+                      const SizedBox(height: 16),
                       Text(
                         "No rejected bookings found",
                         style: TextStyle(
                           color: Colors.grey[600],
-                          fontSize: 16.sp,
+                          fontSize: 16,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      SizedBox(height: 8.h),
+                      const SizedBox(height: 8),
                       TextButton(
                         onPressed: () => controller.fetchBookings(),
                         child: const Text("Try Refreshing"),
@@ -80,9 +80,9 @@ class Rejected extends StatelessWidget {
           color: const Color(0xff2563EB),
           onRefresh: () => controller.fetchBookings(),
           child: ListView.builder(
-            padding: EdgeInsets.symmetric(
-              horizontal: 20.w,
-              vertical: 20.h,
+            padding: const EdgeInsets.symmetric(
+               horizontal: 10,
+              vertical: 20,
             ),
             physics: const AlwaysScrollableScrollPhysics(),
             itemCount: controller.rejectedBookings.length,
@@ -102,7 +102,7 @@ class Rejected extends StatelessWidget {
                   : 'assets/backround/boking1.png';
 
               return Padding(
-                padding: EdgeInsets.only(bottom: 16.h),
+                padding: const EdgeInsets.only(bottom: 16),
                 child: CustomCardnew(
                   // Tutor name
                   title:

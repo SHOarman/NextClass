@@ -1,6 +1,5 @@
 import 'package:first_project/core/route/route.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../unity/app_colors/app_gradient.dart';
 
@@ -24,8 +23,8 @@ class Homecard extends StatelessWidget {
       children: [
         /// Background Card
         Container(
-          height: 180.h,
-          width: 400.w,
+          height: 180,
+          width: 400,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             gradient: LinearGradient(

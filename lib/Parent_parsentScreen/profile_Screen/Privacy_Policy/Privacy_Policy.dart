@@ -1,6 +1,5 @@
 import 'package:first_project/Parent_parsentScreen/widget/back_slash/back_slash.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
@@ -17,25 +16,20 @@ class PrivacyPolicy extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 100.h),
+              const SizedBox(height: 100),
 
               Padding(
                 padding: const EdgeInsets.only(bottom: 20),
-                child: BackSlashButton(onTap: (){
+                child: BackSlashButton(onTap: () {
                   Get.back();
-
-
-
-
                 }),
               ),
               Row(
                 children: [
-
-                  SizedBox(height: 30,),
+                  const SizedBox(height: 30),
                   SvgPicture.asset('assets/icon/terms-conditions_10703108 1.svg'),
-                  SizedBox(width: 10),
-                  Text(
+                  const SizedBox(width: 10),
+                  const Text(
                     'Privacy Policy',
                     style: TextStyle(
                       color: Color(0xff2B2B2B),
@@ -45,46 +39,42 @@ class PrivacyPolicy extends StatelessWidget {
                   ),
                 ],
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24),
                 child: Text('Updated July 17, 2025'),
               ),
-              SizedBox(height: 20.h),
-              Text(
+              const SizedBox(height: 20),
+              const Text(
                 '1 . Introduction',
                 style: TextStyle(color: Color(0xff2B2B2B), fontSize: 16),
               ),
-              SizedBox(height: 8.h),
-              Text(
-                'Lorem ipsum dolor sit amet consectetur. Volutpat purus nunc tellus lorem adipiscing. Convallis at mi dictumst nulla amet. Ipsum consequat vel donec ut amet ante semper. Amet tempus tellus aliquam volutpat enim dolor tristique.',style: TextStyle(fontSize: 14,color: Color(0xffA4A4A4)),
-
+              const SizedBox(height: 8),
+              const Text(
+                'Lorem ipsum dolor sit amet consectetur. Volutpat purus nunc tellus lorem adipiscing. Convallis at mi dictumst nulla amet. Ipsum consequat vel donec ut amet ante semper. Amet tempus tellus aliquam volutpat enim dolor tristique.',
+                style: TextStyle(fontSize: 14, color: Color(0xffA4A4A4)),
               ),
 
-              SizedBox(height: 24.h),
-              Text(
+              const SizedBox(height: 24),
+              const Text(
                 '2 . Information We Collect',
                 style: TextStyle(color: Color(0xff2B2B2B), fontSize: 16),
               ),
-              SizedBox(height: 8.h),
-
-              Text(
-                'Lorem ipsum dolor sit amet consectetur. Volutpat purus nunc tellus lorem adipiscing. Convallis at mi dictumst nulla amet. Ipsum consequat vel donec ut amet ante semper. Amet tempus tellus aliquam volutpat enim dolor tristique.',style: TextStyle(fontSize: 14,color: Color(0xffA4A4A4)),
-
+              const SizedBox(height: 8),
+              const Text(
+                'Lorem ipsum dolor sit amet consectetur. Volutpat purus nunc tellus lorem adipiscing. Convallis at mi dictumst nulla amet. Ipsum consequat vel donec ut amet ante semper. Amet tempus tellus aliquam volutpat enim dolor tristique.',
+                style: TextStyle(fontSize: 14, color: Color(0xffA4A4A4)),
               ),
 
-              SizedBox(height: 24.h),
-              Text(
+              const SizedBox(height: 24),
+              const Text(
                 '3 . Data Security',
                 style: TextStyle(color: Color(0xff2B2B2B), fontSize: 16),
               ),
-              SizedBox(height: 8.h),
-
-              Text(
-                'Lorem ipsum dolor sit amet consectetur. Volutpat purus nunc tellus lorem adipiscing. Convallis at mi dictumst nulla amet. Ipsum consequat vel donec ut amet ante semper. Amet tempus tellus aliquam volutpat enim dolor tristique.',style: TextStyle(fontSize: 14,color: Color(0xffA4A4A4)),
-
+              const SizedBox(height: 8),
+              const Text(
+                'Lorem ipsum dolor sit amet consectetur. Volutpat purus nunc tellus lorem adipiscing. Convallis at mi dictumst nulla amet. Ipsum consequat vel donec ut amet ante semper. Amet tempus tellus aliquam volutpat enim dolor tristique.',
+                style: TextStyle(fontSize: 14, color: Color(0xffA4A4A4)),
               ),
-
-
             ],
           ),
         ),

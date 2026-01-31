@@ -60,7 +60,6 @@ class ParsenttutorRegController extends GetxController {
         'Authorization': 'Bearer $token',
       };
 
-      // ইউজারের ইনপুট করা সাবজেক্টটি আগে একটি ভেরিয়েবলে নিচ্ছি
       String selectedSubject = whatSubjectController.text;
 
       Map<String, dynamic> bodyData = {
@@ -77,7 +76,6 @@ class ParsenttutorRegController extends GetxController {
 
       if (response.statusCode == 200 || response.statusCode == 201) {
 
-        // ✅ নতুন কোড: লোকাল স্টোরেজে সাবজেক্টটি সেভ করা যেন হোম পেজ এটি ব্যবহার করতে পারে
         await prefs.setString('preferred_subjects', selectedSubject);
 
         childEducationLevelController.clear();
@@ -92,7 +90,6 @@ class ParsenttutorRegController extends GetxController {
           duration: const Duration(seconds: 2),
         );
 
-        // ✅ নতুন কোড: হোম কন্ট্রোলার যদি আগে থেকেই মেমোরিতে থাকে তবে তাকে ডাটা রিলোড করতে বলা
         if (Get.isRegistered<HomeController>()) {
           Get.find<HomeController>().fetchRecommendedClasses();
         }

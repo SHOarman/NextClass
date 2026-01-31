@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomSuperButton extends StatelessWidget {
   final VoidCallback? clear;
@@ -47,20 +46,20 @@ class CustomSuperButton extends StatelessWidget {
         clear?.call();
       },
       child: Container(
-        height: height ?? 54.h,
+        height: height ?? 54,
         width: width ?? double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         decoration: BoxDecoration(
           border: Border.all(color: borderColor ?? Colors.transparent),
           color: bgGradient == null ? bgColor ?? Colors.white : null,
           gradient: bgGradient,
-          borderRadius: BorderRadius.circular(8.r),
+          borderRadius: BorderRadius.circular(8),
         ),
         alignment: Alignment.center,
         child: isLoading
             ? SizedBox(
-          height: 24.h,
-          width: 24.h,
+          height: 24,
+          width: 24,
           child: CircularProgressIndicator(
             color: textColor ?? Colors.white,
             strokeWidth: 2.5,

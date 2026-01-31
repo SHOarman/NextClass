@@ -1,6 +1,5 @@
 import 'package:first_project/teacher_presentScreen/create_newclasses/classCreateController/class_create_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class Step1 extends StatelessWidget {
@@ -18,17 +17,17 @@ class Step1 extends StatelessWidget {
         Text(
           "Class Education Level",
           style: TextStyle(
-            fontSize: 16.sp,
+            fontSize: 16,
             fontWeight: FontWeight.bold,
             color: const Color(0xff2B2B2B),
           ),
         ),
-        SizedBox(height: 12.h),
+        SizedBox(height: 12),
 
         // Layout for Education Level selection
         Obx(() => Wrap(
-          spacing: 12.w, // Horizontal gap
-          runSpacing: 12.h, // Vertical gap
+          spacing: 12, // Horizontal gap
+          runSpacing: 12, // Vertical gap
           children: [
             _buildCustomRadioButton(
               title: "Preschool",
@@ -57,23 +56,23 @@ class Step1 extends StatelessWidget {
           ],
         )),
 
-        SizedBox(height: 25.h),
+        SizedBox(height: 25),
 
         // ================== 2. Class Size ==================
         Text(
           "Class Size",
           style: TextStyle(
-            fontSize: 16.sp,
+            fontSize: 16,
             fontWeight: FontWeight.bold,
             color: const Color(0xff2B2B2B),
           ),
         ),
-        SizedBox (height: 12.h),
+        SizedBox (height: 12),
 
         // Layout for Class Size selection
         Obx(() => Wrap(
-          spacing: 12.w,
-          runSpacing: 12.h,
+          spacing: 12,
+          runSpacing: 12,
           children: [
             _buildCustomRadioButton(
               title: "Group",
@@ -112,10 +111,10 @@ class Step1 extends StatelessWidget {
     return GestureDetector(
       onTap: () => onTap(value),
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
           color: const Color(0xFFF5F6F8), // Light grey background
-          borderRadius: BorderRadius.circular(8.r),
+          borderRadius: BorderRadius.circular(8),
           // Show blue border only if selected
           border: isselected ? Border.all(color: Colors.blue, width: 1) : null,
         ),
@@ -126,15 +125,15 @@ class Step1 extends StatelessWidget {
             Icon(
               isselected ? Icons.radio_button_checked : Icons.radio_button_off,
               color: isselected ? Colors.blue : Colors.grey, // Changes color based on selection
-              size: 20.sp,
+              size: 20,
             ),
-            SizedBox(width: 8.w),
+            SizedBox(width: 8),
 
             // Option Title Text
             Text(
               title,
               style: TextStyle(
-                fontSize: 14.sp,
+                fontSize: 14,
                 color: isselected ? Colors.black : const Color(0xff7C7C7C),
                 fontWeight: FontWeight.w500,
               ),

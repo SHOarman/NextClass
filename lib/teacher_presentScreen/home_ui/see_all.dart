@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../Parent_parsentScreen/widget/back_slash/back_slash.dart';
@@ -40,7 +39,7 @@ class SeeAll extends StatelessWidget {
 
         // Display all active classes in a scrollable list
         return ListView.builder(
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
           physics: const BouncingScrollPhysics(), // Smooth scrolling
           itemCount: controller.activeList.length + 1, // +1 for top Back button
           itemBuilder: (context, index) {
@@ -52,7 +51,7 @@ class SeeAll extends StatelessWidget {
                   BackSlashButton(
                     onTap: () => Get.back(),
                   ), // Custom back button
-                  SizedBox(height: 20.h),
+                  const SizedBox(height: 20),
                 ],
               );
             }
@@ -70,7 +69,7 @@ class SeeAll extends StatelessWidget {
             String groupStatus = isGroup ? "Group Class" : "Individual Class";
 
             return Padding(
-              padding: EdgeInsets.only(bottom: 16.h),
+              padding: const EdgeInsets.only(bottom: 16),
               child: CustomCardnew(
                 title: subject,
                 subtitle: level,
@@ -79,8 +78,7 @@ class SeeAll extends StatelessWidget {
                   // Navigation to Ongoing Details Screen
                   // Passing the specific class 'item' to filter bookings in the next screen
                   Get.toNamed(
-                    AppRoute
-                        .onlodingdetelsscreen, // Ensure this route is defined
+                    AppRoute.onlodingdetelsscreen, // Ensure this route is defined
                     arguments: item,
                   );
                 },

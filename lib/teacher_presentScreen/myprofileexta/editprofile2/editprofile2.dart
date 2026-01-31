@@ -2,7 +2,6 @@ import 'dart:io';
 import 'package:first_project/Parent_parsentScreen/widget/custom_button/custom_button.dart';
 import 'package:first_project/core/route/route.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
@@ -17,16 +16,16 @@ class EditProfile2 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // ✅ controller Call
+    // ✅ Controller initialization
     final ProfileController profileController = Get.put(ProfileController());
 
     return Scaffold(
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 100.h),
+            const SizedBox(height: 100),
 
             /// ===== Back Button
             BackSlashButton(
@@ -35,7 +34,7 @@ class EditProfile2 extends StatelessWidget {
               },
             ),
 
-            SizedBox(height: 62.h),
+            const SizedBox(height: 62),
 
             /// ===== Profile Image (Dynamic) =====
             Center(
@@ -44,13 +43,13 @@ class EditProfile2 extends StatelessWidget {
                   Obx(() {
                     ImageProvider imageProvider;
 
-                    // ১. লোকাল ফাইল (যদি পিক করা হয়)
+                    // 1. Local File (if picked)
                     if (profileController.hasImage) {
                       imageProvider = FileImage(
                         File(profileController.pickedImage.value!.path),
                       );
                     }
-                    // ২. সার্ভার ইমেজ (যদি থাকে)
+                    // 2. Server Image (if exists)
                     else if (profileController.profileImgUrl.value.isNotEmpty) {
                       String imgUrl = profileController.profileImgUrl.value;
                       if (!imgUrl.startsWith('http')) {
@@ -58,7 +57,7 @@ class EditProfile2 extends StatelessWidget {
                       }
                       imageProvider = NetworkImage(imgUrl);
                     }
-                    // ৩. ডিফল্ট ইমেজ
+                    // 3. Default Image
                     else {
                       imageProvider = const AssetImage(
                         'assets/backround/profile.png',
@@ -66,8 +65,8 @@ class EditProfile2 extends StatelessWidget {
                     }
 
                     return Container(
-                      height: 120.h,
-                      width: 120.w,
+                      height: 120,
+                      width: 120,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         image: DecorationImage(
@@ -76,10 +75,10 @@ class EditProfile2 extends StatelessWidget {
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.2),
+                            color: Colors.black.withOpacity(0.2),
                             spreadRadius: 2,
                             blurRadius: 8,
-                            offset: Offset(0, 4),
+                            offset: const Offset(0, 4),
                           ),
                         ],
                       ),
@@ -92,12 +91,12 @@ class EditProfile2 extends StatelessWidget {
                     right: 0,
                     child: GestureDetector(
                       onTap: () {
-                        // ইমেজ পিকার কল করা
+                        // Call image picker
                         profileController.pickImg();
                       },
                       child: Container(
-                        height: 35.h,
-                        width: 35.w,
+                        height: 35,
+                        width: 35,
                         decoration: const BoxDecoration(
                           color: Color(0xff2563EB),
                           shape: BoxShape.circle,
@@ -105,8 +104,8 @@ class EditProfile2 extends StatelessWidget {
                         child: Center(
                           child: SvgPicture.asset(
                             'assets/icon/camfra.svg',
-                            height: 20.h,
-                            width: 20.w,
+                            height: 20,
+                            width: 20,
                           ),
                         ),
                       ),
@@ -116,100 +115,99 @@ class EditProfile2 extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height: 48.h),
+            const SizedBox(height: 48),
 
             /// ===== Section Title
-            Text(
+            const Text(
               'Basic info',
               style: TextStyle(
-                fontSize: 20.sp,
+                fontSize: 20,
                 fontWeight: FontWeight.w600,
-                color: const Color(0xff2B2B2B),
+                color: Color(0xff2B2B2B),
               ),
             ),
-            SizedBox(height: 24.h),
+            const SizedBox(height: 24),
 
-            Text(
+            const Text(
               'Bio',
               style: TextStyle(
-                color: const Color(0xff2B2B2B),
+                color: Color(0xff2B2B2B),
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
               ),
             ),
 
-            SizedBox(height: 8.h),
+            const SizedBox(height: 8),
 
             /// ===== ✅ DYNAMIC BIO SHOWING HERE =====
             Obx(
-              () => Text(
-                profileController.bio.value, // controller থেকে Bio দেখানো হচ্ছে
+                  () => Text(
+                profileController.bio.value, // Showing Bio from controller
                 style: const TextStyle(color: Color(0xff555555), height: 1.5),
               ),
             ),
 
-            SizedBox(height: 24.h),
+            const SizedBox(height: 24),
 
-            Text(
+            const Text(
               'Personal Details',
               style: TextStyle(
-                color: const Color(0xff2B2B2B),
+                color: Color(0xff2B2B2B),
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
               ),
             ),
-            SizedBox(height: 8.h),
+            const SizedBox(height: 8),
 
             /// ===== ✅ DYNAMIC NAME =====
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
+                const Text(
                   'Full name',
                   style: TextStyle(
-                    fontSize: 16.sp,
+                    fontSize: 16,
                     fontWeight: FontWeight.w400,
-                    color: const Color(0xff888888),
+                    color: Color(0xff888888),
                   ),
                 ),
-                SizedBox(width: 10.w),
+                const SizedBox(width: 10),
 
                 // Name from controller
                 Obx(
-                  () => Text(
+                      () => Text(
                     profileController.fullName.value,
-                    style: TextStyle(
-                      color: const Color(0xff888888),
-                      fontSize: 16.sp,
+                    style: const TextStyle(
+                      color: Color(0xff888888),
+                      fontSize: 16,
                       fontWeight: FontWeight.w400,
                     ),
                   ),
                 ),
               ],
             ),
-            SizedBox(height: 16.h),
+            const SizedBox(height: 16),
 
             /// ===== ✅ DYNAMIC EMAIL =====
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
+                const Text(
                   'email',
                   style: TextStyle(
-                    fontSize: 16.sp,
+                    fontSize: 16,
                     fontWeight: FontWeight.w400,
-                    color: const Color(0xff888888),
+                    color: Color(0xff888888),
                   ),
                 ),
-                SizedBox(width: 10.w),
+                const SizedBox(width: 10),
 
-                // email from controller
                 Obx(
-                  () => Text(
+                      () => Text(
                     profileController.email.value,
-                    style: TextStyle(
-                      color: const Color(0xff888888),
-                      fontSize: 16.sp,
+                    style: const TextStyle(
+                      color: Color(0xff888888),
+                      fontSize: 16,
                       fontWeight: FontWeight.w400,
                     ),
                   ),
@@ -217,18 +215,16 @@ class EditProfile2 extends StatelessWidget {
               ],
             ),
 
-            SizedBox(height: 118.h),
+            const SizedBox(height: 118),
 
             CustomSuperButton(
               text: 'Edit Profile',
               onTap: () {
-                // এডিট পেজে যাওয়ার আগে ডাটা লোড করা হচ্ছে
-                // আপনি চাইলে এখানে Bio-ও পাস করতে পারেন বা কন্ট্রোলারে সেট করতে পারেন
                 Get.toNamed(AppRoute.editmodel2);
               },
               bgGradient: Appgradient.primaryGradient,
             ),
-            SizedBox(height: 40.h),
+            const SizedBox(height: 40),
           ],
         ),
       ),

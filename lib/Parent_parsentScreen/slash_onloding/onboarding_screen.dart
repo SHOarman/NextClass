@@ -77,11 +77,11 @@ class _OnlodaingScreenState extends State<OnlodaingScreen> {
                 text: Staticstring.select,
                 onTap: () {
                   if (roleController.selectedRole.value == "parent") {
-                    Get.toNamed(AppRoute.regVerifyScreenallow);
+                    Get.toNamed(AppRoute.login);
                   } else if (roleController.selectedRole.value == "teacher") {
                     //Get.toNamed(AppRoute.teachscre);
 
-                    Get.toNamed(AppRoute.regVerifyScreenallow);
+                    Get.toNamed(AppRoute.login);
                   } else {
                     Get.snackbar(
                       'Error',

@@ -2,7 +2,6 @@ import 'package:first_project/Parent_parsentScreen/widget/custom_textfield/custo
 import 'package:first_project/Parent_parsentScreen/widget/custom_button/custom_button.dart';
 import 'package:first_project/unity/string_static/strig_static/static_string.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 
@@ -21,36 +20,35 @@ class SupportTeam extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 100.h),
+              const SizedBox(height: 100),
               BackSlashButton(
                 onTap: () {
                   Get.back();
                 },
               ),
-              SizedBox(height: 40.h),
-              Text(
+              const SizedBox(height: 40),
+              const Text(
                 Staticstring.email,
                 style: TextStyle(color: Color(0xff2B2B2B), fontSize: 16),
               ),
-              SizedBox(height: 12.h),
+              const SizedBox(height: 12),
               SimpleCard(
                 controller: TextEditingController(),
                 hintText: 'Enter your email...',
               ),
 
-              SizedBox(height: 24.h),
-              Text(
+              const SizedBox(height: 24),
+              const Text(
                 'Supported issue',
                 style: TextStyle(color: Color(0xff2B2B2B), fontSize: 16),
               ),
 
-              SizedBox(height: 12.h),
-              // SimpleCard(controller: TextEditingController(), hintText: 'Enter your issue...'),
+              const SizedBox(height: 12),
               Customdetesl(
                 controller: TextEditingController(),
                 hintText: 'Enter your issue...',
               ),
-              SizedBox(height: 80.h),
+              const SizedBox(height: 80),
 
               CustomSuperButton(
                 text: 'Send',

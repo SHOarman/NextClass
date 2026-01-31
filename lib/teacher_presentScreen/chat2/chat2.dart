@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../Services/Controller_view/inbox_controller.dart';
 import '../../../../Services/model_class/chat_models.dart';
@@ -58,15 +57,22 @@ class _Chat2ScreenState extends State<Chat2> {
 
               return ListView.builder(
                 controller: _scrollController,
-                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 reverse: true, // Latest message stays at bottom
                 itemCount:
-                    controller.messages.length +
+                controller.messages.length +
                     (controller.isLoadMore.value ? 1 : 0),
 
-                // Chat2.dart এর itemBuilder-এর ভেতরে
                 itemBuilder: (context, index) {
-                  // ... আগের কোড ...
+                  if (index == controller.messages.length) {
+                    return const Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(8.0),
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    );
+                  }
+
                   final msg = controller.messages[index];
                   final int myId = controller.currentUserId.value;
                   final bool isMe = (msg.sender == myId);
@@ -76,26 +82,6 @@ class _Chat2ScreenState extends State<Chat2> {
                     child: _buildMessageBubble(msg, isMe),
                   );
                 },
-                // itemBuilder: (context, index) {
-                //   // Load-more indicator
-                //   if (index == controller.messages.length) {
-                //     return const Center(
-                //       child: Padding(
-                //         padding: EdgeInsets.all(8.0),
-                //         child: CircularProgressIndicator(strokeWidth: 2),
-                //       ),
-                //     );
-                //   }
-                //
-                //   final msg = controller.messages[index];
-                //
-                //   // Alignment fix: compare IDs as string to avoid type mismatch
-                //   // final bool isMe = msg.sender.toString() ==
-                //   //     controller.currentUserId.value.toString();
-                //   final int myId = controller.currentUserId.value;
-                //   final bool isMe = (msg.sender == myId);
-                //   return _buildMessageBubble(msg, isMe);
-                // },
               );
             }),
           ),
@@ -116,16 +102,15 @@ class _Chat2ScreenState extends State<Chat2> {
         onPressed: () {
           Get.back();
         },
-        icon: Icon(Icons.arrow_back_ios),
-        color: Color(0xFF2563EB),
+        icon: const Icon(Icons.arrow_back_ios),
+        color: const Color(0xFF2563EB),
       ),
-
       title: Row(
         children: [
           // User avatar
           Obx(
-            () => CircleAvatar(
-              radius: 18.r,
+                () => CircleAvatar(
+              radius: 18,
               backgroundImage: controller.userProfile.value.isNotEmpty
                   ? NetworkImage(controller.userProfile.value)
                   : null,
@@ -134,7 +119,7 @@ class _Chat2ScreenState extends State<Chat2> {
                   : null,
             ),
           ),
-          SizedBox(width: 10.w),
+          const SizedBox(width: 10),
 
           // User name & status
           Expanded(
@@ -142,24 +127,24 @@ class _Chat2ScreenState extends State<Chat2> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Obx(
-                  () => Text(
+                      () => Text(
                     controller.userName.value,
-                    style: TextStyle(
-                      fontSize: 15.sp,
+                    style: const TextStyle(
+                      fontSize: 15,
                       fontWeight: FontWeight.bold,
                       color: Colors.black,
                     ),
                   ),
                 ),
                 Obx(
-                  () => Text(
+                      () => Text(
                     controller.isOtherUserTyping.value
                         ? 'typing...'
                         : (controller.isConnected.value
-                              ? 'Online'
-                              : 'Connecting...'),
+                        ? 'Online'
+                        : 'Connecting...'),
                     style: TextStyle(
-                      fontSize: 11.sp,
+                      fontSize: 11,
                       color: controller.isOtherUserTyping.value
                           ? Colors.green
                           : Colors.grey,
@@ -176,9 +161,6 @@ class _Chat2ScreenState extends State<Chat2> {
 
   // ================= Message Bubble =================
   Widget _buildMessageBubble(ChatMessageModel msg, bool isMe) {
-    // Pending state: large temporary ID before server confirmation
-    // final bool isPending = isMe && msg.id > 1000000000000;
-
     return Align(
       alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
       child: Column(
@@ -187,53 +169,41 @@ class _Chat2ScreenState extends State<Chat2> {
             : CrossAxisAlignment.start,
         children: [
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             margin: EdgeInsets.only(
-              top: 5.h,
-              bottom: 2.h,
-              left: isMe ? 60.w : 0,
-              right: isMe ? 0 : 60.w,
+              top: 5,
+              bottom: 2,
+              left: isMe ? 60 : 0,
+              right: isMe ? 0 : 60,
             ),
             constraints: BoxConstraints(maxWidth: Get.width * 0.75),
             decoration: BoxDecoration(
               color: isMe ? const Color(0xFF2563EB) : Colors.white,
               borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(16.r),
-                topRight: Radius.circular(16.r),
-                bottomLeft: Radius.circular(isMe ? 16.r : 4.r),
-                bottomRight: Radius.circular(isMe ? 4.r : 16.r),
+                topLeft: const Radius.circular(16),
+                topRight: const Radius.circular(16),
+                bottomLeft: Radius.circular(isMe ? 16 : 4),
+                bottomRight: Radius.circular(isMe ? 4 : 16),
               ),
             ),
             child: Text(
               msg.content,
               style: TextStyle(
                 color: isMe ? Colors.white : Colors.black87,
-                fontSize: 14.sp,
+                fontSize: 14,
               ),
             ),
           ),
 
-          // Message time & pending indicator
+          // Message time
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 4.w),
+            padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // if (isPending)
-                //   Padding(
-                //     padding: EdgeInsets.only(right: 4.w),
-                //     child: SizedBox(
-                //       width: 10.w,
-                //       height: 10.w,
-                //       child: const CircularProgressIndicator(
-                //         strokeWidth: 1.5,
-                //         color: Colors.blue,
-                //       ),
-                //     ),
-                //   ),
                 Text(
                   DateFormat('hh:mm a').format(msg.createdAt),
-                  style: TextStyle(fontSize: 9.sp, color: Colors.grey),
+                  style: const TextStyle(fontSize: 9, color: Colors.grey),
                 ),
               ],
             ),
@@ -246,7 +216,7 @@ class _Chat2ScreenState extends State<Chat2> {
   // ================= Input Area =================
   Widget _buildInputArea() {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: const BoxDecoration(
         color: Colors.white,
         border: Border(top: BorderSide(color: Color(0xFFE2E8F0), width: 1)),
@@ -263,18 +233,18 @@ class _Chat2ScreenState extends State<Chat2> {
                   hintText: 'Type a message...',
                   fillColor: const Color(0xFFF1F5F9),
                   filled: true,
-                  contentPadding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 8.h,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
                   ),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(25.r),
+                    borderRadius: BorderRadius.circular(25),
                     borderSide: BorderSide.none,
                   ),
                 ),
               ),
             ),
-            SizedBox(width: 8.w),
+            const SizedBox(width: 8),
             IconButton(
               icon: const Icon(Icons.send, color: Color(0xFF2563EB)),
               onPressed: () {

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 // ✅ Chat Controller Import
@@ -51,12 +50,12 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             //==================== TOP BAR ===============================
-            SizedBox(height: 60.h),
+            const SizedBox(height: 60),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -80,26 +79,26 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
                 child: profileImage.startsWith('http')
                     ? Image.network(
                   profileImage,
-                  width: 200.w,
-                  height: 200.h,
+                  width: 200,
+                  height: 200,
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) =>
                       Image.asset(
                         'assets/backround/boking1.png',
-                        width: 200.w,
-                        height: 200.h,
+                        width: 200,
+                        height: 200,
                       ),
                 )
                     : Image.asset(
                   profileImage,
-                  width: 200.w,
-                  height: 200.h,
+                  width: 200,
+                  height: 200,
                   fit: BoxFit.cover,
                 ),
               ),
             ),
 
-            SizedBox(height: 12.h),
+            const SizedBox(height: 12),
 
             //==================== VIEW PROFILE BUTTON ===================
             Center(
@@ -121,7 +120,7 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
               ),
             ),
 
-            SizedBox(height: 24.h),
+            const SizedBox(height: 24),
 
             //==================== NAME & RATING =========================
             Row(
@@ -129,25 +128,25 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
               children: [
                 Text(
                   tutorName,
-                  style: TextStyle(
-                    color: const Color(0xff2B2B2B),
-                    fontSize: 20.sp,
+                  style: const TextStyle(
+                    color: Color(0xff2B2B2B),
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 Row(
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.star,
-                      color: const Color(0xffFFC107),
-                      size: 20.sp,
+                      color: Color(0xffFFC107),
+                      size: 20,
                     ),
-                    SizedBox(width: 4.w),
+                    const SizedBox(width: 4),
                     Text(
                       rating.toString(),
-                      style: TextStyle(
-                        color: const Color(0xff2B2B2B),
-                        fontSize: 18.sp,
+                      style: const TextStyle(
+                        color: Color(0xff2B2B2B),
+                        fontSize: 18,
                       ),
                     ),
                   ],
@@ -155,15 +154,15 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
               ],
             ),
 
-            SizedBox(height: 16.h),
+            const SizedBox(height: 16),
 
             //==================== TUTOR BIO =============================
             Text(
               bio,
-              style: TextStyle(color: const Color(0xff888888), fontSize: 16),
+              style: const TextStyle(color: Color(0xff888888), fontSize: 16),
             ),
 
-            SizedBox(height: 16.h),
+            const SizedBox(height: 16),
 
             //==================== CLASS DETAILS =========================
             _buildDetailText(subject),
@@ -171,19 +170,19 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
             _buildDetailText('Group class'),
             _buildDetailText(address),
 
-            SizedBox(height: 24.h),
+            const SizedBox(height: 24),
 
             //==================== PRICE ================================
             Text(
               '\$$price/monthly',
-              style: TextStyle(
-                color: const Color(0xff2563EB),
+              style: const TextStyle(
+                color: Color(0xff2563EB),
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
               ),
             ),
 
-            SizedBox(height: 62.h),
+            const SizedBox(height: 62),
 
             //==================== CHAT BUTTON (UPDATED) =================
             Obx(() {
@@ -195,7 +194,6 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
                 textColor: Colors.white,
                 borderColor: Appgradient.primaryGradient.colors[0],
 
-                // লোডিং অবস্থায় ক্লিক কাজ করবে না
                 onTap: isLoading
                     ? () {}
                     : () {
@@ -213,7 +211,7 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
               );
             }),
 
-            SizedBox(height: 20.h),
+            const SizedBox(height: 20),
           ],
         ),
       ),
@@ -223,7 +221,7 @@ class _Tusionrejestiondetels extends State<Tusionrejestiondetels> {
   //==================== DETAIL TEXT BUILDER ===========================
   Widget _buildDetailText(String text) {
     return Padding(
-      padding: EdgeInsets.only(bottom: 4.h),
+      padding: const EdgeInsets.only(bottom: 4),
       child: Text(
         text,
         style: const TextStyle(

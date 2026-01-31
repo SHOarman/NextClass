@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../Services/Controller_view/cancel_booking_controller.dart';
@@ -43,29 +42,29 @@ class _CancelModelState extends State<CancelModel> {
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(height: 20.h),
-              Text(
+              const SizedBox(height: 20),
+              const Text(
                 'Are you sure?',
                 style: TextStyle(
-                  color: const Color(0xff2B2B2B),
-                  fontSize: 24.sp,
+                  color: Color(0xff2B2B2B),
+                  fontSize: 24,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              SizedBox(height: 8.h),
-              Text(
+              const SizedBox(height: 8),
+              const Text(
                 'Once you cancel, you won’t be able to join this class.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: const Color(0xff888888),
-                  fontSize: 12.sp,
+                  color: Color(0xff888888),
+                  fontSize: 12,
                 ),
               ),
-              SizedBox(height: 24.h),
+              const SizedBox(height: 24),
 
               // Selection Toggle Buttons
               Row(
@@ -79,12 +78,12 @@ class _CancelModelState extends State<CancelModel> {
                         });
                       },
                       child: Container(
-                        height: 40.h,
+                        height: 40,
                         decoration: BoxDecoration(
                           color: isYesselected
                               ? const Color(0xff2563EB)
                               : const Color(0xffDBDBDB),
-                          borderRadius: BorderRadius.circular(6.r),
+                          borderRadius: BorderRadius.circular(6),
                         ),
                         child: Center(
                           child: Text(
@@ -93,7 +92,7 @@ class _CancelModelState extends State<CancelModel> {
                               color: isYesselected
                                   ? Colors.white
                                   : const Color(0xff2B2B2B),
-                              fontSize: 16.sp,
+                              fontSize: 16,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -101,7 +100,7 @@ class _CancelModelState extends State<CancelModel> {
                       ),
                     ),
                   ),
-                  SizedBox(width: 12.w),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: GestureDetector(
                       onTap: () {
@@ -112,12 +111,12 @@ class _CancelModelState extends State<CancelModel> {
                         Get.offAllNamed(AppRoute.homedetels);
                       },
                       child: Container(
-                        height: 40.h,
+                        height: 40,
                         decoration: BoxDecoration(
                           color: isNoselected
                               ? const Color(0xff2563EB)
                               : const Color(0xffDBDBDB),
-                          borderRadius: BorderRadius.circular(6.r),
+                          borderRadius: BorderRadius.circular(6),
                         ),
                         child: Center(
                           child: Text(
@@ -126,7 +125,7 @@ class _CancelModelState extends State<CancelModel> {
                               color: isNoselected
                                   ? Colors.white
                                   : const Color(0xff2B2B2B),
-                              fontSize: 16.sp,
+                              fontSize: 16,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -136,7 +135,7 @@ class _CancelModelState extends State<CancelModel> {
                   ),
                 ],
               ),
-              SizedBox(height: 40.h),
+              const SizedBox(height: 40),
               const Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
@@ -148,16 +147,16 @@ class _CancelModelState extends State<CancelModel> {
                   ),
                 ),
               ),
-              SizedBox(height: 12.h),
+              const SizedBox(height: 12),
               Customdetesl(
                 controller: cancelBookingController.reasonController,
                 hintText: 'Write here..',
               ),
-              SizedBox(height: 40.h),
+              const SizedBox(height: 40),
 
               // Submission Section
               Obx(
-                () => CustomSuperButton(
+                    () => CustomSuperButton(
                   text: cancelBookingController.isLoading.value
                       ? 'Loading...'
                       : 'Submit',

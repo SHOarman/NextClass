@@ -1,6 +1,5 @@
 import 'package:first_project/Parent_parsentScreen/profile_Screen/profileController/profile_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 
@@ -25,7 +24,7 @@ class UpdatePassword extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 120.h),
+              const SizedBox(height: 120),
 
               Center(
                 child: Text(
@@ -35,29 +34,29 @@ class UpdatePassword extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                     foreground: Paint()
                       ..shader = Appgradient.primaryGradient.createShader(
-                        Rect.fromLTWH(0, 0, 0, 0),
+                        const Rect.fromLTWH(0, 0, 0, 0),
                       ),
                   ),
                 ),
               ),
 
-              SizedBox(height: 12.h),
+              const SizedBox(height: 12),
 
-              Center(
+              const Center(
                 child: Text(
                   'For change your password you have to filled all information.',
                   style: TextStyle(color: Color(0xff888888), fontSize: 12),
                 ),
               ),
 
-              SizedBox(height: 80.h),
+              const SizedBox(height: 80),
 
               /// ===============================email label
-              Text(
+              const Text(
                 'Current Password',
                 style: TextStyle(color: Color(0xff2B2B2B), fontSize: 16),
               ),
-              SizedBox(height: 12.h),
+              const SizedBox(height: 12),
 
               /// ====================================email field
               CustomPasswordFormField(
@@ -66,14 +65,14 @@ class UpdatePassword extends StatelessWidget {
                 iconPath: 'assets/icon/Frame (1).svg',
               ),
 
-              SizedBox(height: 24.h),
+              const SizedBox(height: 24),
 
               ///================================ Password label
-              Text(
+              const Text(
                 'New Password',
                 style: TextStyle(color: Color(0xff2B2B2B), fontSize: 16),
               ),
-              SizedBox(height: 12.h),
+              const SizedBox(height: 12),
 
               /// Password field
               CustomPasswordFormField(
@@ -82,20 +81,7 @@ class UpdatePassword extends StatelessWidget {
                 iconPath: 'assets/icon/Frame (1).svg',
               ),
 
-              // SizedBox(height: 24.h),
-              // Text(
-              //   'Confirm Password',
-              //   style: TextStyle(color: Color(0xff2B2B2B), fontSize: 16),
-              // ),
-              // SizedBox(height: 12.h),
-              //
-              // /// Password field
-              // CustomPasswordFormField(
-              //   hintText: '********',
-              //   controller: authController.changeConfirmPassController,
-              //   iconPath: 'assets/icon/Frame (1).svg',
-              // ),
-              SizedBox(height: 100.h),
+              const SizedBox(height: 100),
 
               /// Login button
               CustomSuperButton(

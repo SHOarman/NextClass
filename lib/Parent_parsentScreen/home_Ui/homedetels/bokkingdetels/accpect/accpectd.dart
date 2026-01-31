@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 //======================== Controller ========================
@@ -44,21 +43,21 @@ class Accpectd extends StatelessWidget {
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
               children: [
-                SizedBox(height: 200.h),
+                const SizedBox(height: 200),
                 Center(
                   child: Column(
                     children: [
                       Icon(
                         Icons.event_available_outlined,
-                        size: 70.sp,
+                        size: 70,
                         color: Colors.grey[300],
                       ),
-                      SizedBox(height: 10.h),
+                      const SizedBox(height: 10),
                       Text(
                         "No pending or accepted bookings",
                         style: TextStyle(
                           color: Colors.grey[400],
-                          fontSize: 16.sp,
+                          fontSize: 16,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -75,9 +74,9 @@ class Accpectd extends StatelessWidget {
           color: const Color(0xff2563EB),
           onRefresh: () => controller.fetchBookings(),
           child: ListView.builder(
-            padding: EdgeInsets.symmetric(
-              horizontal: 16.w,
-              vertical: 20.h,
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 20,
             ),
             physics: const AlwaysScrollableScrollPhysics(),
             itemCount: controller.acceptedAndPendingBookings.length,
@@ -99,7 +98,7 @@ class Accpectd extends StatelessWidget {
                   : 'assets/backround/boking1.png';
 
               return Padding(
-                padding: EdgeInsets.only(bottom: 16.h),
+                padding: const EdgeInsets.only(bottom: 16),
                 child: CustomCardnew(
                   // Tutor name
                   title:

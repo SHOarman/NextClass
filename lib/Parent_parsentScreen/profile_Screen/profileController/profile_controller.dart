@@ -9,13 +9,11 @@ import 'package:geocoding/geocoding.dart';
 import '../../../Services/api_Services/api_services.dart';
 
 class ProfileController extends GetxController {
-
   //=============== USER IDENTIFIER ===================
   // Used in chat screens to determine "isMe"
   var userId = 0.obs;
 
   //=============== REACTIVE USER DATA ===================
-  // These values update UI automatically using GetX reactivity
   var address = "Fetching location...".obs;
   var fullName = "Loading...".obs;
   var email = "Loading...".obs;
@@ -40,7 +38,7 @@ class ProfileController extends GetxController {
   final TextEditingController currentPassController = TextEditingController();
   final TextEditingController changeNewPassController = TextEditingController();
   final TextEditingController changeConfirmPassController =
-  TextEditingController();
+      TextEditingController();
 
   final ImagePicker _picker = ImagePicker();
 
@@ -147,6 +145,14 @@ class ProfileController extends GetxController {
         fullName.value = data['full_name'] ?? "No Name";
         email.value = data['email'] ?? "No Email";
 
+        if (data['bio'] != null) {
+          bio.value = data['bio'];
+          bioController.text = data['bio'];
+        } else if (data['profile'] != null && data['profile']['bio'] != null) {
+          bio.value = data['profile']['bio'];
+          bioController.text = data['profile']['bio'];
+        }
+
         if (data['profile_picture'] != null) {
           profileImgUrl.value = data['profile_picture'];
         }
@@ -189,7 +195,7 @@ class ProfileController extends GetxController {
     try {
       var body = {
         "full_name": editProfileController.text,
-        "profile": {"bio": bioController.text},
+        "bio": bioController.text,
       };
 
       var response = await http.patch(
@@ -312,11 +318,7 @@ class ProfileController extends GetxController {
         );
       }
     } catch (e) {
-      Get.snackbar(
-        "Error",
-        "Network Error",
-        backgroundColor: Colors.redAccent,
-      );
+      Get.snackbar("Error", "Network Error", backgroundColor: Colors.redAccent);
     }
   }
 

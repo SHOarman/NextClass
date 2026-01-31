@@ -1,6 +1,5 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
@@ -30,7 +29,7 @@ class HomeUi extends StatelessWidget {
             // Background Header Decoration
             Container(
               width: double.infinity,
-              height: 200.h,
+              height: 200,
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   colors: [Color(0xffd9cdf2), Color(0xffd9cdf2)],
@@ -50,14 +49,14 @@ class HomeUi extends StatelessWidget {
 
             // Profile Section (Static positioned at the top)
             Positioned(
-              top: 20.h,
-              left: 20.w,
-              right: 20.w,
+              top: 20,
+              left: 20,
+              right: 20,
               child: CustomProfileSectionTeacher(),
             ),
 
             Padding(
-              padding: EdgeInsets.only(top: 50.h, left: 20.w, right: 20.w),
+              padding: const EdgeInsets.only(top: 50, left: 20, right: 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -69,7 +68,7 @@ class HomeUi extends StatelessWidget {
                     ],
                   ),
 
-                  SizedBox(height: 24.h),
+                  const SizedBox(height: 24),
 
                   // Main Tutor Marketing Card
                   TeacherHomecard(
@@ -79,7 +78,7 @@ class HomeUi extends StatelessWidget {
                     iconname: 'Create new class',
                   ),
 
-                  SizedBox(height: 32.h),
+                  const SizedBox(height: 32),
 
                   const Text(
                     'Quick Categories',
@@ -90,19 +89,19 @@ class HomeUi extends StatelessWidget {
                     ),
                   ),
 
-                  SizedBox(height: 16.h),
+                  const SizedBox(height: 16),
 
                   // Shared card for Pending Enrollment Requests
                   Pendingcustomcard(),
 
-                  SizedBox(height: 20.h),
+                  const SizedBox(height: 20),
 
                   // Active Classes Section Header
                   _buildSectionHeader('Active Classes', onSeeAll: () {
                     Get.toNamed(AppRoute.sealactive);
                   }),
 
-                  SizedBox(height: 8.h),
+                  const SizedBox(height: 8),
 
                   // List of Approved Classes belonging to this Tutor
                   Obx(() {
@@ -127,16 +126,15 @@ class HomeUi extends StatelessWidget {
                         var props = item.properties;
 
                         return Padding(
-                          padding: EdgeInsets.only(bottom: 16.h),
+                          padding: const EdgeInsets.only(bottom: 16),
                           child: CustomCardnew(
                             title: props?.subject ?? "N/A",
                             subtitle: props?.level != null ? "Class ${props!.level}" : "N/A",
                             iconName: (props?.isGroupClass ?? false) ? "Group Class" : "Individual Class",
                             onTap: () {
                               // Navigation to Ongoing Details Screen
-                              // Passing the specific class 'item' to filter bookings in the next screen
                               Get.toNamed(
-                                AppRoute.onlodingdetelsscreen, // Ensure this route is defined
+                                AppRoute.onlodingdetelsscreen,
                                 arguments: item,
                               );
                             },
@@ -145,7 +143,7 @@ class HomeUi extends StatelessWidget {
                       },
                     );
                   }),
-                  SizedBox(height: 20.h),
+                  const SizedBox(height: 20),
                 ],
               ),
             ),
@@ -185,8 +183,8 @@ class HomeUi extends StatelessWidget {
   // Helper: Notification Icon Widget
   Widget _buildNotificationIcon() {
     return Container(
-      height: 45.h,
-      width: 45.w,
+      height: 45,
+      width: 45,
       decoration: const BoxDecoration(
         color: Colors.white,
         shape: BoxShape.circle,
@@ -204,8 +202,8 @@ class HomeUi extends StatelessWidget {
         child: Center(
           child: SvgPicture.asset(
             'assets/icon/cutomnotification.svg',
-            height: 24.h,
-            width: 24.w,
+            height: 24,
+            width: 24,
             colorFilter: const ColorFilter.mode(Colors.blue, BlendMode.srcIn),
           ),
         ),
@@ -216,7 +214,7 @@ class HomeUi extends StatelessWidget {
   // Helper: Empty State View
   Widget _buildEmptyState(String message) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 20.h),
+      padding: const EdgeInsets.symmetric(vertical: 20),
       child: Center(
         child: Text(
           message,

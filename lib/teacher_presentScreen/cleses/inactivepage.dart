@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:first_project/Services/Controller_view/create_a_class.dart';
 import '../../core/route/route.dart';
@@ -26,17 +25,17 @@ class InactivePage extends StatelessWidget {
 
         //===================== Empty State =======================
         if (controller.inactiveList.isEmpty) {
-          return Center(
+          return const Center(
             child: Text(
               "No inactive classes found",
-              style: TextStyle(fontSize: 14.sp, color: Colors.grey),
+              style: TextStyle(fontSize: 14, color: Colors.grey),
             ),
           );
         }
 
         //===================== Inactive Classes List =============
         return ListView.builder(
-          padding: EdgeInsets.only(top: 16.h, left: 16.w, right: 16.w),
+          padding: const EdgeInsets.only(top: 16, left: 16, right: 16),
           itemCount: controller.inactiveList.length,
           itemBuilder: (context, index) {
             final item = controller.inactiveList[index];
@@ -49,7 +48,7 @@ class InactivePage extends StatelessWidget {
             final String groupStatus = isGroup ? "Group Class" : "Individual Class";
 
             return Padding(
-              padding: EdgeInsets.only(bottom: 12.h),
+              padding: const EdgeInsets.only(bottom: 12),
               child: CustomCardnew(
                 title: subject,
                 subtitle: level,

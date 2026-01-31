@@ -9,13 +9,10 @@ import '../../core/route/route.dart';
 import '../api_Services/api_Services.dart';
 
 class ChatLogicControllertecher extends GetxController {
-  // লোডিং স্টেট (যাতে যে কোনো বাটন লোডিং দেখাতে পারে)
   var isChatLoading = false.obs;
-  // কোন ইউজার আইডির জন্য লোডিং হচ্ছে তা ট্র্যাক করতে (অপশনাল)
   var loadingUserId = (-1).obs;
 
   // -------- Reusable Chat Function --------
-  // আমরা এখানে সরাসরি data পাস করব, কোনো নির্দিষ্ট মডেল নয়
   Future<void> initiateChat({
     required int receiverId,
     required String name,
@@ -24,8 +21,7 @@ class ChatLogicControllertecher extends GetxController {
 
     try {
       isChatLoading.value = true;
-      loadingUserId.value = receiverId; // নির্দিষ্ট বাটনে লোডিং দেখানোর জন্য
-
+      loadingUserId.value = receiverId;
       // API কল
       final response = await ApiServices.startChatConversation(receiverId);
 

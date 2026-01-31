@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:first_project/core/route/route.dart';
 
@@ -35,47 +34,47 @@ class _ReviewaddState extends State<Reviewadd> {
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: 40.h),
+                const SizedBox(height: 40),
 
                 //================ Header Section ================
-                Center(
+                const Center(
                   child: Text(
                     'Rating & Review',
                     style: TextStyle(
-                      color: const Color(0xff2B2B2B),
-                      fontSize: 24.sp,
+                      color: Color(0xff2B2B2B),
+                      fontSize: 24,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
-                SizedBox(height: 8.h),
-                Center(
+                const SizedBox(height: 8),
+                const Center(
                   child: Text(
                     'You can give rating & review about the tutor & class.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: const Color(0xff888888),
-                      fontSize: 13.sp,
+                      color: Color(0xff888888),
+                      fontSize: 13,
                     ),
                   ),
                 ),
 
-                SizedBox(height: 40.h),
+                const SizedBox(height: 40),
 
                 //================ Star Rating Section ================
-                Text(
+                const Text(
                   'Rating',
                   style: TextStyle(
-                    color: const Color(0xff2B2B2B),
-                    fontSize: 16.sp,
+                    color: Color(0xff2B2B2B),
+                    fontSize: 16,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                SizedBox(height: 12.h),
+                const SizedBox(height: 12),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: List.generate(5, (index) {
@@ -87,30 +86,30 @@ class _ReviewaddState extends State<Reviewadd> {
                         color: index < selectedRating
                             ? const Color(0xffFFC107)
                             : const Color(0xffD1D5DB),
-                        size: 36.sp,
+                        size: 30,
                       ),
                     );
                   }),
                 ),
 
-                SizedBox(height: 32.h),
+                const SizedBox(height: 32),
 
                 //================ Review Input Field ================
-                Text(
+                const Text(
                   'Review',
                   style: TextStyle(
-                    color: const Color(0xff2B2B2B),
-                    fontSize: 16.sp,
+                    color: Color(0xff2B2B2B),
+                    fontSize: 16,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                SizedBox(height: 12.h),
+                const SizedBox(height: 12),
                 Customdetesl(
                   controller: reviewController,
                   hintText: 'Write here..',
                 ),
 
-                SizedBox(height: 48.h),
+                const SizedBox(height: 48),
 
                 //================ Submit Button Logic ================
                 Obx(
@@ -160,7 +159,7 @@ class _ReviewaddState extends State<Reviewadd> {
                     },
                   ),
                 ),
-                SizedBox(height: 24.h),
+                const SizedBox(height: 24),
               ],
             ),
           ),
@@ -177,7 +176,7 @@ class _ReviewaddState extends State<Reviewadd> {
       builder: (ctx) => AlertDialog(
         backgroundColor: Colors.white,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(16),
         ),
         content: Reviewpopupmsg(
           name: 'Thank you!',

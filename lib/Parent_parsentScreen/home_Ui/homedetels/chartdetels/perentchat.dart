@@ -2,7 +2,6 @@ import 'package:first_project/Parent_parsentScreen/widget/nav_button/nav_button.
 import 'package:first_project/core/route/route.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../Services/Controller_view/chat_list_controller.dart';
 
 /// Parent-side chat list screen
@@ -18,9 +17,9 @@ class Perentchat extends StatelessWidget {
       backgroundColor: Colors.white,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: Padding(
-          padding: const EdgeInsets.only(left: 30),
-          child: const Text(
+        title: const Padding(
+          padding: EdgeInsets.only(left: 30),
+          child: Text(
             "Chat with tutor",
             style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
           ),
@@ -46,9 +45,9 @@ class Perentchat extends StatelessWidget {
           return RefreshIndicator(
             onRefresh: () => controller.onRefresh(),
             child: ListView(
-              children: [
-                SizedBox(height: 200.h),
-                const Center(child: Text("No conversations found")),
+              children: const [
+                SizedBox(height: 200),
+                Center(child: Text("No conversations found")),
               ],
             ),
           );
@@ -58,9 +57,9 @@ class Perentchat extends StatelessWidget {
         return RefreshIndicator(
           onRefresh: () => controller.onRefresh(),
           child: ListView.separated(
-            padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 16.w),
+            padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
             itemCount: controller.conversations.length,
-            separatorBuilder: (context, index) => SizedBox(height: 10.h),
+            separatorBuilder: (context, index) => const SizedBox(height: 10),
             itemBuilder: (context, index) {
               final chat = controller.conversations[index];
 
@@ -81,23 +80,22 @@ class Perentchat extends StatelessWidget {
                   );
                 },
                 child: Container(
-                  padding: EdgeInsets.all(12.r),
+                  padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: const Color(0xFFF9FAFB), // Light grey background like image
-                    borderRadius: BorderRadius.circular(12.r),
+                    borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: Colors.grey.shade200),
                   ),
                   child: Row(
                     children: [
                       // ---------------- Profile Image ----------------
-                      // Using Rounded Rectangle instead of CircleAvatar as per design
                       Stack(
                         children: [
                           Container(
-                            height: 60.r,
-                            width: 60.r,
+                            height: 60,
+                            width: 60,
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10.r),
+                              borderRadius: BorderRadius.circular(10),
                               color: Colors.grey.shade200,
                               image: profile.isNotEmpty
                                   ? DecorationImage(
@@ -107,8 +105,8 @@ class Perentchat extends StatelessWidget {
                                   : null,
                             ),
                             child: profile.isEmpty
-                                ? Icon(Icons.person,
-                                color: Colors.grey, size: 30.r)
+                                ? const Icon(Icons.person,
+                                color: Colors.grey, size: 30)
                                 : null,
                           ),
 
@@ -118,8 +116,8 @@ class Perentchat extends StatelessWidget {
                               right: 0,
                               bottom: 0,
                               child: Container(
-                                height: 12.r,
-                                width: 12.r,
+                                height: 12,
+                                width: 12,
                                 decoration: BoxDecoration(
                                   color: Colors.green,
                                   shape: BoxShape.circle,
@@ -131,7 +129,7 @@ class Perentchat extends StatelessWidget {
                         ],
                       ),
 
-                      SizedBox(width: 12.w),
+                      const SizedBox(width: 12),
 
                       // ---------------- Name & Message ----------------
                       Expanded(
@@ -142,19 +140,19 @@ class Perentchat extends StatelessWidget {
                               name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 16.sp,
+                              style: const TextStyle(
+                                fontSize: 16,
                                 fontWeight: FontWeight.bold, // Bold Name
                                 color: Colors.black87,
                               ),
                             ),
-                            SizedBox(height: 4.h),
+                            const SizedBox(height: 4),
                             Text(
                               chat.lastMessage,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 13.sp,
+                                fontSize: 13,
                                 color: isUnread
                                     ? Colors.black87
                                     : Colors.grey.shade500, // Lighter grey for message
@@ -174,27 +172,27 @@ class Perentchat extends StatelessWidget {
                           Text(
                             controller.formatTime(chat.updatedAt),
                             style: TextStyle(
-                              fontSize: 11.sp,
+                              fontSize: 11,
                               color: isUnread
-                                  ? const Color(0xFF22C55E) // Greenish if unread (like image)
+                                  ? const Color(0xFF22C55E) // Greenish if unread
                                   : Colors.grey,
                               fontWeight: isUnread ? FontWeight.bold : FontWeight.normal,
                             ),
                           ),
-                          SizedBox(height: 6.h),
+                          const SizedBox(height: 6),
                           if (isUnread)
                             Container(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 6.w, vertical: 2.h),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 6, vertical: 2),
                               decoration: const BoxDecoration(
                                 color: Color(0xFF2563EB), // Blue Badge
                                 shape: BoxShape.circle,
                               ),
                               child: Text(
                                 "${chat.unreadCount}",
-                                style: TextStyle(
+                                style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 10.sp,
+                                  fontSize: 10,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),

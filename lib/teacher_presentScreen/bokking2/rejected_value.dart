@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-// ✅ আপনার ফোল্ডার স্ট্রাকচার অনুযায়ী সঠিক ইম্পোর্ট করুন
 import '../../Services/Controller_view/delete_booking_controller.dart';
 import '../../Services/Controller_view/chatlogintechercontroller.dart'; // Chat Controller Import
 import '../../Services/model_class/bokkingmodelclass.dart';
@@ -19,7 +17,6 @@ class RejectedValue extends StatelessWidget {
     // 1. Delete Controller
     final DeleteBookingController deleteController = Get.put(DeleteBookingController());
 
-    // 2. Chat Controller (নতুন অ্যাড করা হলো)
     final ChatLogicControllertecher chatLogic = Get.put(ChatLogicControllertecher());
 
     // Empty state
@@ -35,7 +32,7 @@ class RejectedValue extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       body: ListView.builder(
-        padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
+        padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
         itemCount: list.length,
         itemBuilder: (context, index) {
           final booking = list[index];
@@ -48,11 +45,10 @@ class RejectedValue extends StatelessWidget {
               ? booking.parentDetails!.profilePicture!
               : 'assets/backround/Rectangle 5050 (5).png';
 
-          // প্যারেন্টের আইডি চ্যাটের জন্য
           final int? parentId = booking.parent ?? booking.parentDetails?.id;
 
           return Padding(
-            padding: EdgeInsets.only(bottom: 12.h),
+            padding: EdgeInsets.only(bottom: 12),
             child: CustomCardnew(
               title: parentName,
               subtitle: 'Class $classLevel',
@@ -63,13 +59,13 @@ class RejectedValue extends StatelessWidget {
                   context: context,
                   barrierDismissible: true,
                   builder: (ctx) => AlertDialog(
-                    insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
+                    insetPadding: EdgeInsets.symmetric(horizontal: 20),
                     contentPadding: EdgeInsets.zero,
                     backgroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16.r),
+                      borderRadius: BorderRadius.circular(16),
                     ),
-                    content: Obx(() { // Obx ব্যবহার করা হলো যাতে লোডিং স্টেট আপডেট হয়
+                    content: Obx(() {
                       return Rejecationpaddinginpormationmodel(
                         bookingData: booking,
 

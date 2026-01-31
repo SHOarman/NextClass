@@ -1,4 +1,3 @@
-// ১. মূল রেসপন্স মডেল (পুরো JSON অবজেক্টের জন্য)
 class TutorSearchResponse {
   final int? count;
   final String? next;
@@ -12,7 +11,6 @@ class TutorSearchResponse {
       count: json['count'],
       next: json['next'],
       previous: json['previous'],
-      // results['features'] থেকে ডাটা নিয়ে লিস্টে কনভার্ট করা হচ্ছে
       classList: json['results'] != null && json['results']['features'] != null
           ? List<TutorClassCard>.from(
               json['results']['features'].map(
@@ -24,7 +22,6 @@ class TutorSearchResponse {
   }
 }
 
-// ২. প্রতিটি ক্লাসের জন্য কার্ড বা ফিচার অবজেক্ট
 class TutorClassCard {
   final int? id;
   final String? type;
@@ -45,7 +42,6 @@ class TutorClassCard {
   }
 }
 
-// ৩. ক্লাসের আসল প্রপার্টি বা ডিটেইলস
 class TutorClassDetails {
   final int? tutorId;
   final TutorUserInfo? tutorInfo;
@@ -108,7 +104,6 @@ class TutorClassDetails {
   }
 }
 
-// ৪. টিউটরের ব্যক্তিগত ইউজার তথ্য
 class TutorUserInfo {
   final int? id;
   final String? fullName;
@@ -129,7 +124,6 @@ class TutorUserInfo {
   }
 }
 
-// ৫. টিউটরের প্রোফাইল ডিটেইলস (অভিজ্ঞতা, বায়ো ইত্যাদি)
 class TutorProfileDetails {
   final String? bio;
   final int? yearsOfExperience;
@@ -153,7 +147,6 @@ class TutorProfileDetails {
   }
 }
 
-// ৬. ক্লাসের সময়সূচী বা শিডিউল
 class ClassSchedule {
   final int? id;
   final String? day;
