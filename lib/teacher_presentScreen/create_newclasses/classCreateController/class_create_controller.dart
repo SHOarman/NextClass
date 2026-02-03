@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:first_project/core/route/general_controller/location_controller.dart';
 import 'package:first_project/core/route/route.dart';
-import 'package:first_project/Services/Controller_view/create_a_class.dart'; // ⚠️ Check this import path
-import '../../../core/succesfullcontroler/succesfullcontroler.dart' show Successfullmsg;
+import 'package:first_project/Services/Controller_view/create_a_class.dart';
+import '../../../core/succesfullcontroler/succesfullcontroler.dart'
+    show Successfullmsg;
 import '../class_provider.dart';
 
 class CreateClassController extends GetxController {
-
   //====================== Dependency Injection ========================
-  final UserLocationController locationController = Get.find<UserLocationController>();
+  final UserLocationController locationController =
+      Get.find<UserLocationController>();
   final ClassProvider provider = ClassProvider();
 
   //====================== Reactive Variables ========================
@@ -56,40 +57,65 @@ class CreateClassController extends GetxController {
 
   //====================== Submit Class Logic ========================
   Future<void> submitClass() async {
-
     // 1. Validate Inputs
     if (titleController.text.isEmpty) {
-      Get.snackbar("Required", "Please enter a title", backgroundColor: Colors.redAccent, colorText: Colors.white);
+      Get.snackbar(
+        "Required",
+        "Please enter a title",
+        backgroundColor: Colors.redAccent,
+        colorText: Colors.white,
+      );
       return;
     }
     if (priceController.text.isEmpty) {
-      Get.snackbar("Required", "Please enter a price", backgroundColor: Colors.redAccent, colorText: Colors.white);
+      Get.snackbar(
+        "Required",
+        "Please enter a price",
+        backgroundColor: Colors.redAccent,
+        colorText: Colors.white,
+      );
       return;
     }
     if (dayController.text.isEmpty) {
-      Get.snackbar("Required", "Please enter days (e.g. Monday, Friday)", backgroundColor: Colors.redAccent, colorText: Colors.white);
+      Get.snackbar(
+        "Required",
+        "Please enter days (e.g. Monday, Friday)",
+        backgroundColor: Colors.redAccent,
+        colorText: Colors.white,
+      );
       return;
     }
     if (locationTextController.text.isEmpty) {
-      Get.snackbar("Required", "Please select a location", backgroundColor: Colors.redAccent, colorText: Colors.white);
+      Get.snackbar(
+        "Required",
+        "Please select a location",
+        backgroundColor: Colors.redAccent,
+        colorText: Colors.white,
+      );
       return;
     }
 
     isLoading.value = true;
 
     try {
-      // 2. Ensure Location is Valid
       if (locationController.latitude.value == 0.0) {
         await locationController.getUserLocation();
         if (locationController.latitude.value == 0.0) {
-          Get.snackbar("Error", "Location Required. Please enable GPS.", backgroundColor: Colors.redAccent, colorText: Colors.white);
+          Get.snackbar(
+            "Error",
+            "Location Required. Please enable GPS.",
+            backgroundColor: Colors.redAccent,
+            colorText: Colors.white,
+          );
           isLoading.value = false;
           return;
         }
       }
 
       // 3. Prepare Logic (Group vs Individual)
-      bool isGroup = selectedClassSize.value == "Group" || selectedClassSize.value == "Both";
+      bool isGroup =
+          selectedClassSize.value == "Group" ||
+          selectedClassSize.value == "Both";
 
       // 4. Parse Schedule Days (Comma separated)
       List<String> inputDays = dayController.text.split(',');
@@ -104,10 +130,16 @@ class CreateClassController extends GetxController {
       // 5. Construct API Body
       Map<String, dynamic> body = {
         "title": titleController.text,
-        "description": detailsController.text.isEmpty ? "No details provided" : detailsController.text,
+        "description": detailsController.text.isEmpty
+            ? "No details provided"
+            : detailsController.text,
         "subject": titleController.text,
-        "level": classLevelInputController.text.isNotEmpty ? classLevelInputController.text : selectedEducationLevel.value,
-        "class_type": selectedClassType.value == "Tuition" ? "academic" : "enrichment",
+        "level": classLevelInputController.text.isNotEmpty
+            ? classLevelInputController.text
+            : selectedEducationLevel.value,
+        "class_type": selectedClassType.value == "Tuition"
+            ? "academic"
+            : "enrichment",
         "price_per_hour": double.tryParse(priceController.text) ?? 0.0,
         "postal_code": "1212",
         "location": {
@@ -170,7 +202,12 @@ class CreateClassController extends GetxController {
       }
     } catch (e) {
       // Exception Error
-      Get.snackbar("Error", "Something went wrong", backgroundColor: Colors.redAccent, colorText: Colors.white);
+      Get.snackbar(
+        "Error",
+        "Something went wrong",
+        backgroundColor: Colors.redAccent,
+        colorText: Colors.white,
+      );
     } finally {
       isLoading.value = false;
     }

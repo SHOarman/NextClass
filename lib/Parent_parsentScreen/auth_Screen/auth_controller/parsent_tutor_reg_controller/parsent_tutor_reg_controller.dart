@@ -30,14 +30,12 @@ class ParsenttutorRegController extends GetxController {
   final TextEditingController educationLevelController =
       TextEditingController();
   final TextEditingController institutionController = TextEditingController();
-  // final TextEditingController bioController = TextEditingController();
   final TextEditingController yearsExpController = TextEditingController();
   final TextEditingController teachingPhilosophyController =
       TextEditingController();
   final TextEditingController personalEduLevelController =
       TextEditingController();
 
-  // Checkbox variable
   bool currentlyTeaching = false;
 
   //============================= Parent Registration Function ================================
@@ -102,7 +100,6 @@ class ParsenttutorRegController extends GetxController {
           }
         });
       } else {
-        // আগের মত এরর হ্যান্ডেলিং...
       }
     } catch (error) {
       Get.snackbar("Error", "Check Internet Connection", backgroundColor: Colors.redAccent);
@@ -167,7 +164,6 @@ class ParsenttutorRegController extends GetxController {
       var response = await http.Response.fromStream(streamedResponse);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        // print("Registration Successful. Starting Document Upload...");
         await uploadDocument(token);
 
         if (!context.mounted) return;
@@ -222,7 +218,6 @@ class ParsenttutorRegController extends GetxController {
     File file = docController.selectedFile.value!;
 
     try {
-      // print("⏳ Uploading: ${file.path.split('/').last}...");
 
       var request = http.MultipartRequest(
         'POST',
@@ -244,10 +239,8 @@ class ParsenttutorRegController extends GetxController {
           backgroundColor: Colors.green,
         );
       } else {
-        // print("❌ Upload Failed: ${response.statusCode}");
       }
     } catch (e) {
-      // print("❌ Error: $e");
     }
   }
 
@@ -282,7 +275,6 @@ class ParsenttutorRegController extends GetxController {
         body["bio"] = bioController.text;
       }
 
-      // print("=== Updating Profile Body ===\n$body");
 
       var response = await http.patch(
         Uri.parse(ApiServices.updateAcound),
@@ -290,11 +282,10 @@ class ParsenttutorRegController extends GetxController {
         body: jsonEncode(body),
       );
 
-      // print("Status: ${response.statusCode}");
-      // print("Response: ${response.body}");
+
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        Get.back(); // Close Edit Page
+        Get.back();
         Get.snackbar(
           "Success",
           "Profile Updated Successfully!",
@@ -309,7 +300,6 @@ class ParsenttutorRegController extends GetxController {
         );
       }
     } catch (e) {
-      // print("Error: $e");
       Get.snackbar(
         "Error",
         "Check Internet Connection",

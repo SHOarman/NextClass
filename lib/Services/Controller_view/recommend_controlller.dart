@@ -10,13 +10,18 @@ class RecommendedController extends GetxController {
   var recommendedList = <RecommendedClass>[].obs;
   var isLoading = false.obs;
 
-  Future<void> fetchRecommendedClasses({String? level, String? type, String? subjects}) async {
+  Future<void> fetchRecommendedClasses({
+    String? level,
+    String? type,
+    String? subjects,
+  }) async {
     try {
       isLoading(true);
       final SharedPreferences prefs = await SharedPreferences.getInstance();
       String? token = prefs.getString('token');
 
-      final String url = "${ApiServices.baseUrl}/api/accounts/parent-profile/active_classes/?"
+      final String url =
+          "${ApiServices.baseUrl}/api/accounts/parent-profile/active_classes/?"
           "child_education_level=${level ?? ''}"
           "&class_type=${type ?? ''}"
           "&preferred_subjects=${subjects ?? ''}";
@@ -35,10 +40,12 @@ class RecommendedController extends GetxController {
         var responseModel = RecommendedClassResponse.fromJson(decodedData);
         recommendedList.assignAll(responseModel.results ?? []);
 
-        debugPrint("✅ Data Loaded: ${recommendedList.length} items matched your profile");
+        debugPrint(
+          "✅ Data Loaded: ${recommendedList.length} items matched your profile",
+        );
       }
     } catch (e) {
-      debugPrint("⚠️ API Error: $e");
+      debugPrint("⚠ API Error: $e");
     } finally {
       isLoading(false);
     }

@@ -11,18 +11,15 @@ class TutorProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // ======================= CONTROLLER INITIALIZATION =======================
-    // Initialize controller using GetX (keeps data in memory)
     Get.put(TutorPublicProfileController());
 
     return Scaffold(
       backgroundColor: Colors.white,
 
       // ======================= STATE BUILDER =======================
-      // GetBuilder rebuilds UI when controller updates
       body: GetBuilder<TutorPublicProfileController>(
         builder: (ctrl) {
           // ======================= LOADING STATE =======================
-          // Show loader if both tutor and booking data are null
           if (ctrl.tutor == null && ctrl.bokking == null) {
             return const Center(
               child: CircularProgressIndicator(color: Colors.blue),
@@ -64,7 +61,6 @@ class TutorProfileScreen extends StatelessWidget {
                 const SizedBox(height: 30),
 
                 // ======================= PROFILE IMAGE =======================
-                // Network image with error handling
                 Center(
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(12),
@@ -97,7 +93,7 @@ class TutorProfileScreen extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              ctrl.name, // Tutor name getter
+                              ctrl.name,
                               style: const TextStyle(
                                 fontSize: 22,
                                 fontWeight: FontWeight.bold,
@@ -114,7 +110,7 @@ class TutorProfileScreen extends StatelessWidget {
                               ),
                               const SizedBox(width: 4),
                               Text(
-                                ctrl.rating.toString(), // Rating getter
+                                ctrl.rating.toString(),
                                 style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,

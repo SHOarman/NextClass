@@ -13,7 +13,6 @@ class CreatNewPassword extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // ১. AuthController খুঁজে নেওয়া
     final AuthController authController = Get.find<AuthController>();
 
     return Scaffold(
@@ -62,7 +61,6 @@ class CreatNewPassword extends StatelessWidget {
               ),
               SizedBox(height: 12),
 
-              // New Password field
               CustomPasswordFormField(
                 hintText: '********',
                 controller: authController.newPasswordController,
@@ -71,7 +69,6 @@ class CreatNewPassword extends StatelessWidget {
 
               SizedBox(height: 24),
 
-              // Confirm Password label
               Text(
                 Staticstring.confirmPassword,
                 style: TextStyle(
@@ -81,7 +78,6 @@ class CreatNewPassword extends StatelessWidget {
               ),
               SizedBox(height: 12),
 
-              // Confirm Password field
               CustomPasswordFormField(
                 hintText: '********',
                 controller: authController.confirmNewPasswordController,
@@ -90,7 +86,6 @@ class CreatNewPassword extends StatelessWidget {
 
               SizedBox(height: 100),
 
-              // ✅ Update Password Button with Loading Logic
               Obx(
                 () => authController.isLoading.value
                     ? const Center(

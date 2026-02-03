@@ -147,7 +147,7 @@ class RegScreen extends StatelessWidget {
               SizedBox(height: 20),
 
               // ============================================
-              // Checkbox + Register Button (Loading Logic)
+
               // ============================================
               Obx(() {
                 return Column(
@@ -184,9 +184,9 @@ class RegScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(height: 60), // Spacing adjusted
+                    SizedBox(height: 60),
 
-                    // ✅ Register Button with Loading State
+
                     authController.isLoading.value
                         ? const Center(
                       child: CircularProgressIndicator(
@@ -250,7 +250,7 @@ class RegScreen extends StatelessWidget {
     );
   }
 
-  // ================= Bottom Sheet Logic =================
+  // ============================================ Bottom Sheet Logic =================
   void _showRoleselectionBottomSheet(
       BuildContext context,
       TextEditingController controller,

@@ -1,19 +1,22 @@
-import 'package:first_project/Services/Controller_view/FavoriteController.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../Services/Controller_view/FavoriteController.dart';
+import '../../../../core/route/route.dart';
 import '../../home_Ui/homewigdet/recommended Classes/recommended_classes.dart';
 import '../../widget/back_slash/back_slash.dart';
 
-//=================== Favorite Tutor Screen ===================
 class Favoritetutor extends StatelessWidget {
   const Favoritetutor({super.key});
 
   @override
   Widget build(BuildContext context) {
-    //=================== Controller Injection ===================
-    final FavoriteController controller = Get.put(FavoriteController());
+    final FavoriteController controller = Get.isRegistered<FavoriteController>()
+
+        ? Get.find<FavoriteController>()
+
+        : Get.put(FavoriteController());
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -23,8 +26,19 @@ class Favoritetutor extends StatelessWidget {
             //=================== Header Section ===================
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
-              child: LoveReacteds(
-                onTap: () => Get.back(),
+              child: Row(
+                children: [
+                  BackSlashButton(onTap: () => Get.back()),
+                  SizedBox(width: 20.w),
+                  Text(
+                    "My Favorites",
+                    style: TextStyle(
+                      fontSize: 22.sp,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
+                ],
               ),
             ),
 
@@ -32,18 +46,18 @@ class Favoritetutor extends StatelessWidget {
             Expanded(
               child: Obx(() {
                 //=================== Loading State ===================
-                if (controller.isLoading.value) {
-                  return const Center(
-                    child: CircularProgressIndicator(),
-                  );
-                }
+                // if (controller.isLoading.value) {
+                //   return const Center(
+                //     child: CircularProgressIndicator(),
+                //   );
+                // }
 
                 //=================== Empty State ===================
                 if (controller.favoriteClasses.isEmpty) {
                   return _buildEmptyState();
                 }
 
-                //=================== Favorite List ===================
+                //=================== Favorite Grid View ===================
                 return _buildFavoriteGrid(controller);
               }),
             ),
@@ -55,37 +69,37 @@ class Favoritetutor extends StatelessWidget {
 
   //=================== Favorite Grid View ===================
   Widget _buildFavoriteGrid(FavoriteController controller) {
-    return SingleChildScrollView(
+    return GridView.builder(
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
       physics: const BouncingScrollPhysics(),
-      padding: EdgeInsets.symmetric(horizontal: 20.w),
-      child: GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          mainAxisSpacing: 12.h,
-          crossAxisSpacing: 12.w,
-          childAspectRatio: 0.72,
-        ),
-        itemCount: controller.favoriteClasses.length,
-        itemBuilder: (context, index) {
-          final item = controller.favoriteClasses[index];
-
-          //=================== Favorite Item Card ===================
-          return LoveReactedClasses(
-            selectindex: index,
-            imagepath: item.profilePicture,
-            tutorielname: item.tutorName,
-            subjectName: item.properties.subject,
-            classname: "Active Class",
-            amount: item.properties.price,
-            onToggle: () {
-              //=================== Toggle Favorite ===================
-              controller.toggleFavourite(item.id, index);
-            },
-          );
-        },
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisSpacing: 12.h,
+        crossAxisSpacing: 12.w,
+        childAspectRatio: 0.72,
       ),
+      itemCount: controller.favoriteClasses.length,
+      itemBuilder: (context, index) {
+        final item = controller.favoriteClasses[index];
+        final props = item.properties;
+
+        return Exploerclasses(
+          selectindex: index,
+          tutorId: item.id,
+          imagepath: props.tutorDetails.profilePicture ?? "",
+          tutorielname: props.tutorDetails.fullName,
+          subjectName: props.subject,
+          level: props.level,
+          amount: props.pricePerHour,
+          isFavorite: true, // যেহেতু এটি ফেভারিট পেজ, তাই সব হার্ট লাল থাকবে
+          onFavoriteTap: () {
+            controller.toggleFavourite(item);
+          },
+          onTap: () {
+            Get.toNamed(AppRoute.recommendedTeacherDetails, arguments: item);
+          },
+        );
+      },
     );
   }
 
@@ -111,7 +125,7 @@ class Favoritetutor extends StatelessWidget {
           ),
           SizedBox(height: 8.h),
           Text(
-            "Go back and add some classes to your list.",
+            "Add some teachers to your favorite list.",
             style: TextStyle(
               fontSize: 14.sp,
               color: Colors.grey,

@@ -60,7 +60,6 @@ class ImagePickureController extends GetxController {
       selectedImagePath.value = image.path;
 
     } else {
-      // print('No image selected');
     }
   }
 }

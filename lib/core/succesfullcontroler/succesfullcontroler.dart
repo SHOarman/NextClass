@@ -28,6 +28,7 @@ class Successfullmsg extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 360,
+      height: 450,
       constraints: BoxConstraints(maxWidth: 392),
       decoration: BoxDecoration(
         color: Colors.white,

@@ -15,15 +15,15 @@ class Step3 extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // --- Class Location Section ---
-        Text("Class Location", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+        Text(
+          "Class Location",
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        ),
         SizedBox(height: 10),
 
-        // Update the UI automatically when the address changes
         Obx(() {
           return InkWell(
             onTap: () {
-              // Navigate to Map screen and pass the controller
               Get.to(() => MapPickerScreen(controller: controller));
             },
             child: Container(
@@ -61,7 +61,10 @@ class Step3 extends StatelessWidget {
         SizedBox(height: 20),
 
         // --- Price Input Section ---
-        Text("Price (Monthly/Hourly)", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+        Text(
+          "Price (Monthly/Hourly)",
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        ),
         SizedBox(height: 10),
         Simpletextfield(
           controller: controller.priceController,
@@ -71,7 +74,10 @@ class Step3 extends StatelessWidget {
         SizedBox(height: 20),
 
         // --- Schedule Input Section ---
-        Text("Day of Week", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+        Text(
+          "Day of Week",
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        ),
         SizedBox(height: 10),
         Simpletextfield(
           controller: controller.dayController,

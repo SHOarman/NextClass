@@ -1,7 +1,7 @@
 import 'package:first_project/Parent_parsentScreen/auth_Screen/auth_controller/auth_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart'; // ✅ এটি অবশ্যই লাগবে
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class Regverifyscreen extends StatefulWidget {
@@ -14,10 +14,8 @@ class Regverifyscreen extends StatefulWidget {
 class _RegverifyscreenState extends State<Regverifyscreen> {
   final Color primaryBlue = const Color(0xFF2563EB);
 
-  // ১. AuthController খুঁজে বের করা
   final AuthController authController = Get.find<AuthController>();
 
-  // ২. ওটিপি বক্সের জন্য কন্ট্রোলার লিস্ট
   final List<TextEditingController> otpControllers = List.generate(
     6,
     (index) => TextEditingController(),
@@ -60,7 +58,6 @@ class _RegverifyscreenState extends State<Regverifyscreen> {
                 ),
                 SizedBox(height: 40),
 
-                // ৩. ওটিপি বক্স
                 Form(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -72,7 +69,6 @@ class _RegverifyscreenState extends State<Regverifyscreen> {
 
                 SizedBox(height: 15),
 
-                // ৪. রিসেন্ড বাটন
                 Align(
                   alignment: Alignment.centerRight,
                   child: Obx(
@@ -104,7 +100,6 @@ class _RegverifyscreenState extends State<Regverifyscreen> {
 
                 SizedBox(height: 40),
 
-                // ৫. সাবমিট বাটন
                 SizedBox(
                   width: double.infinity,
                   height: 50,
@@ -151,7 +146,6 @@ class _RegverifyscreenState extends State<Regverifyscreen> {
 
                 SizedBox(height: 16),
 
-                // ব্যাক বাটন
                 SizedBox(
                   width: double.infinity,
                   height: 50,

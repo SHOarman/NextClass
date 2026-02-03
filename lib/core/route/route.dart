@@ -21,6 +21,7 @@ import '../../Parent_parsentScreen/home_Ui/homewigdet/tutor_profile_screen.dart'
 import '../../Parent_parsentScreen/home_Ui/homewigdet/homeclassdetels.dart';
 import '../../Parent_parsentScreen/profile_Screen/delete_account/delete_account.dart';
 import '../../Parent_parsentScreen/profile_Screen/edit_profile/editmodel.dart';
+import '../../Parent_parsentScreen/profile_Screen/favoritetutor/favoritetutor.dart';
 import '../../Parent_parsentScreen/slash_onloding/onboarding_screen.dart';
 import '../../Parent_parsentScreen/slash_onloding/slash_screen.dart';
 import '../../teacher_presentScreen/bokking2/bokkingWidget/reason_widget.dart';
@@ -48,7 +49,6 @@ import 'package:first_project/Parent_parsentScreen/home_Ui/homedetels/homedetels
 import 'package:first_project/Parent_parsentScreen/home_Ui/homedetels/my_profile_details/my_profile_details.dart';
 import 'package:first_project/Parent_parsentScreen/home_Ui/homedetels/see_details.dart';
 import 'package:first_project/Parent_parsentScreen/profile_Screen/privacy_policy/privacy_policy.dart';
-import 'package:first_project/Parent_parsentScreen/profile_Screen/favoritetutor/favoritetutor.dart';
 import 'package:first_project/Parent_parsentScreen/profile_Screen/logout_screen/logout_screen.dart';
 import 'package:first_project/Parent_parsentScreen/profile_Screen/pervice&privice/pervice_privice.dart';
 import 'package:first_project/Parent_parsentScreen/profile_Screen/support_team/support_team.dart';
@@ -153,6 +153,9 @@ class AppRoute {
   static const String techerchat = "/techerchat";
   static const String perentchat = "/perentchat";
   static const String chatScreen1 = "/chatScreen1";
+  static const String seall="/seall";
+
+
 
   static List<GetPage> mypage = [
     //================chat=============================
@@ -187,11 +190,11 @@ class AppRoute {
     GetPage(name: conditions, page: () => Perviceprivice()),
     GetPage(name: pervice, page: () => PrivacyPolicy()),
     GetPage(name: supporteam, page: () => SupportTeam()),
-    GetPage(name: favourite, page: () => Favoritetutor()),
+      GetPage(name: favourite, page: () => Favoritetutor()),
     GetPage(name: delectaccound, page: () => Delectaccound()),
     GetPage(name: editProfile, page: () => EditProfile()),
     GetPage(name: editmodel, page: () => EditModel()),
-    GetPage(name: seDetels, page: () => Seedetels()),
+     GetPage(name: seDetels, page: () => Seedetels()),
     GetPage(name: logoutscreennew, page: () => Logoutscreennew()),
     GetPage(
       name: bokkingdetels,

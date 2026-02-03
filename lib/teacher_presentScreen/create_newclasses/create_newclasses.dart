@@ -84,12 +84,10 @@ class _CreateNewclassesState extends State<CreateNewclasses> {
                 ),
               ),
 
-              // --- Bottom Button Section ---
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 20),
                 child: Row(
                   children: [
-                    // --- Previous / Cancel Button ---
                     Expanded(
                       child: CustomSuperButton(
                         text: currentStep == 0 ? 'Cancel' : 'Previous',

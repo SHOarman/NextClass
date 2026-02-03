@@ -11,10 +11,12 @@ class AuthController extends GetxController {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
-  final TextEditingController forgetPasswordController = TextEditingController();
+  final TextEditingController forgetPasswordController =
+      TextEditingController();
   final TextEditingController resetOtpController = TextEditingController();
   final TextEditingController newPasswordController = TextEditingController();
-  final TextEditingController confirmNewPasswordController = TextEditingController();
+  final TextEditingController confirmNewPasswordController =
+      TextEditingController();
 
   TextEditingController nameController = TextEditingController();
   TextEditingController createemailController = TextEditingController();
@@ -29,7 +31,6 @@ class AuthController extends GetxController {
   void loginAccount() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
 
-    // ✅ Logic start
     isLoading.value = true;
 
     try {
@@ -70,21 +71,31 @@ class AuthController extends GetxController {
           Get.offAllNamed(AppRoute.home);
         }
 
-        Get.snackbar("Success", "Login Successful", backgroundColor: Colors.greenAccent);
+        Get.snackbar(
+          "Success",
+          "Login Successful",
+          backgroundColor: Colors.greenAccent,
+        );
       } else {
-        Get.snackbar("Error", "Login Failed", backgroundColor: Colors.redAccent);
+        Get.snackbar(
+          "Error",
+          "Login Failed",
+          backgroundColor: Colors.redAccent,
+        );
       }
     } catch (error) {
-      Get.snackbar("Error", "Check Internet Connection", backgroundColor: Colors.redAccent);
+      Get.snackbar(
+        "Error",
+        "Check Internet Connection",
+        backgroundColor: Colors.redAccent,
+      );
     } finally {
-      // ✅ Logic end
       isLoading.value = false;
     }
   }
 
   //====================== Register Account ========================
   void register() async {
-    // ✅ Logic start
     isLoading.value = true;
 
     try {
@@ -105,12 +116,24 @@ class AuthController extends GetxController {
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         Get.toNamed(AppRoute.regVerifyScreen);
-        Get.snackbar("Success", "Registration Successful! Verify email.", backgroundColor: Colors.greenAccent);
+        Get.snackbar(
+          "Success",
+          "Registration Successful! Verify email.",
+          backgroundColor: Colors.greenAccent,
+        );
       } else {
-        Get.snackbar("Error", "Registration Failed", backgroundColor: Colors.redAccent);
+        Get.snackbar(
+          "Error",
+          "Registration Failed",
+          backgroundColor: Colors.redAccent,
+        );
       }
     } catch (error) {
-      Get.snackbar("Error", "Something went wrong", backgroundColor: Colors.redAccent);
+      Get.snackbar(
+        "Error",
+        "Something went wrong",
+        backgroundColor: Colors.redAccent,
+      );
     } finally {
       // ✅ Logic end
       isLoading.value = false;
@@ -133,21 +156,31 @@ class AuthController extends GetxController {
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         Get.offAllNamed(AppRoute.login);
-        Get.snackbar("Success", "Verification Successful!", backgroundColor: Colors.greenAccent);
+        Get.snackbar(
+          "Success",
+          "Verification Successful!",
+          backgroundColor: Colors.greenAccent,
+        );
       } else {
-        Get.snackbar("Error", "Verification Failed", backgroundColor: Colors.redAccent);
+        Get.snackbar(
+          "Error",
+          "Verification Failed",
+          backgroundColor: Colors.redAccent,
+        );
       }
     } catch (e) {
-      Get.snackbar("Error", "Something went wrong", backgroundColor: Colors.redAccent);
+      Get.snackbar(
+        "Error",
+        "Something went wrong",
+        backgroundColor: Colors.redAccent,
+      );
     } finally {
-      // ✅ Logic end
       isLoading.value = false;
     }
   }
 
   //====================== Resend OTP ========================
   void resendOTP() async {
-    // ✅ Logic start
     isLoading.value = true;
     try {
       var headers = {'Content-Type': 'application/json'};
@@ -160,12 +193,19 @@ class AuthController extends GetxController {
       );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        Get.snackbar("Sent!", "New OTP Sent.", backgroundColor: Colors.greenAccent);
+        Get.snackbar(
+          "Sent!",
+          "New OTP Sent.",
+          backgroundColor: Colors.greenAccent,
+        );
       } else {
-        Get.snackbar("Error", "Failed to resend", backgroundColor: Colors.redAccent);
+        Get.snackbar(
+          "Error",
+          "Failed to resend",
+          backgroundColor: Colors.redAccent,
+        );
       }
     } finally {
-      // ✅ Logic end
       isLoading.value = false;
     }
   }
@@ -173,11 +213,14 @@ class AuthController extends GetxController {
   //====================== Forget Password ========================
   void forgetPassword() async {
     if (forgetPasswordController.text.trim().isEmpty) {
-      Get.snackbar("Required", "Enter email address!", backgroundColor: Colors.redAccent);
+      Get.snackbar(
+        "Required",
+        "Enter email address!",
+        backgroundColor: Colors.redAccent,
+      );
       return;
     }
 
-    // ✅ Logic start
     isLoading.value = true;
 
     try {
@@ -192,14 +235,25 @@ class AuthController extends GetxController {
 
       if (response.statusCode == 200) {
         Get.toNamed(AppRoute.otp);
-        Get.snackbar("Success", "OTP Sent.", backgroundColor: Colors.greenAccent);
+        Get.snackbar(
+          "Success",
+          "OTP Sent.",
+          backgroundColor: Colors.greenAccent,
+        );
       } else {
-        Get.snackbar("Error", "Failed to send OTP", backgroundColor: Colors.redAccent);
+        Get.snackbar(
+          "Error",
+          "Failed to send OTP",
+          backgroundColor: Colors.redAccent,
+        );
       }
     } catch (e) {
-      Get.snackbar("Error", "Check Connection", backgroundColor: Colors.redAccent);
+      Get.snackbar(
+        "Error",
+        "Check Connection",
+        backgroundColor: Colors.redAccent,
+      );
     } finally {
-      // ✅ Logic end
       isLoading.value = false;
     }
   }
@@ -208,11 +262,14 @@ class AuthController extends GetxController {
   void setNewPassword() async {
     if (newPasswordController.text.isEmpty ||
         confirmNewPasswordController.text.isEmpty) {
-      Get.snackbar("Error", "Fields required", backgroundColor: Colors.redAccent);
+      Get.snackbar(
+        "Error",
+        "Fields required",
+        backgroundColor: Colors.redAccent,
+      );
       return;
     }
 
-    // ✅ Logic start
     isLoading.value = true;
 
     try {
@@ -237,14 +294,25 @@ class AuthController extends GetxController {
         confirmNewPasswordController.clear();
 
         Get.offAllNamed(AppRoute.login);
-        Get.snackbar("Success", "Password Reset Successful!", backgroundColor: Colors.greenAccent);
+        Get.snackbar(
+          "Success",
+          "Password Reset Successful!",
+          backgroundColor: Colors.greenAccent,
+        );
       } else {
-        Get.snackbar("Error", "Reset Failed", backgroundColor: Colors.redAccent);
+        Get.snackbar(
+          "Error",
+          "Reset Failed",
+          backgroundColor: Colors.redAccent,
+        );
       }
     } catch (e) {
-      Get.snackbar("Error", "Check Connection", backgroundColor: Colors.redAccent);
+      Get.snackbar(
+        "Error",
+        "Check Connection",
+        backgroundColor: Colors.redAccent,
+      );
     } finally {
-      // ✅ Logic end
       isLoading.value = false;
     }
   }

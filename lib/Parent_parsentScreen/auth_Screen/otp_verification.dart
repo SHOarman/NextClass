@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import '../../core/route/route.dart';
-// Update with your actual path
 
 class VerifyOtpScreen extends StatefulWidget {
   const VerifyOtpScreen({super.key});
@@ -15,10 +14,8 @@ class VerifyOtpScreen extends StatefulWidget {
 class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
   final Color primaryBlue = const Color(0xFF2563EB);
 
-  // 1. Find the AuthController
   final AuthController authController = Get.put(AuthController());
 
-  // 2. Create a list of 6 controllers for the 6 boxes
   final List<TextEditingController> otpControllers = List.generate(
     6,
     (index) => TextEditingController(),
@@ -26,7 +23,6 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
 
   @override
   void dispose() {
-    // Dispose controllers to prevent memory leaks
     for (var controller in otpControllers) {
       controller.dispose();
     }
@@ -63,7 +59,6 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                 ),
                 const SizedBox(height: 40),
 
-                // 3. Generate 6 OTP boxes dynamically
                 Form(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -75,12 +70,11 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
 
                 const SizedBox(height: 10),
 
-                // Resend Button
+                //================================= Resend Button=====================
                 Align(
                   alignment: Alignment.centerRight,
                   child: GestureDetector(
                     onTap: () {
-                      // Call the forgetPassword function again to resend email
                       authController.forgetPassword();
                     },
                     child: Text(
@@ -97,20 +91,17 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
 
                 const SizedBox(height: 40),
 
-                // Submit Button
+                //========================= Submit Button==============================
                 SizedBox(
                   width: double.infinity,
                   height: 50,
                   child: ElevatedButton(
                     onPressed: () {
-                      // 4. Join the text from all 6 boxes into one string
                       String otpCode = otpControllers.map((e) => e.text).join();
 
                       if (otpCode.length == 6) {
-                        // 5. Save OTP in controller for the next screen
                         authController.resetOtpController.text = otpCode;
 
-                        // 6. Navigate to Create New Password Screen
                         Get.toNamed(AppRoute.createnewpassword);
                       } else {
                         Get.snackbar(
@@ -187,15 +178,14 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
         ],
       ),
       child: TextField(
-        controller: otpControllers[index], // Assign specific controller
-        autofocus: index == 0, // Autofocus only on the first box
+        controller: otpControllers[index],
+        autofocus: index == 0,
         onChanged: (value) {
-          // Logic to move focus automatically
           if (value.length == 1 && index < 5) {
-            FocusScope.of(context).nextFocus(); // Move forward
+            FocusScope.of(context).nextFocus();
           }
           if (value.isEmpty && index > 0) {
-            FocusScope.of(context).previousFocus(); // Move backward
+            FocusScope.of(context).previousFocus(); 
           }
         },
         showCursor: false,

@@ -53,8 +53,6 @@ class InactivePage extends StatelessWidget {
                 title: subject,
                 subtitle: level,
                 iconName: groupStatus,
-                imagePath: 'assets/backround/boking1.png',
-
                 // Navigate to details screen on tap
                 fullscrenonTap: () {
                   debugPrint("Navigating to Inactive Details with ID: ${item.id}");

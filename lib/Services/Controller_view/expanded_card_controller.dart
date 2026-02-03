@@ -31,7 +31,8 @@ class  ExpandedPageController extends GetxController {
   // Fetches class list from server and filters active/approved ones
   Future<void> fetchAllActiveClasses() async {
     try {
-      isLoading.value = true;
+      isLoading.value =true;
+      update();
 
       // Get saved authentication token
       final prefs = await SharedPreferences.getInstance();

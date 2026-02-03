@@ -13,8 +13,10 @@ class Expendedpage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ExpandedPageController controller = Get.put(ExpandedPageController());
-    final FavoriteController favController = Get.put(FavoriteController());
+    final controller = Get.put(ExpandedPageController());
+    final favController = Get.put(FavoriteController());
+
+    final TextEditingController searchController = TextEditingController();
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -22,24 +24,32 @@ class Expendedpage extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 60),
               BackSlashButton(onTap: () => Get.back()),
               const SizedBox(height: 20),
               SimpleCard(
-                controller: TextEditingController(),
+                controller: searchController,
                 hintText: 'Search Subject...',
                 prefixicon: true,
                 onChanged: (value) => controller.filterBySubject(value),
               ),
               const SizedBox(height: 20),
+
               Obx(() {
                 if (controller.isLoading.value) {
-                  return const SizedBox(height: 300, child: Center(child: CircularProgressIndicator()));
+                  return const SizedBox(
+                    height: 300,
+                    child: Center(child: CircularProgressIndicator()),
+                  );
                 }
 
                 if (controller.activeClasses.isEmpty) {
-                  return const SizedBox(height: 300, child: Center(child: Text("No active classes available")));
+                  return const SizedBox(
+                    height: 300,
+                    child: Center(child: Text("No active classes available")),
+                  );
                 }
 
                 return GridView.builder(
@@ -51,30 +61,65 @@ class Expendedpage extends StatelessWidget {
                     crossAxisSpacing: 12,
                     childAspectRatio: 0.72,
                   ),
-                  itemCount: controller.activeClasses.length,
-                  itemBuilder: (context, index) {
-                    final item = controller.activeClasses[index];
-                    final props = item.properties;
 
-                    final bool isAddedToFav = favController.favoriteClasses.any((fav) => fav.id == item.id);
 
-                    return Exploerclasses(
-                      selectindex: index,
-                      imagepath: props.tutorDetails.profilePicture ?? "",
-                      tutorielname: props.tutorDetails.fullName,
-                      subjectName: props.subject,
-                      level: props.level,
-                      amount: props.pricePerHour,
-                      isFavorite: isAddedToFav,
-                      onFavoriteTap: () {
-                        favController.toggleFavourite(item.id, index);
-                      },
-                      onTap: () {
-                        Get.toNamed(AppRoute.recommendedTeacherDetails, arguments: item);
-                      },
-                    );
-                  },
-                );
+
+
+
+                    itemCount: controller.activeClasses.length,
+                    itemBuilder: (context, index) {
+
+                      final item = controller.activeClasses[index];
+
+                      return Obx(() {
+                        final bool isFav = favController.isFavorite(item.id);
+
+                        return Exploerclasses(
+                          selectindex: index,
+                          tutorId: item.id,
+                          imagepath: item.properties.tutorDetails
+                              .profilePicture ?? "",
+                          tutorielname: item.properties.tutorDetails.fullName,
+                          subjectName: item.properties.subject,
+                          level: item.properties.level,
+                          amount: item.properties.pricePerHour,
+                          isFavorite: isFav,
+                          //
+                          onFavoriteTap: () {
+                            favController.toggleFavourite(item);
+                          },
+                          onTap: () =>
+                              Get.toNamed(AppRoute.recommendedTeacherDetails,
+                                  arguments: item),
+                        );
+                     // })
+
+
+
+
+                  // itemCount: controller.activeClasses.length,
+                  // itemBuilder: (context, index) {
+                  //   final item = controller.activeClasses[index];
+                  //   final props = item.properties;
+                  //
+                  //   return Obx(() {
+                  //     final bool isFav = favController.isFavorite(item.id);
+                  //   return Exploerclasses(
+                  //     selectindex: index,
+                  //     tutorId: item.id ?? 0,
+                  //     imagepath: props?.tutorDetails.profilePicture ?? "",
+                  //     tutorielname: props?.tutorDetails.fullName ?? "No Name",
+                  //     subjectName: props?.subject ?? "N/A",
+                  //     level: props?.level ?? "N/A",
+                  //     amount: props?.pricePerHour ?? "0",
+                  //     isFavorite: isFav,
+                  //     onFavoriteTap: () {
+                  //       print("Favorite Clicked for ID: ${item.id}");
+                  //       favController.toggleFavourite(item);
+                  //     },
+                  //     onTap: () => Get.toNamed(AppRoute.recommendedTeacherDetails, arguments: item),
+                  //   );
+                  });});
               }),
               const SizedBox(height: 40),
             ],

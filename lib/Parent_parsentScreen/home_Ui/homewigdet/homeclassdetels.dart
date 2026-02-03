@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../Services/Controller_view/FavoriteController.dart';
 import '../../../Services/Controller_view/teacher_details_controller.dart';
 import '../../../Services/Controller_view/chatlogincontoller.dart';
-
 import '../../../core/route/route.dart';
-
 import '../../widget/back_slash/back_slash.dart';
 import '../../widget/custom_button/custom_button.dart';
 
@@ -17,30 +16,23 @@ class Homeclassdetels extends StatefulWidget {
 }
 
 class _HomeclassdetelsState extends State<Homeclassdetels> {
-  // Inject TeacherDetailsController
   final TeacherDetailsController controller = Get.put(
     TeacherDetailsController(),
   );
-
-  // ✅ Inject Chat Logic Controller
-  final chatLogic = Get.put(ChatLogicController());
-
-  // Favorite icon state
-  bool isFavorite = false;
+  final FavoriteController favController = Get.find<FavoriteController>();
+  final ChatLogicController chatLogic = Get.put(ChatLogicController());
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-
-      // ======================= REACTIVE UI =======================
       body: Obx(() {
         if (controller.classData == null) {
           return const Center(child: CircularProgressIndicator());
         }
 
-        // ======================= DATA EXTRACTION =======================
-        final properties = controller.classData!.properties;
+        final classItem = controller.classData!;
+        final properties = classItem.properties;
         final tutor = properties.tutorDetails;
         final schedules = properties.schedules;
 
@@ -57,14 +49,20 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   BackSlashButton(onTap: () => Get.back()),
-                  IconButton(
-                    onPressed: () => setState(() => isFavorite = !isFavorite),
-                    icon: Icon(
-                      isFavorite ? Icons.favorite : Icons.favorite_border,
-                      color: isFavorite ? Colors.red : const Color(0xff2B2B2B),
-                      size: 28,
-                    ),
-                  ),
+
+                  Obx(() {
+                    bool isFav = favController.isFavorite(classItem.id);
+                    return IconButton(
+                      onPressed: () {
+                        favController.toggleFavourite(classItem);
+                      },
+                      icon: Icon(
+                        isFav ? Icons.favorite : Icons.favorite_border,
+                        color: isFav ? Colors.red : const Color(0xff2B2B2B),
+                        size: 28,
+                      ),
+                    );
+                  }),
                 ],
               ),
 
@@ -91,12 +89,10 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
 
               const SizedBox(height: 12),
 
-              // ======================= VIEW PROFILE BUTTON =======================
               Center(
                 child: OutlinedButton(
-                  onPressed: () {
-                    Get.toNamed(AppRoute.viewtotureprofile, arguments: tutor);
-                  },
+                  onPressed: () =>
+                      Get.toNamed(AppRoute.viewtotureprofile, arguments: tutor),
                   style: OutlinedButton.styleFrom(
                     side: BorderSide(color: Colors.grey.shade300),
                     shape: RoundedRectangleBorder(
@@ -105,17 +101,13 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
                   ),
                   child: const Text(
                     "View Tutor Profile",
-                    style: TextStyle(
-                      color: Color(0xff2563EB),
-                      fontSize: 14,
-                    ),
+                    style: TextStyle(color: Color(0xff2563EB), fontSize: 14),
                   ),
                 ),
               ),
 
               const SizedBox(height: 20),
 
-              // ======================= TUTOR NAME =======================
               Text(
                 tutor.fullName,
                 style: const TextStyle(
@@ -127,9 +119,8 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
 
               const SizedBox(height: 10),
 
-              // ======================= CLASS DESCRIPTION =======================
               Text(
-                ("CLASS DESCRIPTION: ${properties.description}"),
+                "CLASS DESCRIPTION: ${properties.description}",
                 style: const TextStyle(
                   fontSize: 14,
                   color: Colors.black,
@@ -139,21 +130,17 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
 
               const SizedBox(height: 15),
 
-              // ======================= CLASS INFORMATION =======================
               _buildSimpleInfoText("Subject: ${properties.subject}"),
               _buildSimpleInfoText("Level: Class ${properties.level}"),
               _buildSimpleInfoText("Address: ${properties.address}"),
 
               const SizedBox(height: 20),
 
-              // ======================= CLASS SCHEDULE =======================
+              // ======================= SCHEDULES =======================
               if (schedules.isNotEmpty) ...[
                 const Text(
                   "Class Days:",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 10),
                 Wrap(
@@ -166,14 +153,14 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
                         vertical: 8,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xff2563EB).withValues(alpha: 0.08),
+                        color: const Color(0xff2563EB).withOpacity(0.08),
                         borderRadius: BorderRadius.circular(30),
                         border: Border.all(
-                          color: const Color(0xff2563EB).withValues(alpha: 0.5),
+                          color: const Color(0xff2563EB).withOpacity(0.5),
                         ),
                       ),
                       child: Text(
-                        schedule.dayOfWeek.toString().capitalizeFirst ?? "N/A",
+                        schedule.dayOfWeek.capitalizeFirst ?? "N/A",
                         style: const TextStyle(
                           color: Color(0xff2563EB),
                           fontSize: 14,
@@ -186,7 +173,6 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
                 const SizedBox(height: 20),
               ],
 
-              // ======================= PRICE =======================
               Text(
                 "\$${properties.pricePerHour}/monthly",
                 style: const TextStyle(
@@ -198,15 +184,12 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
 
               const SizedBox(height: 40),
 
-              // ======================= REQUEST BOOKING BUTTON =======================
               CustomSuperButton(
                 text: 'Request Booking',
-                onTap: () {
-                  Get.toNamed(
-                    AppRoute.requestboking,
-                    arguments: controller.classData,
-                  );
-                },
+                onTap: () => Get.toNamed(
+                  AppRoute.requestboking,
+                  arguments: controller.classData,
+                ),
                 bgGradient: const LinearGradient(
                   colors: [Color(0xff2563EB), Color(0xff2563EB)],
                 ),
@@ -214,22 +197,20 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
 
               const SizedBox(height: 15),
 
-              // ======================= CHAT BUTTON (UPDATED) =======================
+              // CHAT BUTTON
               Obx(() {
                 bool isLoading = chatLogic.isChatLoading.value;
-
                 return CustomSuperButton(
                   text: isLoading ? "Opening..." : 'Chat with tutor',
-
                   onTap: isLoading
                       ? () {}
                       : () {
-                    chatLogic.initiateChat(
-                      receiverId: tutor.id,
-                      name: tutor.fullName,
-                      profilePicture: tutor.profilePicture ?? "",
-                    );
-                  },
+                          chatLogic.initiateChat(
+                            receiverId: tutor.id,
+                            name: tutor.fullName,
+                            profilePicture: tutor.profilePicture ?? "",
+                          );
+                        },
                   borderColor: const Color(0xff2563EB),
                   textColor: const Color(0xff2563EB),
                 );
@@ -243,7 +224,6 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
     );
   }
 
-  // ======================= HELPER WIDGET =======================
   Widget _buildSimpleInfoText(String text) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),

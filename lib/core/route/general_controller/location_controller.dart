@@ -104,7 +104,6 @@ class UserLocationController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // Calls location method as soon as the controller loads
     getUserLocation();
   }
 

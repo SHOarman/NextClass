@@ -4,13 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:device_preview/device_preview.dart';
+import 'package:get_storage/get_storage.dart';
 
 import 'core/route/defiency_injection/defiency_injection.dart';
 import 'core/route/route.dart';
 
-void main() {
+void main()async {
   WidgetsFlutterBinding.ensureInitialized();
   Get.put(UserLocationController());
+  await GetStorage.init();
   DependencyInjection.bindings();
   runApp(DevicePreview(enabled: true, builder: (context) => Myapp()));
 }

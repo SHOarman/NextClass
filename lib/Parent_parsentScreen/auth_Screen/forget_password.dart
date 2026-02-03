@@ -3,7 +3,7 @@ import 'package:first_project/Parent_parsentScreen/widget/custom_textfield/custo
 import 'package:first_project/Parent_parsentScreen/widget/custom_button/custom_button.dart';
 import 'package:flutter/material.dart';
 
-import 'package:get/get.dart'; // Get.put এবং Obx এর জন্য
+import 'package:get/get.dart';
 
 import '../../unity/app_colors/app_gradient.dart';
 import '../../unity/string_static/strig_static/static_string.dart';
@@ -24,7 +24,7 @@ class ForgetPassword extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: 150), // হাইট কিছুটা অ্যাডজাস্ট করা হয়েছে
+                SizedBox(height: 150),
                 Center(
                   child: Text(
                     Staticstring.forgotpassword,

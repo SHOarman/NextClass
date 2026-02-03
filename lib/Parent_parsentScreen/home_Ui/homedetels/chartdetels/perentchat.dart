@@ -82,7 +82,7 @@ class Perentchat extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF9FAFB), // Light grey background like image
+                    color: const Color(0xFFF9FAFB),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: Colors.grey.shade200),
                   ),
@@ -110,7 +110,6 @@ class Perentchat extends StatelessWidget {
                                 : null,
                           ),
 
-                          // Online Status Dot
                           if (chat.otherUser.status == "active")
                             Positioned(
                               right: 0,
@@ -142,7 +141,7 @@ class Perentchat extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
                                 fontSize: 16,
-                                fontWeight: FontWeight.bold, // Bold Name
+                                fontWeight: FontWeight.bold,
                                 color: Colors.black87,
                               ),
                             ),
@@ -155,7 +154,7 @@ class Perentchat extends StatelessWidget {
                                 fontSize: 13,
                                 color: isUnread
                                     ? Colors.black87
-                                    : Colors.grey.shade500, // Lighter grey for message
+                                    : Colors.grey.shade500,
                                 fontWeight: isUnread
                                     ? FontWeight.w600
                                     : FontWeight.normal,
@@ -174,7 +173,7 @@ class Perentchat extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 11,
                               color: isUnread
-                                  ? const Color(0xFF22C55E) // Greenish if unread
+                                  ? const Color(0xFF22C55E)
                                   : Colors.grey,
                               fontWeight: isUnread ? FontWeight.bold : FontWeight.normal,
                             ),
@@ -185,7 +184,7 @@ class Perentchat extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 6, vertical: 2),
                               decoration: const BoxDecoration(
-                                color: Color(0xFF2563EB), // Blue Badge
+                                color: Color(0xFF2563EB),
                                 shape: BoxShape.circle,
                               ),
                               child: Text(
