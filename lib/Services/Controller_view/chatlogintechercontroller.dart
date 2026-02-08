@@ -1,4 +1,3 @@
-
 import 'package:flutter/cupertino.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
@@ -6,7 +5,7 @@ import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 
 import '../../core/route/route.dart';
-import '../api_Services/api_Services.dart';
+import '../api_Services/api_services.dart';
 
 class ChatLogicControllertecher extends GetxController {
   var isChatLoading = false.obs;
@@ -16,9 +15,8 @@ class ChatLogicControllertecher extends GetxController {
   Future<void> initiateChat({
     required int receiverId,
     required String name,
-    required String profilePicture
+    required String profilePicture,
   }) async {
-
     try {
       isChatLoading.value = true;
       loadingUserId.value = receiverId;

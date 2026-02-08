@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-import '../../../../Services/Controller_view/FavoriteController.dart';
+import '../../../../Services/Controller_view/favorite_controller.dart';
 import '../../../../core/route/route.dart';
 import '../../home_Ui/homewigdet/recommended Classes/recommended_classes.dart';
 import '../../widget/back_slash/back_slash.dart';
@@ -13,9 +12,7 @@ class Favoritetutor extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final FavoriteController controller = Get.isRegistered<FavoriteController>()
-
         ? Get.find<FavoriteController>()
-
         : Get.put(FavoriteController());
 
     return Scaffold(
@@ -25,15 +22,15 @@ class Favoritetutor extends StatelessWidget {
           children: [
             //=================== Header Section ===================
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
               child: Row(
                 children: [
                   BackSlashButton(onTap: () => Get.back()),
-                  SizedBox(width: 20.w),
+                  SizedBox(width: 20),
                   Text(
                     "My Favorites",
                     style: TextStyle(
-                      fontSize: 22.sp,
+                      fontSize: 22,
                       fontWeight: FontWeight.bold,
                       color: Colors.black,
                     ),
@@ -70,12 +67,12 @@ class Favoritetutor extends StatelessWidget {
   //=================== Favorite Grid View ===================
   Widget _buildFavoriteGrid(FavoriteController controller) {
     return GridView.builder(
-      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       physics: const BouncingScrollPhysics(),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        mainAxisSpacing: 12.h,
-        crossAxisSpacing: 12.w,
+        mainAxisSpacing: 12,
+        crossAxisSpacing: 12,
         childAspectRatio: 0.72,
       ),
       itemCount: controller.favoriteClasses.length,
@@ -91,7 +88,7 @@ class Favoritetutor extends StatelessWidget {
           subjectName: props.subject,
           level: props.level,
           amount: props.pricePerHour,
-          isFavorite: true, // যেহেতু এটি ফেভারিট পেজ, তাই সব হার্ট লাল থাকবে
+          isFavorite: true,
           onFavoriteTap: () {
             controller.toggleFavourite(item);
           },
@@ -109,27 +106,20 @@ class Favoritetutor extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.favorite_border,
-            size: 80.sp,
-            color: Colors.grey[300],
-          ),
-          SizedBox(height: 16.h),
+          Icon(Icons.favorite_border, size: 80, color: Colors.grey[300]),
+          SizedBox(height: 16),
           Text(
             "No favorites yet!",
             style: TextStyle(
-              fontSize: 18.sp,
+              fontSize: 18,
               color: Colors.grey,
               fontWeight: FontWeight.bold,
             ),
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: 8),
           Text(
             "Add some teachers to your favorite list.",
-            style: TextStyle(
-              fontSize: 14.sp,
-              color: Colors.grey,
-            ),
+            style: TextStyle(fontSize: 14, color: Colors.grey),
           ),
         ],
       ),

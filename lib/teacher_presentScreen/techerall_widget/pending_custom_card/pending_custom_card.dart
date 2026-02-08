@@ -8,7 +8,6 @@ class Pendingcustomcard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     final HomeController controller = Get.isRegistered<HomeController>()
         ? Get.find<HomeController>()
         : Get.put(HomeController());
@@ -18,14 +17,14 @@ class Pendingcustomcard extends StatelessWidget {
       width: MediaQuery.of(context).size.width,
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: const Color(0xffB67EFF).withOpacity(0.1),
+        color: const Color(0xffB67EFF).withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(15),
         border: Border.all(
-          color: const Color(0xffB67EFF).withOpacity(0.2),
+          color: const Color(0xffB67EFF).withValues(alpha: 0.2),
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: Colors.black.withValues(alpha: 0.02),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -50,25 +49,23 @@ class Pendingcustomcard extends StatelessWidget {
           Positioned(
             bottom: 15,
             left: 20,
-            child: Obx(
-                  () {
-                if (controller.isLoading.value) {
-                  return const SizedBox(
-                    height: 20,
-                    width: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  );
-                }
-                return Text(
-                  '${controller.pendingRequestCount.value}',
-                  style: const TextStyle(
-                    color: Color(0xff2B2B2B),
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                  ),
+            child: Obx(() {
+              if (controller.isLoading.value) {
+                return const SizedBox(
+                  height: 20,
+                  width: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
                 );
-              },
-            ),
+              }
+              return Text(
+                '${controller.pendingRequestCount.value}',
+                style: const TextStyle(
+                  color: Color(0xff2B2B2B),
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                ),
+              );
+            }),
           ),
 
           Positioned(
@@ -88,7 +85,7 @@ class Pendingcustomcard extends StatelessWidget {
                   child: SvgPicture.asset(
                     'assets/icon/pending.svg',
                     placeholderBuilder: (context) =>
-                    const CircularProgressIndicator(strokeWidth: 2),
+                        const CircularProgressIndicator(strokeWidth: 2),
                   ),
                 ),
               ),

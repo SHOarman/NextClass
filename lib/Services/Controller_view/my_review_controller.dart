@@ -10,20 +10,18 @@ class MyReviewController extends GetxController {
   // Loading state for API calls
   var isLoading = false.obs;
 
-  // List to store user reviews
   var reviews = <ReviewResult>[].obs;
 
   @override
   void onInit() {
     super.onInit();
-    fetchMyReviews(); // Fetch reviews when controller is initialized
+    fetchMyReviews();
   }
 
   Future<void> fetchMyReviews() async {
     try {
       isLoading(true);
 
-      // Get saved token from SharedPreferences
       final SharedPreferences prefs = await SharedPreferences.getInstance();
       String? token = prefs.getString('token');
 
@@ -41,7 +39,6 @@ class MyReviewController extends GetxController {
         var jsonData = jsonDecode(response.body);
         ReviewModel reviewModel = ReviewModel.fromJson(jsonData);
 
-        // Update observable review list
         reviews.assignAll(reviewModel.results ?? []);
       } else {
         debugPrint(

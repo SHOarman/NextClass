@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-import '../../../Services/Controller_view/FavoriteController.dart';
+import '../../../Services/Controller_view/favorite_controller.dart';
 import '../../../Services/Controller_view/expanded_card_controller.dart';
 import '../../../core/route/route.dart';
 import '../../widget/back_slash/back_slash.dart';
@@ -80,7 +80,7 @@ class Seedetels extends StatelessWidget {
                           amount: props.pricePerHour,
                           isFavorite: isFav,
                           onFavoriteTap: () {
-                            print("Favorite Clicked for ID: ${item.id}");
+                            debugPrint("Favorite Clicked for ID: ${item.id}");
                             favController.toggleFavourite(item);
                           },
                           onTap: () {

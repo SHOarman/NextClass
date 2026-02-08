@@ -14,7 +14,7 @@ class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
 
   final AuthController authController = Get.put(AuthController());
-  final GenaralControler controller = Get.put(GenaralControler());
+  final GeneralAppController controller = Get.put(GeneralAppController());
 
   @override
   Widget build(BuildContext context) {
@@ -88,7 +88,7 @@ class LoginScreen extends StatelessWidget {
 
               /// ================= Remember Me & Forgot Password =================
               Obx(
-                    () => Row(
+                () => Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Row(
@@ -135,31 +135,30 @@ class LoginScreen extends StatelessWidget {
               Obx(() {
                 return authController.isLoading.value
                     ? const Center(
-                  child: CircularProgressIndicator(
-                    color: Color(0xff2563EB), // Matches your app theme
-                  ),
-                )
+                        child: CircularProgressIndicator(
+                          color: Color(0xff2563EB), // Matches your app theme
+                        ),
+                      )
                     : CustomSuperButton(
-                  text: Staticstring.login,
-                  fontSize: 20,
-                  bgGradient: Appgradient.primaryGradient,
-                  onTap: () {
-                    if (authController.emailController.text.isEmpty ||
-                        authController.passwordController.text.isEmpty) {
-                      Get.snackbar(
-                        "Error",
-                        "Email and password required",
-                        snackPosition: SnackPosition.BOTTOM,
-                        backgroundColor: Colors.redAccent,
-                        colorText: Colors.white,
+                        text: Staticstring.login,
+                        fontSize: 20,
+                        bgGradient: Appgradient.primaryGradient,
+                        onTap: () {
+                          if (authController.emailController.text.isEmpty ||
+                              authController.passwordController.text.isEmpty) {
+                            Get.snackbar(
+                              "Error",
+                              "Email and password required",
+                              snackPosition: SnackPosition.BOTTOM,
+                              backgroundColor: Colors.redAccent,
+                              colorText: Colors.white,
+                            );
+                            return;
+                          }
+
+                          authController.loginAccount();
+                        },
                       );
-                      return;
-                    }
-
-
-                    authController.loginAccount();
-                  },
-                );
               }),
 
               SizedBox(height: 60.h),

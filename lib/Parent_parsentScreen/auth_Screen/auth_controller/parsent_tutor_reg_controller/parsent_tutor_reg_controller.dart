@@ -40,7 +40,6 @@ class ParsenttutorRegController extends GetxController {
 
   //============================= Parent Registration Function ================================
 
-
   //============================= Parent Registration Function ================================
 
   Future<void> parentRegistration() async {
@@ -48,7 +47,11 @@ class ParsenttutorRegController extends GetxController {
     String? token = prefs.getString('token');
 
     if (token == null) {
-      Get.snackbar("Error", "User not logged in!", backgroundColor: Colors.redAccent);
+      Get.snackbar(
+        "Error",
+        "User not logged in!",
+        backgroundColor: Colors.redAccent,
+      );
       return;
     }
 
@@ -73,7 +76,6 @@ class ParsenttutorRegController extends GetxController {
       );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-
         await prefs.setString('preferred_subjects', selectedSubject);
 
         childEducationLevelController.clear();
@@ -99,10 +101,13 @@ class ParsenttutorRegController extends GetxController {
             Get.dialog(AllowLocationDialog(), barrierDismissible: false);
           }
         });
-      } else {
-      }
+      } else {}
     } catch (error) {
-      Get.snackbar("Error", "Check Internet Connection", backgroundColor: Colors.redAccent);
+      Get.snackbar(
+        "Error",
+        "Check Internet Connection",
+        backgroundColor: Colors.redAccent,
+      );
     }
   }
 
@@ -218,7 +223,6 @@ class ParsenttutorRegController extends GetxController {
     File file = docController.selectedFile.value!;
 
     try {
-
       var request = http.MultipartRequest(
         'POST',
         Uri.parse(ApiServices.uploadocument),
@@ -238,9 +242,9 @@ class ParsenttutorRegController extends GetxController {
           "Document Uploaded Successfully!",
           backgroundColor: Colors.green,
         );
-      } else {
-      }
+      } else {}
     } catch (e) {
+      debugPrint("Error uploading document: $e");
     }
   }
 
@@ -275,14 +279,11 @@ class ParsenttutorRegController extends GetxController {
         body["bio"] = bioController.text;
       }
 
-
       var response = await http.patch(
         Uri.parse(ApiServices.updateAcound),
         headers: headers,
         body: jsonEncode(body),
       );
-
-
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         Get.back();

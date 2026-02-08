@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../Services/Controller_view/FavoriteController.dart';
+import '../../../../Services/Controller_view/favorite_controller.dart';
 import '../../../../Services/Controller_view/expanded_card_controller.dart';
 import '../../../../core/route/route.dart';
 import '../../../widget/back_slash/back_slash.dart';
@@ -62,64 +62,59 @@ class Expendedpage extends StatelessWidget {
                     childAspectRatio: 0.72,
                   ),
 
+                  itemCount: controller.activeClasses.length,
+                  itemBuilder: (context, index) {
+                    final item = controller.activeClasses[index];
 
+                    return Obx(() {
+                      final bool isFav = favController.isFavorite(item.id);
 
+                      return Exploerclasses(
+                        selectindex: index,
+                        tutorId: item.id,
+                        imagepath:
+                            item.properties.tutorDetails.profilePicture ?? "",
+                        tutorielname: item.properties.tutorDetails.fullName,
+                        subjectName: item.properties.subject,
+                        level: item.properties.level,
+                        amount: item.properties.pricePerHour,
+                        isFavorite: isFav,
+                        //
+                        onFavoriteTap: () {
+                          favController.toggleFavourite(item);
+                        },
+                        onTap: () => Get.toNamed(
+                          AppRoute.recommendedTeacherDetails,
+                          arguments: item,
+                        ),
+                      );
+                      // })
 
-
-                    itemCount: controller.activeClasses.length,
-                    itemBuilder: (context, index) {
-
-                      final item = controller.activeClasses[index];
-
-                      return Obx(() {
-                        final bool isFav = favController.isFavorite(item.id);
-
-                        return Exploerclasses(
-                          selectindex: index,
-                          tutorId: item.id,
-                          imagepath: item.properties.tutorDetails
-                              .profilePicture ?? "",
-                          tutorielname: item.properties.tutorDetails.fullName,
-                          subjectName: item.properties.subject,
-                          level: item.properties.level,
-                          amount: item.properties.pricePerHour,
-                          isFavorite: isFav,
-                          //
-                          onFavoriteTap: () {
-                            favController.toggleFavourite(item);
-                          },
-                          onTap: () =>
-                              Get.toNamed(AppRoute.recommendedTeacherDetails,
-                                  arguments: item),
-                        );
-                     // })
-
-
-
-
-                  // itemCount: controller.activeClasses.length,
-                  // itemBuilder: (context, index) {
-                  //   final item = controller.activeClasses[index];
-                  //   final props = item.properties;
-                  //
-                  //   return Obx(() {
-                  //     final bool isFav = favController.isFavorite(item.id);
-                  //   return Exploerclasses(
-                  //     selectindex: index,
-                  //     tutorId: item.id ?? 0,
-                  //     imagepath: props?.tutorDetails.profilePicture ?? "",
-                  //     tutorielname: props?.tutorDetails.fullName ?? "No Name",
-                  //     subjectName: props?.subject ?? "N/A",
-                  //     level: props?.level ?? "N/A",
-                  //     amount: props?.pricePerHour ?? "0",
-                  //     isFavorite: isFav,
-                  //     onFavoriteTap: () {
-                  //       print("Favorite Clicked for ID: ${item.id}");
-                  //       favController.toggleFavourite(item);
-                  //     },
-                  //     onTap: () => Get.toNamed(AppRoute.recommendedTeacherDetails, arguments: item),
-                  //   );
-                  });});
+                      // itemCount: controller.activeClasses.length,
+                      // itemBuilder: (context, index) {
+                      //   final item = controller.activeClasses[index];
+                      //   final props = item.properties;
+                      //
+                      //   return Obx(() {
+                      //     final bool isFav = favController.isFavorite(item.id);
+                      //   return Exploerclasses(
+                      //     selectindex: index,
+                      //     tutorId: item.id ?? 0,
+                      //     imagepath: props?.tutorDetails.profilePicture ?? "",
+                      //     tutorielname: props?.tutorDetails.fullName ?? "No Name",
+                      //     subjectName: props?.subject ?? "N/A",
+                      //     level: props?.level ?? "N/A",
+                      //     amount: props?.pricePerHour ?? "0",
+                      //     isFavorite: isFav,
+                      //     onFavoriteTap: () {
+                      //       print("Favorite Clicked for ID: ${item.id}");
+                      //       favController.toggleFavourite(item);
+                      //     },
+                      //     onTap: () => Get.toNamed(AppRoute.recommendedTeacherDetails, arguments: item),
+                      //   );
+                    });
+                  },
+                );
               }),
               const SizedBox(height: 40),
             ],

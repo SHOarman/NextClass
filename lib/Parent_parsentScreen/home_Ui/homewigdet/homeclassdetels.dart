@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../Services/Controller_view/FavoriteController.dart';
+import '../../../Services/Controller_view/favorite_controller.dart';
 import '../../../Services/Controller_view/teacher_details_controller.dart';
 import '../../../Services/Controller_view/chatlogincontoller.dart';
 import '../../../core/route/route.dart';
@@ -70,18 +70,21 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
 
               // ======================= TUTOR IMAGE =======================
               Center(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Image.network(
-                    tutor.profilePicture ?? "",
-                    width: 200,
-                    height: 200,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => Image.asset(
-                      'assets/backround/placeholder.png',
+                child: Hero(
+                  tag: controller.heroTag.value,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.network(
+                      tutor.profilePicture ?? "",
                       width: 200,
                       height: 200,
                       fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Image.asset(
+                        'assets/backround/placeholder.png',
+                        width: 200,
+                        height: 200,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),
@@ -153,10 +156,10 @@ class _HomeclassdetelsState extends State<Homeclassdetels> {
                         vertical: 8,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xff2563EB).withOpacity(0.08),
+                        color: const Color(0xff2563EB).withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(30),
                         border: Border.all(
-                          color: const Color(0xff2563EB).withOpacity(0.5),
+                          color: const Color(0xff2563EB).withValues(alpha: 0.5),
                         ),
                       ),
                       child: Text(

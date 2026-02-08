@@ -78,202 +78,202 @@ class Staticstring {
   static const String rejected = "rejected";
   static const String cancelbooking = "Cancel booking";
 
-  static List<Map<String, dynamic>> bookingList = [
-    {
-      'imagepath': 'assets/backround/Rectangle 5047.png',
-      'tutorielname': 'Tutor name',
-      'subjectName': " Subject name",
-      'classname': "Class",
-      'amount': ' \$56/monthly',
-    },
-
-    {
-      'imagepath': 'assets/backround/class5.png',
-      'tutorielname': 'ahmed arman',
-      'subjectName': " bangla",
-      'classname': "Doploma",
-      'amount': ' \$56/monthly',
-    },
-
-    {
-      'imagepath': 'assets/backround/class4.png',
-      'tutorielname': 'Shohidul ',
-      'subjectName': " Math",
-      'classname': "Dipoloma",
-      'amount': ' \$56/monthly',
-    },
-
-    {
-      'imagepath': 'assets/backround/class3.png',
-      'tutorielname': 'arifbillah',
-      'subjectName': " Subject name",
-      'classname': "Class",
-      'amount': ' \$56/monthly',
-    },
-
-    {
-      'imagepath': 'assets/backround/Rectangle 5047.png',
-      'tutorielname': 'Tutor name',
-      'subjectName': " Subject name",
-      'classname': "Class",
-      'amount': ' \$56/monthly',
-    },
-
-    {
-      'imagepath': 'assets/backround/Rectangle 5047.png',
-      'tutorielname': 'Tutor name',
-      'subjectName': " Subject name",
-      'classname': "Class",
-      'amount': ' \$56/monthly',
-    },
-  ];
-
-  //=================exploer detels=========================================================
-
-  static List<Map<String, dynamic>> explperdetels = [
-    {
-      'imagepath': 'assets/backround/explor6.png',
-      'tutorielname': 'Tutor name',
-      'subjectName': " Subject name",
-      'classname': "Class",
-      'amount': ' \$56/monthly',
-    },
-
-    {
-      'imagepath': 'assets/backround/explor5.png',
-      'tutorielname': 'ahmed arman',
-      'subjectName': " bangla",
-      'classname': "Doploma",
-      'amount': ' \$56/monthly',
-    },
-
-    {
-      'imagepath': 'assets/backround/explor4.png',
-      'tutorielname': 'Shohidul ',
-      'subjectName': " Math",
-      'classname': "Dipoloma",
-      'amount': ' \$56/monthly',
-    },
-
-    {
-      'imagepath': 'assets/backround/explor3.png',
-      'tutorielname': 'arifbillah',
-      'subjectName': " Subject name",
-      'classname': "Class",
-      'amount': ' \$56/monthly',
-    },
-
-    {
-      'imagepath': 'assets/backround/explor2.png',
-      'tutorielname': 'Tutor name',
-      'subjectName': " Subject name",
-      'classname': "Class",
-      'amount': ' \$56/monthly',
-    },
-
-    {
-      'imagepath': 'assets/backround/explor1.png',
-      'tutorielname': 'Tutor name',
-      'subjectName': " Subject name",
-      'classname': "Class",
-      'amount': ' \$56/monthly',
-    },
-  ];
-
-  static List<Map<String, dynamic>> loveReacted = [
-    {
-      'imagepath': 'assets/backround/explor6.png',
-      'tutorielname': 'Tutor name',
-      'subjectName': " Subject name",
-      'classname': "Class",
-      'amount': ' \$56/monthly',
-    },
-
-    {
-      'imagepath': 'assets/backround/explor5.png',
-      'tutorielname': 'ahmed arman',
-      'subjectName': " bangla",
-      'classname': "Doploma",
-      'amount': ' \$56/monthly',
-    },
-
-    {
-      'imagepath': 'assets/backround/explor4.png',
-      'tutorielname': 'Shohidul ',
-      'subjectName': " Math",
-      'classname': "Dipoloma",
-      'amount': ' \$56/monthly',
-    },
-
-    {
-      'imagepath': 'assets/backround/explor3.png',
-      'tutorielname': 'arifbillah',
-      'subjectName': " Subject name",
-      'classname': "Class",
-      'amount': ' \$56/monthly',
-    },
-
-    {
-      'imagepath': 'assets/backround/explor2.png',
-      'tutorielname': 'Tutor name',
-      'subjectName': " Subject name",
-      'classname': "Class",
-      'amount': ' \$56/monthly',
-    },
-
-    {
-      'imagepath': 'assets/backround/explor1.png',
-      'tutorielname': 'Tutor name',
-      'subjectName': " Subject name",
-      'classname': "Class",
-      'amount': ' \$56/monthly',
-    },
-  ];
-}
-
-class Staticstringnew {
-  static List<Map<String, dynamic>> mathematic = [
-    {
-      'imagepath': 'assets/backround/explor6.png',
-      'tutorielname': 'Tutor name',
-      'subjectName': "Mathematics",
-      'classname': "Class",
-      'amount': ' \$56/monthly',
-    },
-    {
-      'imagepath': 'assets/backround/explor5.png',
-      'tutorielname': 'ahmed arman',
-      'subjectName': "Mathematics",
-      'classname': "Diploma",
-      'amount': ' \$56/monthly',
-    },
-    {
-      'imagepath': 'assets/backround/explor4.png',
-      'tutorielname': 'Shohidul',
-      'subjectName': "Mathematics",
-      'classname': "Diploma",
-      'amount': ' \$56/monthly',
-    },
-    {
-      'imagepath': 'assets/backround/explor3.png',
-      'tutorielname': 'arifbillah',
-      'subjectName': "Mathematics",
-      'classname': "Class",
-      'amount': ' \$56/monthly',
-    },
-    {
-      'imagepath': 'assets/backround/explor2.png',
-      'tutorielname': 'Tutor name',
-      'subjectName': "Mathematics",
-      'classname': "Class",
-      'amount': ' \$56/monthly',
-    },
-    {
-      'imagepath': 'assets/backround/explor1.png',
-      'tutorielname': 'Tutor name',
-      'subjectName': "Mathematics",
-      'classname': "Class",
-      'amount': ' \$56/monthly',
-    },
-  ];
-}
+//   static List<Map<String, dynamic>> bookingList = [
+//     {
+//       'imagepath': 'assets/backround/Rectangle 5047.png',
+//       'tutorielname': 'Tutor name',
+//       'subjectName': " Subject name",
+//       'classname': "Class",
+//       'amount': ' \$56/monthly',
+//     },
+//
+//     {
+//       'imagepath': 'assets/backround/class5.png',
+//       'tutorielname': 'ahmed arman',
+//       'subjectName': " bangla",
+//       'classname': "Doploma",
+//       'amount': ' \$56/monthly',
+//     },
+//
+//     {
+//       'imagepath': 'assets/backround/class4.png',
+//       'tutorielname': 'Shohidul ',
+//       'subjectName': " Math",
+//       'classname': "Dipoloma",
+//       'amount': ' \$56/monthly',
+//     },
+//
+//     {
+//       'imagepath': 'assets/backround/class3.png',
+//       'tutorielname': 'arifbillah',
+//       'subjectName': " Subject name",
+//       'classname': "Class",
+//       'amount': ' \$56/monthly',
+//     },
+//
+//     {
+//       'imagepath': 'assets/backround/Rectangle 5047.png',
+//       'tutorielname': 'Tutor name',
+//       'subjectName': " Subject name",
+//       'classname': "Class",
+//       'amount': ' \$56/monthly',
+//     },
+//
+//     {
+//       'imagepath': 'assets/backround/Rectangle 5047.png',
+//       'tutorielname': 'Tutor name',
+//       'subjectName': " Subject name",
+//       'classname': "Class",
+//       'amount': ' \$56/monthly',
+//     },
+//   ];
+//
+//   //=================exploer detels=========================================================
+//
+//   static List<Map<String, dynamic>> explperdetels = [
+//     {
+//       'imagepath': 'assets/backround/explor6.png',
+//       'tutorielname': 'Tutor name',
+//       'subjectName': " Subject name",
+//       'classname': "Class",
+//       'amount': ' \$56/monthly',
+//     },
+//
+//     {
+//       'imagepath': 'assets/backround/explor5.png',
+//       'tutorielname': 'ahmed arman',
+//       'subjectName': " bangla",
+//       'classname': "Doploma",
+//       'amount': ' \$56/monthly',
+//     },
+//
+//     {
+//       'imagepath': 'assets/backround/explor4.png',
+//       'tutorielname': 'Shohidul ',
+//       'subjectName': " Math",
+//       'classname': "Dipoloma",
+//       'amount': ' \$56/monthly',
+//     },
+//
+//     {
+//       'imagepath': 'assets/backround/explor3.png',
+//       'tutorielname': 'arifbillah',
+//       'subjectName': " Subject name",
+//       'classname': "Class",
+//       'amount': ' \$56/monthly',
+//     },
+//
+//     {
+//       'imagepath': 'assets/backround/explor2.png',
+//       'tutorielname': 'Tutor name',
+//       'subjectName': " Subject name",
+//       'classname': "Class",
+//       'amount': ' \$56/monthly',
+//     },
+//
+//     {
+//       'imagepath': 'assets/backround/explor1.png',
+//       'tutorielname': 'Tutor name',
+//       'subjectName': " Subject name",
+//       'classname': "Class",
+//       'amount': ' \$56/monthly',
+//     },
+//   ];
+//
+//   static List<Map<String, dynamic>> loveReacted = [
+//     {
+//       'imagepath': 'assets/backround/explor6.png',
+//       'tutorielname': 'Tutor name',
+//       'subjectName': " Subject name",
+//       'classname': "Class",
+//       'amount': ' \$56/monthly',
+//     },
+//
+//     {
+//       'imagepath': 'assets/backround/explor5.png',
+//       'tutorielname': 'ahmed arman',
+//       'subjectName': " bangla",
+//       'classname': "Doploma",
+//       'amount': ' \$56/monthly',
+//     },
+//
+//     {
+//       'imagepath': 'assets/backround/explor4.png',
+//       'tutorielname': 'Shohidul ',
+//       'subjectName': " Math",
+//       'classname': "Dipoloma",
+//       'amount': ' \$56/monthly',
+//     },
+//
+//     {
+//       'imagepath': 'assets/backround/explor3.png',
+//       'tutorielname': 'arifbillah',
+//       'subjectName': " Subject name",
+//       'classname': "Class",
+//       'amount': ' \$56/monthly',
+//     },
+//
+//     {
+//       'imagepath': 'assets/backround/explor2.png',
+//       'tutorielname': 'Tutor name',
+//       'subjectName': " Subject name",
+//       'classname': "Class",
+//       'amount': ' \$56/monthly',
+//     },
+//
+//     {
+//       'imagepath': 'assets/backround/explor1.png',
+//       'tutorielname': 'Tutor name',
+//       'subjectName': " Subject name",
+//       'classname': "Class",
+//       'amount': ' \$56/monthly',
+//     },
+//   ];
+// }
+//
+// class Staticstringnew {
+//   static List<Map<String, dynamic>> mathematic = [
+//     {
+//       'imagepath': 'assets/backround/explor6.png',
+//       'tutorielname': 'Tutor name',
+//       'subjectName': "Mathematics",
+//       'classname': "Class",
+//       'amount': ' \$56/monthly',
+//     },
+//     {
+//       'imagepath': 'assets/backround/explor5.png',
+//       'tutorielname': 'ahmed arman',
+//       'subjectName': "Mathematics",
+//       'classname': "Diploma",
+//       'amount': ' \$56/monthly',
+//     },
+//     {
+//       'imagepath': 'assets/backround/explor4.png',
+//       'tutorielname': 'Shohidul',
+//       'subjectName': "Mathematics",
+//       'classname': "Diploma",
+//       'amount': ' \$56/monthly',
+//     },
+//     {
+//       'imagepath': 'assets/backround/explor3.png',
+//       'tutorielname': 'arifbillah',
+//       'subjectName': "Mathematics",
+//       'classname': "Class",
+//       'amount': ' \$56/monthly',
+//     },
+//     {
+//       'imagepath': 'assets/backround/explor2.png',
+//       'tutorielname': 'Tutor name',
+//       'subjectName': "Mathematics",
+//       'classname': "Class",
+//       'amount': ' \$56/monthly',
+//     },
+//     {
+//       'imagepath': 'assets/backround/explor1.png',
+//       'tutorielname': 'Tutor name',
+//       'subjectName': "Mathematics",
+//       'classname': "Class",
+//       'amount': ' \$56/monthly',
+//     },
+//   ];
+ }

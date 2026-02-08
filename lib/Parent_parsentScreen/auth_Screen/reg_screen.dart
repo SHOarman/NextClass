@@ -14,7 +14,7 @@ class RegScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AuthController authController = Get.put(AuthController());
-    final GenaralControler genController = Get.put(GenaralControler());
+    final GeneralAppController genController = Get.put(GeneralAppController());
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -54,10 +54,7 @@ class RegScreen extends StatelessWidget {
               // Name Field
               Text(
                 Staticstring.fullname,
-                style: TextStyle(
-                  color: const Color(0xff2B2B2B),
-                  fontSize: 16,
-                ),
+                style: TextStyle(color: const Color(0xff2B2B2B), fontSize: 16),
               ),
               SizedBox(height: 12),
               CustomTextField(
@@ -71,10 +68,7 @@ class RegScreen extends StatelessWidget {
               // Email Field
               Text(
                 Staticstring.email,
-                style: TextStyle(
-                  color: const Color(0xff2B2B2B),
-                  fontSize: 16,
-                ),
+                style: TextStyle(color: const Color(0xff2B2B2B), fontSize: 16),
               ),
               SizedBox(height: 12),
               CustomTextField(
@@ -90,10 +84,7 @@ class RegScreen extends StatelessWidget {
               // Password Field
               Text(
                 Staticstring.password,
-                style: TextStyle(
-                  color: const Color(0xff2B2B2B),
-                  fontSize: 16,
-                ),
+                style: TextStyle(color: const Color(0xff2B2B2B), fontSize: 16),
               ),
               SizedBox(height: 12),
               CustomPasswordFormField(
@@ -106,10 +97,7 @@ class RegScreen extends StatelessWidget {
               // Confirm Password Field
               Text(
                 Staticstring.confirmPassword,
-                style: TextStyle(
-                  color: const Color(0xff2B2B2B),
-                  fontSize: 16,
-                ),
+                style: TextStyle(color: const Color(0xff2B2B2B), fontSize: 16),
               ),
               SizedBox(height: 12),
               CustomPasswordFormField(
@@ -122,10 +110,7 @@ class RegScreen extends StatelessWidget {
               // Role Selection
               Text(
                 'select your role',
-                style: TextStyle(
-                  color: const Color(0xff2B2B2B),
-                  fontSize: 16,
-                ),
+                style: TextStyle(color: const Color(0xff2B2B2B), fontSize: 16),
               ),
               SizedBox(height: 12),
 
@@ -168,7 +153,7 @@ class RegScreen extends StatelessWidget {
                           child: GestureDetector(
                             onTap: () {
                               genController.isCheck.value =
-                              !genController.isCheck.value;
+                                  !genController.isCheck.value;
                             },
                             child: Text(
                               "By creating an account, you agree to our Privacy Policy & Terms and Conditions.",
@@ -186,37 +171,38 @@ class RegScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 60),
 
-
                     authController.isLoading.value
                         ? const Center(
-                      child: CircularProgressIndicator(
-                        color: Color(0xff2563EB),
-                      ),
-                    )
+                            child: CircularProgressIndicator(
+                              color: Color(0xff2563EB),
+                            ),
+                          )
                         : CustomSuperButton(
-                      text: Staticstring.register,
-                      onTap: () {
-                        if (!genController.isCheck.value) {
-                          Get.snackbar(
-                            "Error",
-                            "Please accept terms & conditions!",
-                            backgroundColor: Colors.redAccent,
-                            colorText: Colors.white,
-                          );
-                        } else if (authController
-                            .contenTypeController.text.isEmpty) {
-                          Get.snackbar(
-                            "Required",
-                            "select your role",
-                            backgroundColor: Colors.orange,
-                            colorText: Colors.white,
-                          );
-                        } else {
-                          authController.register();
-                        }
-                      },
-                      bgGradient: Appgradient.primaryGradient,
-                    ),
+                            text: Staticstring.register,
+                            onTap: () {
+                              if (!genController.isCheck.value) {
+                                Get.snackbar(
+                                  "Error",
+                                  "Please accept terms & conditions!",
+                                  backgroundColor: Colors.redAccent,
+                                  colorText: Colors.white,
+                                );
+                              } else if (authController
+                                  .contenTypeController
+                                  .text
+                                  .isEmpty) {
+                                Get.snackbar(
+                                  "Required",
+                                  "select your role",
+                                  backgroundColor: Colors.orange,
+                                  colorText: Colors.white,
+                                );
+                              } else {
+                                authController.register();
+                              }
+                            },
+                            bgGradient: Appgradient.primaryGradient,
+                          ),
 
                     SizedBox(height: 40),
                     Row(
@@ -252,9 +238,9 @@ class RegScreen extends StatelessWidget {
 
   // ============================================ Bottom Sheet Logic =================
   void _showRoleselectionBottomSheet(
-      BuildContext context,
-      TextEditingController controller,
-      ) {
+    BuildContext context,
+    TextEditingController controller,
+  ) {
     Get.bottomSheet(
       Container(
         padding: const EdgeInsets.all(20),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../api_Services/api_Services.dart';
+import '../api_Services/api_services.dart';
 import '../../core/route/route.dart';
 
 class ChatLogicController extends GetxController {
@@ -11,9 +11,8 @@ class ChatLogicController extends GetxController {
   Future<void> initiateChat({
     required int receiverId,
     required String name,
-    required String profilePicture
+    required String profilePicture,
   }) async {
-
     try {
       isChatLoading.value = true;
       loadingUserId.value = receiverId;
@@ -46,11 +45,3 @@ class ChatLogicController extends GetxController {
     }
   }
 }
-
-
-
-
-
-
-
-

@@ -89,7 +89,7 @@
 // // // import 'package:http/http.dart' as http;
 // // // import 'package:shared_preferences/shared_preferences.dart';
 // // //
-// // // import '../api_Services/api_Services.dart';
+// // // import '../api_Services/api_services.dart';
 // // // import '../model_class/recommend.dart';
 // // // import '../model_class/usershow_model.dart';
 // // //
@@ -334,8 +334,7 @@
 //   }
 // }
 
-
-
+import 'package:flutter/foundation.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_navigation/src/snackbar/snackbar.dart';
@@ -363,10 +362,18 @@ class FavoriteController extends GetxController {
   void toggleFavourite(ClassFeature item) {
     if (isFavorite(item.id)) {
       favoriteClasses.removeWhere((e) => e.id == item.id);
-      Get.snackbar("Removed", "Removed from favorites", snackPosition: SnackPosition.BOTTOM);
+      Get.snackbar(
+        "Removed",
+        "Removed from favorites",
+        snackPosition: SnackPosition.BOTTOM,
+      );
     } else {
       favoriteClasses.add(item);
-      Get.snackbar("Added", "Added to favorites", snackPosition: SnackPosition.BOTTOM);
+      Get.snackbar(
+        "Added",
+        "Added to favorites",
+        snackPosition: SnackPosition.BOTTOM,
+      );
     }
 
     saveToStorage();
@@ -384,10 +391,12 @@ class FavoriteController extends GetxController {
     if (storedData != null && storedData is List) {
       try {
         favoriteClasses.assignAll(
-            storedData.map((e) => ClassFeature.fromJson(Map<String, dynamic>.from(e))).toList()
+          storedData
+              .map((e) => ClassFeature.fromJson(Map<String, dynamic>.from(e)))
+              .toList(),
         );
       } catch (e) {
-        print("❌ Error loading favorites: $e");
+        debugPrint("❌ Error loading favorites: $e");
       }
     }
   }

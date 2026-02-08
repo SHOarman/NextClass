@@ -8,6 +8,8 @@ import '../model_class/usershow_model.dart';
 import '../api_Services/api_services.dart';
 
 class  ExpandedPageController extends GetxController {
+  TextEditingController searchController = TextEditingController();
+
   //====================== Loading State ======================
   // Controls loader visibility during API call
   var isLoading = false.obs;
@@ -79,10 +81,8 @@ class  ExpandedPageController extends GetxController {
   }
 
   //====================== Search & Filter ====================
-  // Filters class list by subject, tutor name, or title
   void filterBySubject(String query) {
     if (query.isEmpty) {
-      // Reset to full list when search is empty
       activeClasses.assignAll(allStaticClasses);
     } else {
       final searchText = query.toLowerCase();

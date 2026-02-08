@@ -75,7 +75,7 @@ class EditProfile2 extends StatelessWidget {
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.2),
+                            color: Colors.black.withValues(alpha: 0.2),
                             spreadRadius: 2,
                             blurRadius: 8,
                             offset: const Offset(0, 4),
@@ -141,7 +141,7 @@ class EditProfile2 extends StatelessWidget {
 
             /// ===== ✅ DYNAMIC BIO SHOWING HERE =====
             Obx(
-                  () => Text(
+              () => Text(
                 profileController.bio.value, // Showing Bio from controller
                 style: const TextStyle(color: Color(0xff555555), height: 1.5),
               ),
@@ -175,7 +175,7 @@ class EditProfile2 extends StatelessWidget {
 
                 // Name from controller
                 Obx(
-                      () => Text(
+                  () => Text(
                     profileController.fullName.value,
                     style: const TextStyle(
                       color: Color(0xff888888),
@@ -203,7 +203,7 @@ class EditProfile2 extends StatelessWidget {
                 const SizedBox(width: 10),
 
                 Obx(
-                      () => Text(
+                  () => Text(
                     profileController.email.value,
                     style: const TextStyle(
                       color: Color(0xff888888),

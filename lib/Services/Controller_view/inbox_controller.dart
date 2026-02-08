@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Parent_parsentScreen/profile_Screen/profileController/profile_controller.dart';
 import '../model_class/chat_models.dart';
-import '../api_Services/api_Services.dart';
+import '../api_Services/api_services.dart';
 import 'chat_list_controller.dart';
 
 class InboxController extends GetxController {

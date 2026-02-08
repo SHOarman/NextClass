@@ -13,7 +13,8 @@ import 'package:first_project/teacher_presentScreen/home_ui/home_controller.dart
 import 'package:get/get.dart';
 
 import '../../../Parent_parsentScreen/home_Ui/homedetels/bokkingdetels/bokkingcontroller.dart';
-import '../../../Services/Controller_view/FavoriteController.dart';
+import '../../../Services/Controller_view/classes_controller.dart';
+import '../../../Services/Controller_view/favorite_controller.dart';
 import '../../../Services/Controller_view/chat_list_controller.dart';
 import '../../../Services/Controller_view/chatlogincontoller.dart';
 import '../../../Services/Controller_view/chatlogintechercontroller.dart';
@@ -30,6 +31,7 @@ import '../../../Services/Controller_view/my_review_controller.dart';
 import '../../../Services/Controller_view/rejectbokking2.dart';
 import '../../../Services/Controller_view/teacher_details_controller.dart';
 import '../../../Services/Controller_view/tutorprofile.dart';
+import '../../../notificationScreen/notification controller.dart';
 import '../../succesfullcontroler/succesfullcontroler.dart';
 import '../general_controller/imagepickurecontroller.dart';
 import '../general_controller/date_controller.dart';
@@ -37,9 +39,9 @@ import '../general_controller/teachercontroller.dart';
 
 class DependencyInjection {
   static void bindings() {
-    Get.lazyPut(() => GenaralControler());
+    Get.lazyPut(() => GeneralAppController());
     //card============1
-    Get.lazyPut(() => GenaralController());
+    Get.lazyPut(() => GeneralCardController());
     //card2===========================
     Get.lazyPut(() => Card2());
     Get.lazyPut(() => TechSlashController());
@@ -98,7 +100,7 @@ class DependencyInjection {
     Get.lazyPut(() => CreateNewclasses());
 
     //======================================ParentHomeController====================================
-    // Get.lazyPut(()=>ParentHomeController());
+     Get.lazyPut(()=>ParentHomeController());
 
     //========================chatadata==================================
     // Get.lazyPut(() => Chartmsg());
@@ -130,6 +132,9 @@ class DependencyInjection {
     Get.lazyPut(() => ExpandedPageController());
 
     //==================favourite==========================
-    Get.lazyPut(()=>FavoriteController());
+    Get.lazyPut(() => FavoriteController());
+
+    //=================NotificationController=====================================
+     Get.lazyPut(() => NotificationController());
   }
 }

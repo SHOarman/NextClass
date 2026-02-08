@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:first_project/Services/Controller_view/classes_controller.dart';
 import 'package:first_project/teacher_presentScreen/home_ui/home_controller.dart';
-import 'package:first_project/Services/Controller_view/FavoriteController.dart';
+import 'package:first_project/Services/Controller_view/favorite_controller.dart';
 import 'package:first_project/Parent_parsentScreen/home_Ui/homewigdet/recommended%20Classes/recommended_classes.dart';
 import 'package:first_project/core/route/route.dart';
 import 'package:first_project/Parent_parsentScreen/widget/category/category.dart';
@@ -17,7 +17,9 @@ class Homedetels extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ParentHomeController parentHomeController = Get.put(ParentHomeController());
+    final ParentHomeController parentHomeController = Get.put(
+      ParentHomeController(),
+    );
     final HomeController homeController = Get.put(HomeController());
     final FavoriteController favController = Get.put(FavoriteController());
 
@@ -37,9 +39,12 @@ class Homedetels extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    //==============profileSecation===========================================
                     const Profilesecation(),
+
+                    //==============profileSecation===========================================
                     const SizedBox(height: 25),
-                    _buildSearchBar(),
+                    _buildSearchBar(homeController, parentHomeController),
                     const SizedBox(height: 25),
                     const Homecard(
                       title: 'Find the Right Tutor',
@@ -56,7 +61,7 @@ class Homedetels extends StatelessWidget {
                     // ======================== RECOMMENDED SECTION ========================
                     _buildSectionHeader(
                       'Recommended for You',
-                          () => Get.toNamed(AppRoute.seDetels),
+                      () => Get.toNamed(AppRoute.seDetels),
                     ),
                     const SizedBox(height: 15),
                     _buildRecommendedList(homeController, favController),
@@ -106,14 +111,21 @@ class Homedetels extends StatelessWidget {
     );
   }
 
-  Widget _buildSearchBar() {
+  Widget _buildSearchBar(
+    HomeController homeCtrl,
+    ParentHomeController parentCtrl,
+  ) {
     return Row(
       children: [
         Expanded(
           child: SimpleCard(
             controller: TextEditingController(),
-            hintText: 'Search for tutors or subjects...',
+            hintText: 'Search Subject...',
             prefixicon: true,
+            onChanged: (value) {
+              homeCtrl.filterRecommended(value);
+              parentCtrl.filterNearby(value);
+            },
           ),
         ),
       ],
@@ -143,8 +155,11 @@ class Homedetels extends StatelessWidget {
     );
   }
 
-  // ======================== Horizontal List with Favorite Logic ========================
-  Widget _buildRecommendedList(HomeController controller, FavoriteController favController) {
+  // ======================== Horizontal List (Recommended Section) ========================
+  Widget _buildRecommendedList(
+    HomeController controller,
+    FavoriteController favController,
+  ) {
     return SizedBox(
       height: 240,
       child: Obx(() {
@@ -153,9 +168,7 @@ class Homedetels extends StatelessWidget {
         }
 
         if (controller.recommendedClasses.isEmpty) {
-          return Center(
-            child: Text("No classes found"),
-          );
+          return const Center(child: Text("No classes found"));
         }
 
         return ListView.builder(
@@ -166,25 +179,24 @@ class Homedetels extends StatelessWidget {
             final featureData = controller.recommendedClasses[index];
             final classItem = ClassFeature.fromJson(featureData);
 
-            return Obx(() {
-              final bool isFav = favController.isFavorite(classItem.id);
-
-              return SizedBox(
-                width: 180,
-                child: Recommendedclasses(
-                  classData: classItem,
-
-                ),
-              );
-            });
+            return SizedBox(
+              width: 180,
+              child: Recommendedclasses(
+                classData: classItem,
+                heroTag: "recommended_${classItem.id}",
+              ),
+            );
           },
         );
       }),
     );
   }
 
-  // ======================== Nearby Grid with Favorite Logic ========================
-  Widget _buildNearbyGrid(ParentHomeController homeController, FavoriteController favController) {
+  // ======================== Nearby Grid Section ========================
+  Widget _buildNearbyGrid(
+    ParentHomeController homeController,
+    FavoriteController favController,
+  ) {
     return Obx(() {
       if (homeController.isLoading.value) {
         return const Center(child: CircularProgressIndicator());
@@ -207,17 +219,12 @@ class Homedetels extends StatelessWidget {
         itemBuilder: (context, index) {
           final data = homeController.nearbyClasses[index];
 
-          return Obx(() {
-            final bool isFav = favController.isFavorite(data.id);
-            return Recommendedclasses(
-              classData: data,
-            );
-          });
+          return Recommendedclasses(
+            classData: data,
+            heroTag: "nearby_${data.id}",
+          );
         },
       );
     });
   }
 }
-
-
-

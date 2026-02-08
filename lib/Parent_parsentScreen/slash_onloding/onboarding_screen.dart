@@ -21,7 +21,7 @@ class OnlodaingScreen extends StatefulWidget {
 }
 
 class _OnlodaingScreenState extends State<OnlodaingScreen> {
-  final GenaralControler roleController = Get.put(GenaralControler());
+  final GeneralAppController roleController = Get.put(GeneralAppController());
 
   @override
   void initState() {

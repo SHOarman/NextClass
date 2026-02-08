@@ -21,7 +21,7 @@ class UpdatePasswordtecher extends StatelessWidget {
     final TextEditingController confirmPasswordController =
         TextEditingController();
 
-    // final GenaralControler controller = Get.put(GenaralControler());
+    // final GeneralAppController controller = Get.put(GeneralAppController());
 
     return Scaffold(
       body: SingleChildScrollView(

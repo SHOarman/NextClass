@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 
-class GenaralControler extends GetxController {
+class GeneralAppController extends GetxController {
   //==================onloding=========================
 
   RxString selectedRole = ''.obs;
@@ -26,7 +26,7 @@ class GenaralControler extends GetxController {
 
 //card 1====================================
 
-class GenaralController extends GetxController {
+class GeneralCardController extends GetxController {
   RxString selectedCard = ''.obs;
 
   void selectCard(String title) {

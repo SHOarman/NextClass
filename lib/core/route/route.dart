@@ -24,6 +24,7 @@ import '../../Parent_parsentScreen/profile_Screen/edit_profile/editmodel.dart';
 import '../../Parent_parsentScreen/profile_Screen/favoritetutor/favoritetutor.dart';
 import '../../Parent_parsentScreen/slash_onloding/onboarding_screen.dart';
 import '../../Parent_parsentScreen/slash_onloding/slash_screen.dart';
+import '../../notificationScreen/NotificationScreen.dart';
 import '../../teacher_presentScreen/bokking2/bokkingWidget/reason_widget.dart';
 import '../../teacher_presentScreen/bokking2/booking_details_screen.dart';
 import '../../teacher_presentScreen/bokking2/bokking2.dart';
@@ -154,10 +155,15 @@ class AppRoute {
   static const String perentchat = "/perentchat";
   static const String chatScreen1 = "/chatScreen1";
   static const String seall="/seall";
+  static const String notificationScreen = "/notificationScreen";
+
 
 
 
   static List<GetPage> mypage = [
+
+    GetPage(name: notificationScreen, page: ()=>NotificationScreen()),
+
     //================chat=============================
     GetPage(
       name: perentchat,

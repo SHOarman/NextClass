@@ -5,10 +5,29 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import '../../Services/model_class/bokkingmodelclass.dart';
+import '../../Services/model_class/usershow_model.dart';
 import '../create_newclasses/class_provider.dart';
 import '../../Services/api_Services/api_services.dart';
 
 class HomeController extends GetxController {
+
+
+//=================================Suching way===================================
+  var allRecommendedBackup = <dynamic>[].obs;
+  var filteredRecommended = <dynamic>[].obs;
+
+  void filterRecommended(String query) {
+    if (query.isEmpty) {
+      filteredRecommended.assignAll(allRecommendedBackup);
+    } else {
+      filteredRecommended.assignAll(allRecommendedBackup.where((item) {
+        final classItem = ClassFeature.fromJson(item);
+        return classItem.properties.subject.toLowerCase().contains(query.toLowerCase());
+      }).toList());
+    }
+  }
+
+
   // --------------------------
   // Controllers & Providers
   // --------------------------
@@ -19,16 +38,16 @@ class HomeController extends GetxController {
   // State variables
   // --------------------------
   var allBookingData = BookingResponseModel().obs;
-  var classList = [].obs; // টিউটরের নিজের ক্লাস
-  var recommendedClasses = [].obs; // রিকমেন্ডেড ক্লাস লিস্ট
-  var searchResults = [].obs; // ✅ নতুন: সার্চ রেজাল্ট লিস্ট
+  var classList = [].obs;
+  var recommendedClasses = [].obs;
+  var searchResults = [].obs;
 
   var pendingRequestCount = 0.obs;
-  var isLoading = false.obs; // জেনারেল লোডিং
-  var isRecLoading = false.obs; // রিকমেন্ডেশন লোডিং
-  var isSearching = false.obs; // ✅ নতুন: সার্চ লোডিং ইন্ডিকেটর
+  var isLoading = false.obs;
+  var isRecLoading = false.obs;
+  var isSearching = false.obs;
 
-  var userSelectedSubject = "".obs; // ইউজারের পছন্দের বিষয়
+  var userSelectedSubject = "".obs;
 
   // --------------------------
   // Lifecycle: onInit
@@ -88,7 +107,6 @@ class HomeController extends GetxController {
       final prefs = await SharedPreferences.getInstance();
       String? token = prefs.getString('token');
 
-      // SharedPreferences থেকে পছন্দের বিষয় নেওয়া
       String preferredSubject =
           prefs.getString('preferred_subjects') ?? "English";
       userSelectedSubject.value = preferredSubject;

@@ -11,7 +11,7 @@ import '../widget/custom_button/custom_button.dart';
 import '../widget/coustomcard/coustomcard.dart';
 
 class HomeScreen extends StatelessWidget {
-  final GenaralControler controller = Get.put(GenaralControler());
+  final GeneralAppController controller = Get.put(GeneralAppController());
   final Card2 card2Controller = Get.put(Card2());
   final ParsenttutorRegController parsenttutorRegController = Get.put(
     ParsenttutorRegController(),

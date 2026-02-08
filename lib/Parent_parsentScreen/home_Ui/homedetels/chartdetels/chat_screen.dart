@@ -63,7 +63,10 @@ class _ChatScreenState extends State<ChatScreen> {
               return ListView.builder(
                 controller: _scrollController,
                 reverse: true,
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 15,
+                ),
                 itemCount: controller.messages.length,
                 itemBuilder: (context, index) {
                   final msg = controller.messages[index];
@@ -98,7 +101,7 @@ class _ChatScreenState extends State<ChatScreen> {
       title: Row(
         children: [
           Obx(
-                () => CircleAvatar(
+            () => CircleAvatar(
               radius: 18,
               backgroundImage: controller.userProfile.value.isNotEmpty
                   ? NetworkImage(controller.userProfile.value)
@@ -114,7 +117,7 @@ class _ChatScreenState extends State<ChatScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Obx(
-                      () => Text(
+                  () => Text(
                     controller.userName.value,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -126,12 +129,12 @@ class _ChatScreenState extends State<ChatScreen> {
                   ),
                 ),
                 Obx(
-                      () => Text(
+                  () => Text(
                     controller.isOtherUserTyping.value
                         ? "typing..."
                         : (controller.isConnected.value
-                        ? "Online"
-                        : "Connecting..."),
+                              ? "Online"
+                              : "Connecting..."),
                     style: TextStyle(
                       fontSize: 11,
                       color: controller.isOtherUserTyping.value
@@ -180,7 +183,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 2,
                         offset: const Offset(0, 1),
                       ),
@@ -241,7 +244,7 @@ class _ChatScreenState extends State<ChatScreen> {
             ),
             const SizedBox(width: 8),
             Obx(
-                  () => IconButton(
+              () => IconButton(
                 icon: Icon(
                   Icons.send,
                   color: controller.isConnected.value

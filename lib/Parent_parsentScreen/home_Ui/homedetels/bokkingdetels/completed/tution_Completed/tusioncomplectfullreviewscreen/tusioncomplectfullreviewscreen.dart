@@ -38,15 +38,17 @@ class _Tutioncomplectfullreviewscreen
     final String address =
         data?.classDetails?.properties?.address ?? 'Location not specified';
 
-    final String price = data?.totalPrice ??
+    final String price =
+        data?.totalPrice ??
         data?.classDetails?.properties?.pricePerHour ??
         '0.00';
 
     final String bio =
         data?.tutorDetails?.profile?.bio ?? 'No description available.';
 
-    final String profileImage = (data?.tutorDetails?.profilePicture != null &&
-        data.tutorDetails.profilePicture.isNotEmpty)
+    final String profileImage =
+        (data?.tutorDetails?.profilePicture != null &&
+            data.tutorDetails.profilePicture.isNotEmpty)
         ? data.tutorDetails.profilePicture
         : 'assets/backround/boking1.png';
 
@@ -57,7 +59,10 @@ class _Tutioncomplectfullreviewscreen
           children: [
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 10,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -91,7 +96,7 @@ class _Tutioncomplectfullreviewscreen
                               borderRadius: BorderRadius.circular(8),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.05),
+                                  color: Colors.black.withValues(alpha: 0.05),
                                   blurRadius: 10,
                                   spreadRadius: 1,
                                 ),
@@ -119,24 +124,24 @@ class _Tutioncomplectfullreviewscreen
                         borderRadius: BorderRadius.circular(12),
                         child: profileImage.startsWith('http')
                             ? Image.network(
-                          profileImage,
-                          width: 140,
-                          height: 140,
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
-                              Image.asset(
-                                'assets/backround/boking1.png',
+                                profileImage,
+                                width: 140,
+                                height: 140,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    Image.asset(
+                                      'assets/backround/boking1.png',
+                                      width: 140,
+                                      height: 140,
+                                      fit: BoxFit.cover,
+                                    ),
+                              )
+                            : Image.asset(
+                                profileImage,
                                 width: 140,
                                 height: 140,
                                 fit: BoxFit.cover,
                               ),
-                        )
-                            : Image.asset(
-                          profileImage,
-                          width: 140,
-                          height: 140,
-                          fit: BoxFit.cover,
-                        ),
                       ),
                     ),
 
@@ -272,19 +277,21 @@ class _Tutioncomplectfullreviewscreen
                         onTap: isLoading
                             ? () {}
                             : () {
-                          if (data?.tutorDetails?.id != null) {
-                            chatLogic.initiateChat(
-                              receiverId: data.tutorDetails!.id!,
-                              name: data.tutorDetails?.fullName ??
-                                  "Tutor",
-                              profilePicture:
-                              data.tutorDetails?.profilePicture ?? "",
-                            );
-                          } else {
-                            Get.snackbar(
-                                "Error", "Tutor information missing");
-                          }
-                        },
+                                if (data?.tutorDetails?.id != null) {
+                                  chatLogic.initiateChat(
+                                    receiverId: data.tutorDetails!.id!,
+                                    name:
+                                        data.tutorDetails?.fullName ?? "Tutor",
+                                    profilePicture:
+                                        data.tutorDetails?.profilePicture ?? "",
+                                  );
+                                } else {
+                                  Get.snackbar(
+                                    "Error",
+                                    "Tutor information missing",
+                                  );
+                                }
+                              },
                         borderColor: const Color(0xff2563EB),
                         textGradient: Appgradient.primaryGradient,
                       ),

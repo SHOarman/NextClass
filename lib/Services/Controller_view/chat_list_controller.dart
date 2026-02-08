@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Parent_parsentScreen/profile_Screen/profileController/profile_controller.dart';
 import '../model_class/chat_models.dart';
-import '../api_Services/api_Services.dart';
+import '../api_Services/api_services.dart';
 
 class ChatListController extends GetxController {
   //==================== STATE ====================
@@ -54,10 +54,7 @@ class ChatListController extends GetxController {
         final myId = Get.find<ProfileController>().userId.value;
 
         final parsedList = listData
-            .map((e) => ChatConversationModel.fromJson(
-          e,
-          currentUserId: myId,
-        ))
+            .map((e) => ChatConversationModel.fromJson(e, currentUserId: myId))
             .toList();
 
         _sortConversations(parsedList);
@@ -89,8 +86,7 @@ class ChatListController extends GetxController {
           id: oldConv.id,
           otherUser: oldConv.otherUser,
           lastMessage: newMessage.content,
-          unreadCount:
-          (newMessage.sender.toString() != myId.toString())
+          unreadCount: (newMessage.sender.toString() != myId.toString())
               ? oldConv.unreadCount + 1
               : oldConv.unreadCount,
           updatedAt: newMessage.createdAt,

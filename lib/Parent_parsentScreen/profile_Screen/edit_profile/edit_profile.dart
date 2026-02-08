@@ -76,7 +76,7 @@ class EditProfile extends StatelessWidget {
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.2),
+                              color: Colors.black.withValues(alpha: 0.2),
                               spreadRadius: 2,
                               blurRadius: 8,
                               offset: const Offset(0, 4),
@@ -136,14 +136,11 @@ class EditProfile extends StatelessWidget {
               children: [
                 const Text(
                   'Full name',
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Color(0xff888888),
-                  ),
+                  style: TextStyle(fontSize: 16, color: Color(0xff888888)),
                 ),
                 const SizedBox(width: 10),
                 Obx(
-                      () => Text(
+                  () => Text(
                     profileController.fullName.value,
                     style: const TextStyle(
                       color: Color(0xff888888),
@@ -162,14 +159,11 @@ class EditProfile extends StatelessWidget {
               children: [
                 const Text(
                   'email',
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Color(0xff888888),
-                  ),
+                  style: TextStyle(fontSize: 16, color: Color(0xff888888)),
                 ),
                 const SizedBox(width: 10),
                 Obx(
-                      () => Text(
+                  () => Text(
                     profileController.email.value,
                     style: const TextStyle(
                       color: Color(0xff888888),
