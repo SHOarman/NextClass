@@ -1,4 +1,6 @@
+// ignore_for_file: file_names
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -37,7 +39,7 @@ class NotificationController extends GetxController {
         unreadCount.value = notifications.where((n) => !n.isRead).length;
       }
     } catch (e) {
-      print("Notification Fetch Error: $e");
+      debugPrint("Notification Fetch Error: $e");
     } finally {
       isLoading.value = false;
     }

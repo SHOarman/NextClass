@@ -1,3 +1,4 @@
+// ignore_for_file: file_names
 import 'package:first_project/Parent_parsentScreen/widget/back_slash/back_slash.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';

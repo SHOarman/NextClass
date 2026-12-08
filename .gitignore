@@ -43,3 +43,17 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Local analysis / log / temporary output files
+analysis_*.txt
+analyze_*.txt
+*.out.txt
+*.tmp
+*.temp
+Thumbs.db
+flutter_*.png
+
+# Environment files
+.env
+.env.*
+

@@ -127,7 +127,7 @@ class Reviewpopupmsg extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
-        mainAxisAlignment: .start,
+        mainAxisAlignment: MainAxisAlignment.start,
 
         children: [
           // SizedBox(height: 20.h),
